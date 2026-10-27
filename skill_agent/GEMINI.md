@@ -21,11 +21,15 @@ Mockito, AssertJ, JaCoCo. Frontend: `speed-frontend` (React 19 + Vite + TypeScri
 ### Gates - run from `speed-backend/` before code review and before commit
 
 ```
-mvn -q verify
+mvn -q clean verify
 ```
 
-`verify` runs the full JUnit 5 suite and JaCoCo, including the `jacoco:check` rule that requires
-the 12 in-scope service classes to keep at least 90% line coverage. Single class:
+`clean` is mandatory: it removes stale `jacoco.exec` and reports before the gate runs. `verify`
+runs the full JUnit 5 suite and JaCoCo, including `jacoco:check`: the 12 in-scope service classes
+keep at least 90% line coverage, the controller/filter/config/handler/entity/exception classes and
+`ApiResponse` keep at least 90% line coverage, and the `com.speed.delivery.dto.request` /
+`com.speed.delivery.dto.response` packages are gated by `PACKAGE` rules at 90% line. Repository
+interfaces have no executable lines and no line gate. Single class:
 `mvn -q -Dtest=<ClassName> test`. The bundled `mvnw.cmd` is broken in this checkout; use the
 system Maven 3.9+ with JDK 21.
 
@@ -54,27 +58,52 @@ Reuse before creating anything new - a reviewer rejects duplicates of these:
 
 ### Testing contract (this repository)
 
-The thesis experiment lives at the service layer only. Controllers, entities and repositories
-are not unit-test targets here.
+The core Mocking experiment remains pure Mockito at the service layer. Under the human-approved
+TEST-NON-SERVICE extension, the test scope also covers controllers, repositories, entities,
+config, exceptions, DTOs and `JwtAuthenticationFilter`, each with its layer-appropriate technique.
+The 11 files imported from `feature/TEST-WEB` (tip `369ab5a`) are the controller and JWT-filter
+baseline; do not create duplicate controller or filter suites.
 
-- A unit test is pure Mockito: `@ExtendWith(MockitoExtension.class)`, `@Mock`, `@InjectMocks`,
-  BDDMockito and AssertJ. No `@SpringBootTest`, no database, no network, no filesystem.
+- A pure unit test in the Mocking experiment is Mockito-only: the 12 in-scope service impls and
+  `JwtAuthenticationFilter`; exception/DTO/config tests are direct JUnit/AssertJ and are not
+  Mockito tests.
+- Standalone MVC (controller contract): `MockMvcBuilders.standaloneSetup`, real controller,
+  `GlobalExceptionHandler`, Jakarta validation and `PageableHandlerMethodArgumentResolver`;
+  service interfaces mocked with `@Mock`. Authentication arguments use
+  `.principal(new UsernamePasswordAuthenticationToken(...))`; never combine
+  `addFilters = false` with `SecurityMockMvcRequestPostProcessors.user(...)`.
+- MVC slice (security rules): `@WebMvcTest` + `@Import(SecurityConfig.class,
+  JwtAuthenticationFilter.class, ProbeController.class)`; security dependencies mocked with
+  `@MockitoBean`.
+- JPA slice (repository queries): `@DataJpaTest` + H2, real repositories/entities, no mocks;
+  `@AutoConfigureTestDatabase(replace = Replace.NONE)` with the `test` profile. Never use
+  `@Commit` or `@Rollback(false)`; do not use `@DirtiesContext` unless the handoff records why.
+- Direct JUnit/AssertJ (no Spring context): exception classes and `GlobalExceptionHandler`,
+  `SwaggerConfig`, `SecurityConfig` bean methods, DTO validation with Jakarta `Validator`, and
+  DTO JSON with Jackson `ObjectMapper`. These are not Mockito tests.
+- Entity lifecycle: direct JUnit in the entity package for `@PrePersist`/`@PreUpdate`.
 - `src/test/java/com/speed/delivery/demo/` contains deliberate comparison experiments
   (`MockingDemoTest`, `SpringContextDemoTest`). They are exempt from the isolation rule but must
   not be copied into a normal test suite.
 - Mock only Depended-On Components at the boundary: repositories, external services and
   infrastructure. Never mock the class under test, entities, DTOs, value objects or Lombok
-  builders.
-- Every suite covers three paths with stable test-case ids: happy path (HP), edge case (ED) and
-  exception path (EX). Assert exception types and messages; assert fail-fast with
-  `shouldHaveNoInteractions` / `never()` where the business rule forbids further calls.
+  builders. Never use `mockStatic` or `mockConstruction`; clear `SecurityContextHolder` after
+  every filter test.
+- Every suite covers HP and ED; EX is required when the SUT has an exception contract. `EX N/A`
+  is allowed only with a written justification in the spec that the SUT has no exception contract
+  (entity POJOs, DTO validation/JSON, repositories without a unique constraint, config bean
+  methods). Fake exceptions to satisfy a count are forbidden.
 - Mockito strict stubs stay enabled. No unnecessary stubbing, no `any()` when the value matters,
   use `ArgumentCaptor` when the payload is the point.
 - One behaviour per test, fresh fixture in `@BeforeEach`, `@DisplayName` in Vietnamese matching
   the existing `TCxx` style.
-- The target class keeps at least 90% line coverage (`jacoco:check`); a new suite must not lower
-  the gate. Runtime and coverage numbers used in the thesis are recorded in the handoff document
-  with the exact command that produced them.
+- Coverage: the 12 service impls stay at least 90% line; DTO packages are gated by JaCoCo
+  `PACKAGE` rules; repository interfaces have no executable lines and no line gate. A new suite
+  must not lower any gate. Runtime and coverage numbers used in the thesis are recorded in the
+  handoff document with the exact command that produced them.
+- No new `@SpringBootTest` outside the existing exempt `demo/` comparison tests. Only H2 may be
+  used; never MySQL, network or filesystem. Pure-unit metrics and slice metrics are reported
+  separately in the thesis.
 
 ## 2. Pipeline and skills
 

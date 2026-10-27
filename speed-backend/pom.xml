@@ -175,10 +175,14 @@
                         </goals>
                     </execution>
                     <!--
-                        Rule nay xac minh 12 lop nghiep vu trong tam (doi tuong cua ky thuat Mocking)
-                        dat toi thieu 90% do bao phu dong lenh. Ap dung cho element CLASS va gioi han
-                        qua danh sach includes de khong tinh cac lop ngoai pham vi Unit Test
-                        (Controller, Entity, Infrastructure...). Chay tu dong o pha verify.
+                        Cac rule JaCoCo duoi day bao ve chat luong test cua feature TEST-NON-SERVICE:
+                        - Rule CLASS 90% LINE cho 12 service impl trong tam (giu nguyen).
+                        - Rule CLASS 90% LINE cho controller, JwtAuthenticationFilter, SecurityConfig,
+                          SwaggerConfig, GlobalExceptionHandler, ApiResponse, entity va exception.
+                        - Hai rule PACKAGE 90% LINE cho com.speed.delivery.dto.request va
+                          com.speed.delivery.dto.response. Repository interface khong co executable line
+                          nen khong co gate.
+                        Chay tu dong o pha verify.
                     -->
                     <execution>
                         <id>check</id>
@@ -202,6 +206,52 @@
                                         <include>*NotificationServiceImpl</include>
                                         <include>*ReviewServiceImpl</include>
                                         <include>*DistanceServiceImpl</include>
+                                    </includes>
+                                    <limits>
+                                        <limit>
+                                            <counter>LINE</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <minimum>0.90</minimum>
+                                        </limit>
+                                    </limits>
+                                </rule>
+                                <rule>
+                                    <element>CLASS</element>
+                                    <includes>
+                                        <include>*Controller</include>
+                                        <include>*JwtAuthenticationFilter</include>
+                                        <include>*SecurityConfig</include>
+                                        <include>*SwaggerConfig</include>
+                                        <include>*GlobalExceptionHandler</include>
+                                        <include>*ApiResponse</include>
+                                        <include>com.speed.delivery.entity.*</include>
+                                        <include>com.speed.delivery.exception.*</include>
+                                    </includes>
+                                    <limits>
+                                        <limit>
+                                            <counter>LINE</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <minimum>0.90</minimum>
+                                        </limit>
+                                    </limits>
+                                </rule>
+                                <rule>
+                                    <element>PACKAGE</element>
+                                    <includes>
+                                        <include>com.speed.delivery.dto.request</include>
+                                    </includes>
+                                    <limits>
+                                        <limit>
+                                            <counter>LINE</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <minimum>0.90</minimum>
+                                        </limit>
+                                    </limits>
+                                </rule>
+                                <rule>
+                                    <element>PACKAGE</element>
+                                    <includes>
+                                        <include>com.speed.delivery.dto.response</include>
                                     </includes>
                                     <limits>
                                         <limit>
