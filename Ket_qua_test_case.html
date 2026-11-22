@@ -10,203 +10,533 @@ input { font-family: inherit; font-size: 14px; padding: 4px; width: 340px; margi
 </style></head><body>
 <h1>Kết quả thực thi của từng test case</h1>
 <p>Nguồn số liệu: báo cáo Maven Surefire trong thư mục speed-backend/target/surefire-reports ghép với tên hiển thị trong mã nguồn kiểm thử. Số liệu của lần chạy 194 lượt ngày 18 tháng 10 năm 2026 (lệnh mvn clean verify, đã gồm kiểm tra ngưỡng độ bao phủ).</p>
-<p>Bộ kiểm thử đơn vị: 182 phương thức, 189 lượt chạy, 0 phương thức không đạt, tổng thời gian 4.114 giây.</p>
-<p>Hai lớp đối chứng: 5 phương thức, 5 lượt chạy, 0 phương thức không đạt, tổng thời gian 23.018 giây.</p>
+<p>Bộ kiểm thử đơn vị: 512 phương thức, 519 lượt chạy, 0 phương thức không đạt, tổng thời gian 8.285 giây.</p>
+<p>Hai lớp đối chứng: 5 phương thức, 5 lượt chạy, 0 phương thức không đạt, tổng thời gian 4.043 giây.</p>
 <p><input id="q" type="text" placeholder="Gõ để lọc theo lớp, mã test case hoặc tên phương thức" onkeyup="loc()"></p>
 <h2>Bộ kiểm thử đơn vị (phạm vi của báo cáo)</h2>
-<p>Cột thời gian là tổng thời gian thực thi của từng test case theo báo cáo Surefire. Nếu cộng thêm chi phí dựng kết nối giữa các test case thì tổng thời gian của 15 lớp là 4.114 giây.</p>
+<p>Cột thời gian là tổng thời gian thực thi của từng test case theo báo cáo Surefire. Nếu cộng thêm chi phí dựng kết nối giữa các test case thì tổng thời gian của 15 lớp là 8.285 giây.</p>
 <table><thead><tr><th>Lớp kiểm thử</th><th>Nhóm con</th><th>Mã hoặc tên hiển thị</th><th>Phương thức kiểm thử</th><th>Số lượt</th><th>Thời gian (giây)</th><th>Kết quả</th></tr></thead><tbody>
-<tr><td>SpeedApplicationTest</td><td>không</td><td></td><td>main_shouldNotThrowException</td><td>1</td><td>0.020</td><td>Đạt</td></tr>
-<tr><td>CustomUserDetailsServiceTest</td><td>không</td><td>UD-TC01: Load user thành công - enabled, authority = ROLE_ADMIN</td><td>loadUserByUsername_Success</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
-<tr><td>CustomUserDetailsServiceTest</td><td>không</td><td>UD-TC02: Load user - tài khoản bị khóa → disabled = true</td><td>loadUserByUsername_InactiveUser</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
-<tr><td>CustomUserDetailsServiceTest</td><td>không</td><td>UD-TC03: Load user - không tồn tại → UsernameNotFoundException</td><td>loadUserByUsername_NotFound</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
-<tr><td>CustomUserDetailsServiceTest</td><td>không</td><td>UD-TC04: Load user - nhiều roles → authorities chứa cả 2 roles</td><td>loadUserByUsername_MultipleRoles</td><td>1</td><td>0.060</td><td>Đạt</td></tr>
-<tr><td>CustomUserDetailsServiceTest</td><td>không</td><td>UD-TC05: Verify repository chỉ gọi 1 lần - không có side effects</td><td>loadUserByUsername_VerifySingleCall</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
-<tr><td>JwtTokenProviderTest</td><td>GenerateTests</td><td>Tạo access token từ email</td><td>generateAccessToken_FromEmail</td><td>1</td><td>0.029</td><td>Đạt</td></tr>
-<tr><td>JwtTokenProviderTest</td><td>GenerateTests</td><td>Tạo access token từ Authentication</td><td>generateAccessToken_FromAuth</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
-<tr><td>JwtTokenProviderTest</td><td>GenerateTests</td><td>Tạo refresh token</td><td>generateRefreshToken</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
-<tr><td>JwtTokenProviderTest</td><td>GenerateTests</td><td>Access token và refresh token khác nhau</td><td>accessAndRefresh_AreDifferent</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
-<tr><td>JwtTokenProviderTest</td><td>ValidateTests</td><td>Token hợp lệ → true</td><td>validateToken_Valid</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
-<tr><td>JwtTokenProviderTest</td><td>ValidateTests</td><td>Token sai format → false</td><td>validateToken_Invalid</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
-<tr><td>JwtTokenProviderTest</td><td>ValidateTests</td><td>Token rỗng → false</td><td>validateToken_Empty</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
-<tr><td>JwtTokenProviderTest</td><td>ValidateTests</td><td>Extract email từ token</td><td>getEmailFromToken</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
-<tr><td>JwtTokenProviderTest</td><td>ValidateTests</td><td>Extract email giữ đúng giá trị gốc</td><td>getEmailFromToken_PreservesOriginal</td><td>1</td><td>0.164</td><td>Đạt</td></tr>
-<tr><td>JwtTokenProviderTest</td><td>ValidateTests</td><td>getRefreshTokenExpirationMs trả về giá trị đúng</td><td>getRefreshTokenExpirationMs</td><td>1</td><td>0.011</td><td>Đạt</td></tr>
-<tr><td>AdminServiceImplTest</td><td>DashboardTests</td><td>AD-TC01: Dashboard stats - dữ liệu bình thường</td><td>getDashboardStats_Success</td><td>1</td><td>0.022</td><td>Đạt</td></tr>
-<tr><td>AdminServiceImplTest</td><td>DashboardTests</td><td>AD-TC02: Dashboard stats - revenue null → return 0</td><td>getDashboardStats_NullRevenue</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
-<tr><td>AdminServiceImplTest</td><td>GetUsersTests</td><td>AD-TC03: Lấy danh sách users (phân trang)</td><td>getAllUsers_WithPagination</td><td>1</td><td>0.020</td><td>Đạt</td></tr>
-<tr><td>AdminServiceImplTest</td><td>GetUsersTests</td><td>AD-TC04: Lấy user theo ID - thành công</td><td>getUserById_Success</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
-<tr><td>AdminServiceImplTest</td><td>GetUsersTests</td><td>AD-TC05: Lấy user theo ID - không tìm thấy → ResourceNotFoundException</td><td>getUserById_NotFound</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
-<tr><td>AdminServiceImplTest</td><td>ToggleActiveTests</td><td>AD-TC06: Kích hoạt tài khoản - isActive = true</td><td>toggleUserActive_Activate</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
-<tr><td>AdminServiceImplTest</td><td>ToggleActiveTests</td><td>AD-TC07: Vô hiệu hóa tài khoản - isActive = false</td><td>toggleUserActive_Deactivate</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
-<tr><td>AdminServiceImplTest</td><td>ToggleActiveTests</td><td>AD-TC08: Toggle - user không tồn tại → ResourceNotFoundException</td><td>toggleUserActive_NotFound</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
-<tr><td>AdminServiceImplTest</td><td>DeleteUserTests</td><td>AD-TC09: Xóa user - thành công</td><td>deleteUser_Success</td><td>1</td><td>0.215</td><td>Đạt</td></tr>
-<tr><td>AdminServiceImplTest</td><td>DeleteUserTests</td><td>AD-TC10: Xóa user - không tồn tại → ResourceNotFoundException</td><td>deleteUser_NotFound</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>RegisterTests</td><td>TC01 - Đăng ký thành công</td><td>register_Success</td><td>1</td><td>0.013</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>RegisterTests</td><td>TC02 - Email trùng lặp → DuplicateResourceException</td><td>register_DuplicateEmail</td><td>1</td><td>0.010</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>RegisterTests</td><td>TC03 - SĐT trùng lặp → DuplicateResourceException</td><td>register_DuplicatePhone</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>RegisterTests</td><td>TC04 - Role không tồn tại → ResourceNotFoundException</td><td>register_RoleNotFound</td><td>1</td><td>0.013</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>RegisterTests</td><td>TC05 - ArgumentCaptor kiểm tra User được save</td><td>register_CaptureUser</td><td>1</td><td>0.019</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>RegisterTests</td><td>TC23 - Đăng ký role DRIVER → tạo hồ sơ Driver, không tạo Customer</td><td>register_DriverRole</td><td>1</td><td>0.013</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>LoginTests</td><td>TC06 - Đăng nhập thành công</td><td>login_Success</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>LoginTests</td><td>TC07 - Sai mật khẩu → BadCredentialsException</td><td>login_WrongPassword</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>LoginTests</td><td>TC08 - Tài khoản bị vô hiệu hóa → UnauthorizedException</td><td>login_Inactive</td><td>1</td><td>0.010</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>LoginTests</td><td>TC09 - User không tồn tại → ResourceNotFoundException</td><td>login_NotFound</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>LoginTests</td><td>TC10 - InOrder kiểm tra thứ tự gọi dependency</td><td>login_InOrder</td><td>1</td><td>0.025</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>RefreshTests</td><td>TC11 - Refresh token thành công</td><td>refresh_Success</td><td>1</td><td>0.014</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>RefreshTests</td><td>TC12 - Token không hợp lệ → UnauthorizedException</td><td>refresh_Invalid</td><td>1</td><td>0.015</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>RefreshTests</td><td>TC13 - Token hết hạn → UnauthorizedException</td><td>refresh_Expired</td><td>1</td><td>0.011</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>PasswordTests</td><td>TC14 - Quên mật khẩu - gửi OTP thành công</td><td>forgotPassword_Success</td><td>1</td><td>0.014</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>PasswordTests</td><td>TC15 - Quên mật khẩu - email không tồn tại → ResourceNotFoundException</td><td>forgotPassword_NotFound</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>PasswordTests</td><td>TC16 - Reset mật khẩu thành công</td><td>resetPassword_Success</td><td>1</td><td>0.010</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>PasswordTests</td><td>TC17 - Reset mật khẩu - OTP sai → BadRequestException</td><td>resetPassword_BadOtp</td><td>1</td><td>0.013</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>PasswordTests</td><td>TC18 - Đổi mật khẩu thành công</td><td>changePassword_Success</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>PasswordTests</td><td>TC19 - Đổi mật khẩu - sai mật khẩu cũ → BadRequestException</td><td>changePassword_WrongOld</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>PasswordTests</td><td>TC20 - Logout revoke token thành công</td><td>logout_Success</td><td>1</td><td>0.011</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>PasswordTests</td><td>TC21 - Logout token không tồn tại → không throw exception</td><td>logout_NoToken</td><td>1</td><td>0.017</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>PasswordTests</td><td>TC22 - Get profile thành công</td><td>getProfile_Success</td><td>1</td><td>0.011</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>UpdateProfileTests</td><td>TC24 - Cập nhật hồ sơ thành công - đủ trường</td><td>updateProfile_Success_AllFields</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>UpdateProfileTests</td><td>TC25 - Cập nhật SĐT trùng người khác → DuplicateResourceException</td><td>updateProfile_DuplicatePhone</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
-<tr><td>AuthServiceImplTest</td><td>UpdateProfileTests</td><td>TC26 - Cập nhật hồ sơ - user không tồn tại → ResourceNotFoundException</td><td>updateProfile_UserNotFound</td><td>1</td><td>0.014</td><td>Đạt</td></tr>
-<tr><td>CustomerServiceImplTest</td><td>GetProfileTests</td><td>CS-TC01: Lấy profile thành công</td><td>getProfile_Success</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
-<tr><td>CustomerServiceImplTest</td><td>GetProfileTests</td><td>CS-TC02: Lấy profile - user không tồn tại → ResourceNotFoundException</td><td>getProfile_NotFound</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
-<tr><td>CustomerServiceImplTest</td><td>UpdateProfileTests</td><td>CS-TC03: Cập nhật profile - fullName thành công</td><td>updateProfile_FullName</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
-<tr><td>CustomerServiceImplTest</td><td>UpdateProfileTests</td><td>CS-TC04: Cập nhật profile - SĐT trùng → DuplicateResourceException</td><td>updateProfile_DuplicatePhone</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
-<tr><td>CustomerServiceImplTest</td><td>AddressTests</td><td>CS-TC05: Lấy danh sách địa chỉ thành công</td><td>getAddresses_Success</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
-<tr><td>CustomerServiceImplTest</td><td>AddressTests</td><td>CS-TC06: Thêm địa chỉ mới thành công</td><td>addAddress_Success</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
-<tr><td>CustomerServiceImplTest</td><td>AddressTests</td><td>CS-TC07: Thêm địa chỉ mặc định - reset các địa chỉ cũ</td><td>addAddress_SetDefault_ResetsOldDefaults</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
-<tr><td>CustomerServiceImplTest</td><td>AddressTests</td><td>CS-TC08: Cập nhật địa chỉ - thành công</td><td>updateAddress_Success</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
-<tr><td>CustomerServiceImplTest</td><td>AddressTests</td><td>CS-TC09: Cập nhật địa chỉ - không thuộc customer → BadRequestException</td><td>updateAddress_WrongCustomer</td><td>1</td><td>0.194</td><td>Đạt</td></tr>
-<tr><td>CustomerServiceImplTest</td><td>AddressTests</td><td>CS-TC10: Xóa địa chỉ - thành công</td><td>deleteAddress_Success</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
-<tr><td>CustomerServiceImplTest</td><td>AddressTests</td><td>CS-TC11: Xóa địa chỉ - không thuộc customer → BadRequestException</td><td>deleteAddress_WrongCustomer</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
-<tr><td>CustomerServiceImplTest</td><td>AddressTests</td><td>CS-TC12: Đặt địa chỉ mặc định - reset cũ và set mới</td><td>setDefaultAddress_Success</td><td>1</td><td>0.011</td><td>Đạt</td></tr>
-<tr><td>DistanceServiceImplTest</td><td>không</td><td>Khoảng cách giữa 2 điểm trùng nhau = 0</td><td>samePoint_ZeroDistance</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
-<tr><td>DistanceServiceImplTest</td><td>không</td><td>Q.1 → Q.3 HCM (~3-4km)</td><td>hcm_District1To3</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>SpeedApplicationTest</td><td>không</td><td></td><td>main_shouldNotThrowException</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
+<tr><td>SecurityConfigTest</td><td>không</td><td>TC-CFG-SEC-HP-01: PasswordEncoder dùng BCrypt và match đúng mật khẩu</td><td>passwordEncoder_Bcrypt</td><td>1</td><td>0.359</td><td>Đạt</td></tr>
+<tr><td>SecurityConfigTest</td><td>không</td><td>TC-CFG-SEC-HP-02: CORS cấu hình đúng origins, methods, headers, credentials, maxAge</td><td>corsConfigurationSource_TwoOrigins</td><td>1</td><td>0.012</td><td>Đạt</td></tr>
+<tr><td>SecurityConfigTest</td><td>không</td><td>TC-CFG-SEC-HP-03: authenticationManager ủy quyền cho AuthenticationConfiguration</td><td>authenticationManager_DelegatesToConfiguration</td><td>1</td><td>0.056</td><td>Đạt</td></tr>
+<tr><td>SecurityConfigTest</td><td>không</td><td>TC-CFG-SEC-ED-01: Một origin đơn vẫn được tách đúng</td><td>corsConfigurationSource_SingleOrigin</td><td>1</td><td>2.308</td><td>Đạt</td></tr>
+<tr><td>SecurityConfigWebTest</td><td>không</td><td>TC-CFG-WEB-HP-01: /auth/ping public không cần auth</td><td>authPath_IsPublic</td><td>1</td><td>0.019</td><td>Đạt</td></tr>
+<tr><td>SecurityConfigWebTest</td><td>không</td><td>TC-CFG-WEB-HP-02: /swagger-ui/** public không cần auth</td><td>swaggerUiPath_IsPublic</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>SecurityConfigWebTest</td><td>không</td><td>TC-CFG-WEB-HP-03: /v3/api-docs/** public không cần auth</td><td>apiDocsPath_IsPublic</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
+<tr><td>SecurityConfigWebTest</td><td>không</td><td>TC-CFG-WEB-HP-04: /swagger-ui.html public không cần auth</td><td>swaggerUiHtml_IsPublic</td><td>1</td><td>0.010</td><td>Đạt</td></tr>
+<tr><td>SecurityConfigWebTest</td><td>không</td><td>TC-CFG-WEB-HP-05: Preflight OPTIONS từ origin allowed trả CORS header</td><td>preflightOptions_AllowedOrigin</td><td>1</td><td>0.012</td><td>Đạt</td></tr>
+<tr><td>SecurityConfigWebTest</td><td>không</td><td>TC-CFG-WEB-HP-06: /admin/** cho phép ROLE_ADMIN</td><td>adminPath_WithAdminRole</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
+<tr><td>SecurityConfigWebTest</td><td>không</td><td>TC-CFG-WEB-HP-07: /drivers/** cho phép ROLE_DRIVER</td><td>driverPath_WithDriverRole</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
+<tr><td>SecurityConfigWebTest</td><td>không</td><td>TC-CFG-WEB-HP-08: /customers/** cho phép ROLE_CUSTOMER</td><td>customerPath_WithCustomerRole</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
+<tr><td>SecurityConfigWebTest</td><td>không</td><td>TC-CFG-WEB-HP-09: POST authenticated không cần CSRF</td><td>postRequest_CsrfDisabled</td><td>1</td><td>0.049</td><td>Đạt</td></tr>
+<tr><td>SecurityConfigWebTest</td><td>không</td><td>TC-CFG-WEB-HP-10: Bearer token hợp lệ tạo auth và session stateless</td><td>bearerToken_AuthenticatesStatelessly</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
+<tr><td>SecurityConfigWebTest</td><td>không</td><td>TC-CFG-WEB-ED-01: /admin/** không auth trả 403</td><td>adminPath_WithoutAuthentication</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
+<tr><td>SecurityConfigWebTest</td><td>không</td><td>TC-CFG-WEB-ED-02: /admin/** với ROLE_CUSTOMER trả 403</td><td>adminPath_WithCustomerRole</td><td>1</td><td>0.086</td><td>Đạt</td></tr>
+<tr><td>SecurityConfigWebTest</td><td>không</td><td>TC-CFG-WEB-ED-03: /drivers/** với ROLE_ADMIN trả 403</td><td>driverPath_WithAdminRole</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>SecurityConfigWebTest</td><td>không</td><td>TC-CFG-WEB-ED-04: Origin không allowed bị CORS từ chối 403</td><td>request_DisallowedOrigin</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>SecurityConfigWebTest</td><td>không</td><td>TC-CFG-WEB-ED-05: /orders/** không auth trả 403</td><td>ordersPath_WithoutAuthentication</td><td>1</td><td>0.016</td><td>Đạt</td></tr>
+<tr><td>SecurityConfigWebTest</td><td>không</td><td>TC-CFG-WEB-EX-01: Bearer token invalid bị nuốt lỗi, trả 403 không 500</td><td>invalidBearerToken_ReturnsForbidden</td><td>1</td><td>0.021</td><td>Đạt</td></tr>
+<tr><td>SwaggerConfigTest</td><td>không</td><td>TC-CFG-SWG-HP-01: OpenAPI info có title, version, description, contact đúng</td><td>openAPI_InfoIsCorrect</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>SwaggerConfigTest</td><td>không</td><td>TC-CFG-SWG-HP-02: Security requirement và Bearer scheme đúng HTTP/bearer/JWT</td><td>openAPI_BearerSecurityScheme</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>SwaggerConfigTest</td><td>không</td><td>TC-CFG-SWG-ED-01: Chỉ có đúng một security scheme và một requirement</td><td>openAPI_NoRedundantSecurityConfiguration</td><td>1</td><td>0.029</td><td>Đạt</td></tr>
+<tr><td>AdminControllerTest</td><td>không</td><td>AD-TC01: Dashboard trả 200 với thống kê</td><td>getDashboard_Success</td><td>1</td><td>0.011</td><td>Đạt</td></tr>
+<tr><td>AdminControllerTest</td><td>không</td><td>AD-TC02: Danh sách người dùng trả 200 với Page đúng tham số</td><td>getAllUsers_Success</td><td>1</td><td>0.343</td><td>Đạt</td></tr>
+<tr><td>AdminControllerTest</td><td>không</td><td>AD-TC03: Chi tiết người dùng trả 200 với UserResponse</td><td>getUserById_Success</td><td>1</td><td>0.019</td><td>Đạt</td></tr>
+<tr><td>AdminControllerTest</td><td>không</td><td>AD-TC04: Kích hoạt người dùng trả 200 với message tương ứng</td><td>toggleUserActive_ActiveTrue</td><td>1</td><td>0.021</td><td>Đạt</td></tr>
+<tr><td>AdminControllerTest</td><td>không</td><td>AD-TC05: Vô hiệu hóa người dùng trả 200 với message tương ứng</td><td>toggleUserActive_ActiveFalse</td><td>1</td><td>0.018</td><td>Đạt</td></tr>
+<tr><td>AdminControllerTest</td><td>không</td><td>AD-TC06: Xóa người dùng trả 200, không có data</td><td>deleteUser_Success</td><td>1</td><td>0.019</td><td>Đạt</td></tr>
+<tr><td>AdminControllerTest</td><td>không</td><td>AD-TC07: Danh sách audit log trả 200 với Page</td><td>getAllLogs_Success</td><td>1</td><td>0.022</td><td>Đạt</td></tr>
+<tr><td>AdminControllerTest</td><td>không</td><td>AD-TC08: Audit log theo user trả 200 với Page</td><td>getUserLogs_Success</td><td>1</td><td>0.045</td><td>Đạt</td></tr>
+<tr><td>AdminControllerTest</td><td>không</td><td>AD-TC09: Danh sách đơn hàng theo trạng thái trả 200 với Page</td><td>getOrders_Success</td><td>1</td><td>0.032</td><td>Đạt</td></tr>
+<tr><td>AdminControllerTest</td><td>không</td><td>AD-TC10: User không tồn tại trả 404 với message ResourceNotFoundException</td><td>getUserById_NotFound</td><td>1</td><td>0.017</td><td>Đạt</td></tr>
+<tr><td>AdminControllerTest</td><td>không</td><td>AD-TC11: AccessDeniedException trả 403 với message cố định</td><td>getUserById_AccessDenied</td><td>1</td><td>0.032</td><td>Đạt</td></tr>
+<tr><td>AdminControllerTest</td><td>không</td><td>AD-TC12: Danh sách người dùng rỗng trả 200 với Page rỗng</td><td>getAllUsers_Empty</td><td>1</td><td>0.030</td><td>Đạt</td></tr>
+<tr><td>AuthControllerTest</td><td>không</td><td>AU-TC01: Đăng ký thành công trả 201 và delegate RegisterRequest đầy đủ</td><td>register_Success</td><td>1</td><td>0.017</td><td>Đạt</td></tr>
+<tr><td>AuthControllerTest</td><td>không</td><td>AU-TC02: Đăng nhập thành công trả 200 và delegate LoginRequest</td><td>login_Success</td><td>1</td><td>0.020</td><td>Đạt</td></tr>
+<tr><td>AuthControllerTest</td><td>không</td><td>AU-TC03: Refresh token thành công trả 200 và delegate RefreshTokenRequest</td><td>refreshToken_Success</td><td>1</td><td>0.020</td><td>Đạt</td></tr>
+<tr><td>AuthControllerTest</td><td>không</td><td>AU-TC04: Quên mật khẩu trả 200, không có data và delegate email</td><td>forgotPassword_Success</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
+<tr><td>AuthControllerTest</td><td>không</td><td>AU-TC05: Reset mật khẩu trả 200, không có data và delegate đủ tham số</td><td>resetPassword_Success</td><td>1</td><td>0.023</td><td>Đạt</td></tr>
+<tr><td>AuthControllerTest</td><td>không</td><td>AU-TC06: Đổi mật khẩu trả 200 và delegate principal cùng ChangePasswordRequest</td><td>changePassword_Success</td><td>1</td><td>0.273</td><td>Đạt</td></tr>
+<tr><td>AuthControllerTest</td><td>không</td><td>AU-TC07: Đăng xuất trả 200 và delegate email cùng refresh token</td><td>logout_Success</td><td>1</td><td>0.024</td><td>Đạt</td></tr>
+<tr><td>AuthControllerTest</td><td>không</td><td>AU-TC08: Lấy profile trả 200 với dữ liệu UserResponse</td><td>getProfile_Success</td><td>1</td><td>0.015</td><td>Đạt</td></tr>
+<tr><td>AuthControllerTest</td><td>không</td><td>AU-TC09: Cập nhật profile trả 200 và delegate UpdateProfileRequest</td><td>updateProfile_Success</td><td>1</td><td>0.016</td><td>Đạt</td></tr>
+<tr><td>AuthControllerTest</td><td>không</td><td>AU-TC10: Email đã tồn tại trả 409 với message của DuplicateResourceException</td><td>register_DuplicateEmail</td><td>1</td><td>0.038</td><td>Đạt</td></tr>
+<tr><td>AuthControllerTest</td><td>không</td><td>AU-TC11: Sai mật khẩu trả 401 với message cố định</td><td>login_BadCredentials</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
+<tr><td>AuthControllerTest</td><td>không</td><td>AU-TC12: Refresh token không hợp lệ trả 401 với message service</td><td>refreshToken_Unauthorized</td><td>1</td><td>0.010</td><td>Đạt</td></tr>
+<tr><td>AuthControllerTest</td><td>không</td><td>AU-TC13: Lỗi không xác định trả 500 với message hệ thống</td><td>register_UnexpectedError</td><td>1</td><td>0.033</td><td>Đạt</td></tr>
+<tr><td>AuthControllerTest</td><td>không</td><td>AU-TC14: Mật khẩu mới quá ngắn trả 400 và không gọi service</td><td>changePassword_InvalidNewPassword</td><td>1</td><td>0.026</td><td>Đạt</td></tr>
+<tr><td>AuthControllerTest</td><td>không</td><td>AU-TC15: Cập nhật profile với body rỗng vẫn delegate các trường null</td><td>updateProfile_EmptyBody</td><td>1</td><td>0.034</td><td>Đạt</td></tr>
+<tr><td>CustomerControllerTest</td><td>không</td><td>CU-TC01: Lấy danh sách địa chỉ trả 200 với dữ liệu</td><td>getAddresses_Success</td><td>1</td><td>0.067</td><td>Đạt</td></tr>
+<tr><td>CustomerControllerTest</td><td>không</td><td>CU-TC02: Thêm địa chỉ trả 201 và delegate AddressRequest</td><td>addAddress_Success</td><td>1</td><td>0.022</td><td>Đạt</td></tr>
+<tr><td>CustomerControllerTest</td><td>không</td><td>CU-TC03: Cập nhật địa chỉ trả 200 và delegate đúng id</td><td>updateAddress_Success</td><td>1</td><td>0.029</td><td>Đạt</td></tr>
+<tr><td>CustomerControllerTest</td><td>không</td><td>CU-TC04: Xóa địa chỉ trả 200, không có data</td><td>deleteAddress_Success</td><td>1</td><td>0.013</td><td>Đạt</td></tr>
+<tr><td>CustomerControllerTest</td><td>không</td><td>CU-TC05: Tên liên hệ trống trả 400 và không gọi service</td><td>addAddress_BlankContactName</td><td>1</td><td>0.020</td><td>Đạt</td></tr>
+<tr><td>CustomerControllerTest</td><td>không</td><td>CU-TC06: Danh sách địa chỉ rỗng trả 200 với mảng rỗng</td><td>getAddresses_Empty</td><td>1</td><td>0.014</td><td>Đạt</td></tr>
+<tr><td>CustomerControllerTest</td><td>không</td><td>CU-TC07: Địa chỉ không tồn tại trả 404 và không gọi method khác</td><td>updateAddress_NotFound</td><td>1</td><td>0.014</td><td>Đạt</td></tr>
+<tr><td>DriverControllerTest</td><td>không</td><td>DR-TC01: Bật nhận đơn trả 200 với message tương ứng</td><td>toggleAvailability_AvailableTrue</td><td>1</td><td>0.019</td><td>Đạt</td></tr>
+<tr><td>DriverControllerTest</td><td>không</td><td>DR-TC02: Tắt nhận đơn trả 200 với message tương ứng</td><td>toggleAvailability_AvailableFalse</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
+<tr><td>DriverControllerTest</td><td>không</td><td>DR-TC03: Nhận đơn trả 200 với OrderResponse</td><td>acceptOrder_Success</td><td>1</td><td>0.014</td><td>Đạt</td></tr>
+<tr><td>DriverControllerTest</td><td>không</td><td>DR-TC04: Từ chối đơn trả 200, không có data</td><td>rejectOrder_Success</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
+<tr><td>DriverControllerTest</td><td>không</td><td>DR-TC05: Hoàn thành giao hàng trả 200 với OrderResponse</td><td>completeDelivery_Success</td><td>1</td><td>0.013</td><td>Đạt</td></tr>
+<tr><td>DriverControllerTest</td><td>không</td><td>DR-TC06: Lịch sử giao hàng trả 200 với Page đúng tham số</td><td>getDeliveryHistory_Success</td><td>1</td><td>0.123</td><td>Đạt</td></tr>
+<tr><td>DriverControllerTest</td><td>không</td><td>DR-TC07: Danh sách đơn khả dụng trả 200 với dữ liệu</td><td>getAvailableOrders_Success</td><td>1</td><td>0.015</td><td>Đạt</td></tr>
+<tr><td>DriverControllerTest</td><td>không</td><td>DR-TC08: Thu nhập tài xế trả 200 với BigDecimal</td><td>getEarnings_Success</td><td>1</td><td>0.017</td><td>Đạt</td></tr>
+<tr><td>DriverControllerTest</td><td>không</td><td>DR-TC09: Hồ sơ tài xế trả 200 với DriverResponse</td><td>getDriverProfile_Success</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
+<tr><td>DriverControllerTest</td><td>không</td><td>DR-TC10: Driver không tồn tại trả 404 với message ResourceNotFoundException</td><td>getDriverProfile_NotFound</td><td>1</td><td>0.010</td><td>Đạt</td></tr>
+<tr><td>DriverControllerTest</td><td>không</td><td>DR-TC11: Lịch sử giao hàng rỗng trả 200 với Page rỗng</td><td>getDeliveryHistory_Empty</td><td>1</td><td>0.014</td><td>Đạt</td></tr>
+<tr><td>NotificationControllerTest</td><td>không</td><td>NO-TC01: Danh sách thông báo trả 200 với Pageable đúng tham số</td><td>getUserNotifications_Success</td><td>1</td><td>0.069</td><td>Đạt</td></tr>
+<tr><td>NotificationControllerTest</td><td>không</td><td>NO-TC02: Đánh dấu đã đọc trả 200, không có data</td><td>markAsRead_Success</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
+<tr><td>NotificationControllerTest</td><td>không</td><td>NO-TC03: Xóa thông báo trả 200, không có data</td><td>deleteNotification_Success</td><td>1</td><td>0.014</td><td>Đạt</td></tr>
+<tr><td>NotificationControllerTest</td><td>không</td><td>NO-TC04: Số thông báo chưa đọc trả 200 với số đếm</td><td>getUnreadCount_Success</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
+<tr><td>NotificationControllerTest</td><td>không</td><td>NO-TC05: Gửi thông báo trả 200, không có data</td><td>sendNotification_Success</td><td>1</td><td>0.011</td><td>Đạt</td></tr>
+<tr><td>NotificationControllerTest</td><td>không</td><td>NO-TC06: Gửi thông báo đơn hàng trả 200, không có data</td><td>sendOrderNotification_Success</td><td>1</td><td>0.010</td><td>Đạt</td></tr>
+<tr><td>NotificationControllerTest</td><td>không</td><td>NO-TC07: Notification không tồn tại trả 404 với message ResourceNotFoundException</td><td>markAsRead_NotFound</td><td>1</td><td>0.015</td><td>Đạt</td></tr>
+<tr><td>NotificationControllerTest</td><td>không</td><td>NO-TC08: Số thông báo chưa đọc bằng 0 trả 200 với data 0</td><td>getUnreadCount_Zero</td><td>1</td><td>0.010</td><td>Đạt</td></tr>
+<tr><td>OrderControllerTest</td><td>không</td><td>OR-TC01: Tạo đơn hàng trả 201 và delegate CreateOrderRequest</td><td>createOrder_Success</td><td>1</td><td>0.025</td><td>Đạt</td></tr>
+<tr><td>OrderControllerTest</td><td>không</td><td>OR-TC02: Lấy đơn hàng theo id trả 200 với OrderResponse</td><td>getOrderById_Success</td><td>1</td><td>0.012</td><td>Đạt</td></tr>
+<tr><td>OrderControllerTest</td><td>không</td><td>OR-TC03: Lịch sử trạng thái đơn hàng trả 200 với dữ liệu</td><td>getOrderHistory_Success</td><td>1</td><td>0.011</td><td>Đạt</td></tr>
+<tr><td>OrderControllerTest</td><td>không</td><td>OR-TC04: Lấy đơn hàng theo mã trả 200 với OrderResponse</td><td>getOrderByCode_Success</td><td>1</td><td>0.015</td><td>Đạt</td></tr>
+<tr><td>OrderControllerTest</td><td>không</td><td>OR-TC05: Đơn hàng của khách trả 200 với Page đúng tham số</td><td>getCustomerOrders_Success</td><td>1</td><td>0.015</td><td>Đạt</td></tr>
+<tr><td>OrderControllerTest</td><td>không</td><td>OR-TC06: Cập nhật trạng thái lấy changedBy từ profile trước khi gọi service</td><td>updateStatus_Success</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>OrderControllerTest</td><td>không</td><td>OR-TC07: Hủy đơn lấy cancelledBy từ profile trước khi gọi service</td><td>cancelOrder_Success</td><td>1</td><td>0.012</td><td>Đạt</td></tr>
+<tr><td>OrderControllerTest</td><td>không</td><td>OR-TC08: Thiếu địa chỉ lấy hàng trả 400 và không gọi service nào</td><td>createOrder_MissingPickupAddress</td><td>1</td><td>0.024</td><td>Đạt</td></tr>
+<tr><td>OrderControllerTest</td><td>không</td><td>OR-TC09: Danh sách đơn hàng rỗng trả 200 với Page rỗng</td><td>getCustomerOrders_Empty</td><td>1</td><td>0.021</td><td>Đạt</td></tr>
+<tr><td>OrderControllerTest</td><td>không</td><td>OR-TC10: Thanh toán thất bại trả 402 với message PaymentFailedException</td><td>createOrder_PaymentFailed</td><td>1</td><td>0.029</td><td>Đạt</td></tr>
+<tr><td>OrderControllerTest</td><td>không</td><td>OR-TC11: Profile lỗi trả 404 và không gọi orderService</td><td>updateStatus_ProfileNotFound</td><td>1</td><td>0.011</td><td>Đạt</td></tr>
+<tr><td>ReviewControllerTest</td><td>không</td><td>RE-TC01: Tạo đánh giá trả 201 với ReviewResponse</td><td>createReview_Success</td><td>1</td><td>0.010</td><td>Đạt</td></tr>
+<tr><td>ReviewControllerTest</td><td>không</td><td>RE-TC02: Đánh giá của đơn hàng trả 200 với ReviewResponse</td><td>getOrderReview_Success</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
+<tr><td>ReviewControllerTest</td><td>không</td><td>RE-TC03: Đánh giá của tài xế trả 200 với Page đúng tham số</td><td>getDriverReviews_Success</td><td>1</td><td>0.016</td><td>Đạt</td></tr>
+<tr><td>ReviewControllerTest</td><td>không</td><td>RE-TC04: Rating ngoài 1..5 trả 400 với message BadRequestException</td><td>createReview_InvalidRating</td><td>1</td><td>0.051</td><td>Đạt</td></tr>
+<tr><td>ReviewControllerTest</td><td>không</td><td>RE-TC05: Danh sách đánh giá rỗng trả 200 với Page rỗng</td><td>getDriverReviews_Empty</td><td>1</td><td>0.017</td><td>Đạt</td></tr>
+<tr><td>VoucherControllerTest</td><td>không</td><td>VO-TC01: Voucher active trả 200 và map entity sang VoucherResponse</td><td>getActiveVouchers_Success</td><td>1</td><td>0.020</td><td>Đạt</td></tr>
+<tr><td>VoucherControllerTest</td><td>không</td><td>VO-TC02: Tất cả voucher trả 200 và map entity sang VoucherResponse</td><td>getAllVouchers_Success</td><td>1</td><td>0.015</td><td>Đạt</td></tr>
+<tr><td>VoucherControllerTest</td><td>không</td><td>VO-TC03: Toggle voucher trả 200 với trạng thái mới</td><td>toggleActive_Success</td><td>1</td><td>0.013</td><td>Đạt</td></tr>
+<tr><td>VoucherControllerTest</td><td>không</td><td>VO-TC04: Chi tiết voucher trả 200 với VoucherResponse</td><td>getVoucherById_Success</td><td>1</td><td>0.011</td><td>Đạt</td></tr>
+<tr><td>VoucherControllerTest</td><td>không</td><td>VO-TC05: Validate voucher trả 200 với message hợp lệ</td><td>validateVoucher_Success</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
+<tr><td>VoucherControllerTest</td><td>không</td><td>VO-TC06: Tạo voucher trả 201 và map đầy đủ VoucherRequest</td><td>createVoucher_Success</td><td>1</td><td>0.027</td><td>Đạt</td></tr>
+<tr><td>VoucherControllerTest</td><td>không</td><td>VO-TC07: Tạo voucher không truyền minOrderValue/usageLimit dùng default</td><td>createVoucher_DefaultsApplied</td><td>1</td><td>0.016</td><td>Đạt</td></tr>
+<tr><td>VoucherControllerTest</td><td>không</td><td>VO-TC08: Thiếu discountValue trả 400 và không gọi service</td><td>createVoucher_MissingDiscountValue</td><td>1</td><td>0.081</td><td>Đạt</td></tr>
+<tr><td>VoucherControllerTest</td><td>không</td><td>VO-TC09: Voucher hết hạn trả 400 với message VoucherExpiredException</td><td>validateVoucher_Expired</td><td>1</td><td>0.028</td><td>Đạt</td></tr>
+<tr><td>VoucherControllerTest</td><td>không</td><td>VO-TC10: Danh sách voucher active rỗng trả 200 với mảng rỗng</td><td>getActiveVouchers_Empty</td><td>1</td><td>0.010</td><td>Đạt</td></tr>
+<tr><td>WalletControllerTest</td><td>không</td><td>WA-TC01: Xem ví tài xế trả 200 với số dư</td><td>getWallet_Success</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
+<tr><td>WalletControllerTest</td><td>không</td><td>WA-TC02: Lịch sử giao dịch trả 200 với Page đúng tham số</td><td>getTransactions_Success</td><td>1</td><td>0.025</td><td>Đạt</td></tr>
+<tr><td>WalletControllerTest</td><td>không</td><td>WA-TC03: Rút tiền trả 200 với số dư mới</td><td>withdraw_Success</td><td>1</td><td>0.010</td><td>Đạt</td></tr>
+<tr><td>WalletControllerTest</td><td>không</td><td>WA-TC04: Số dư không đủ trả 400 với message BadRequestException</td><td>withdraw_InsufficientBalance</td><td>1</td><td>0.049</td><td>Đạt</td></tr>
+<tr><td>WalletControllerTest</td><td>không</td><td>WA-TC05: Lịch sử giao dịch rỗng trả 200 với Page rỗng</td><td>getTransactions_Empty</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
+<tr><td>RequestDeserializationTest</td><td>không</td><td>TC-DTO-DES-COR-HP-01: CreateOrderRequest parse scheduledTime ISO và packageWeight</td><td>createOrder_ParsesIsoDateAndDecimal</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
+<tr><td>RequestDeserializationTest</td><td>không</td><td>TC-DTO-DES-VCH-HP-01: VoucherRequest parse startDate/endDate ISO</td><td>voucher_ParsesIsoDates</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>RequestDeserializationTest</td><td>không</td><td>TC-DTO-DES-COR-ED-01: JSON thiếu scheduledTime cho field null, không lỗi</td><td>createOrder_MissingScheduledTimeIsNull</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>RequestDeserializationTest</td><td>không</td><td>TC-DTO-DES-COR-EX-01: scheduledTime sai định dạng ném JsonProcessingException</td><td>createOrder_InvalidScheduledTimeThrows</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>RequestDeserializationTest</td><td>không</td><td>TC-DTO-DES-COR-EX-02: packageWeight sai kiểu ném JsonProcessingException</td><td>createOrder_InvalidPackageWeightThrows</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>RequestDeserializationTest</td><td>không</td><td>TC-DTO-DES-VCH-EX-01: startDate sai định dạng ném JsonProcessingException</td><td>voucher_InvalidStartDateThrows</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-ADR-HP-01: AddressRequest hợp lệ không có violation</td><td>address_Valid</td><td>1</td><td>0.010</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-ADR-ED-01: AddressRequest contactName rỗng vi phạm NotBlank</td><td>address_BlankContactName</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-ADR-ED-02: AddressRequest contactPhone rỗng vi phạm NotBlank</td><td>address_BlankContactPhone</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-ADR-ED-03: AddressRequest addressLine rỗng vi phạm NotBlank</td><td>address_BlankAddressLine</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-ADR-ED-04: AddressRequest contactName chỉ khoảng trắng vi phạm NotBlank</td><td>address_WhitespaceContactName</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-CHP-HP-01: ChangePasswordRequest hợp lệ không có violation</td><td>changePassword_Valid</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-CHP-ED-01: currentPassword rỗng vi phạm NotBlank</td><td>changePassword_BlankCurrentPassword</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-CHP-ED-02: newPassword rỗng vi phạm NotBlank</td><td>changePassword_BlankNewPassword</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-CHP-ED-03: newPassword 5 ký tự vi phạm Size</td><td>changePassword_ShortNewPassword</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-CHP-ED-04: newPassword 101 ký tự vi phạm Size</td><td>changePassword_LongNewPassword</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-COR-HP-01: CreateOrderRequest hợp lệ không có violation</td><td>createOrder_Valid</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-COR-ED-01: pickupAddress rỗng vi phạm NotBlank</td><td>createOrder_BlankPickupAddress</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-COR-ED-02: pickupContactName rỗng vi phạm NotBlank</td><td>createOrder_BlankPickupContactName</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-COR-ED-03: pickupContactPhone rỗng vi phạm NotBlank</td><td>createOrder_BlankPickupContactPhone</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-COR-ED-04: deliveryAddress rỗng vi phạm NotBlank</td><td>createOrder_BlankDeliveryAddress</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-COR-ED-05: deliveryContactName rỗng vi phạm NotBlank</td><td>createOrder_BlankDeliveryContactName</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-COR-ED-06: deliveryContactPhone rỗng vi phạm NotBlank</td><td>createOrder_BlankDeliveryContactPhone</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-COR-ED-07: deliveryType rỗng vi phạm NotBlank</td><td>createOrder_BlankDeliveryType</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-COR-ED-08: packageWeight âm vi phạm DecimalMin</td><td>createOrder_NegativePackageWeight</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-COR-ED-09: packageWeight bằng 0 hợp lệ tại biên</td><td>createOrder_ZeroPackageWeightIsValid</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-LGN-HP-01: LoginRequest hợp lệ không có violation</td><td>login_Valid</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-LGN-ED-01: email rỗng vi phạm NotBlank</td><td>login_BlankEmail</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-LGN-ED-02: email sai định dạng vi phạm Email</td><td>login_InvalidEmail</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-LGN-ED-03: password rỗng vi phạm NotBlank</td><td>login_BlankPassword</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-LGN-ED-04: password 5 ký tự vi phạm Size</td><td>login_ShortPassword</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-RFT-HP-01: RefreshTokenRequest hợp lệ không có violation</td><td>refreshToken_Valid</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-RFT-ED-01: refreshToken rỗng vi phạm NotBlank</td><td>refreshToken_Blank</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-REG-HP-01: RegisterRequest hợp lệ không có violation</td><td>register_Valid</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-REG-ED-01: email rỗng vi phạm NotBlank</td><td>register_BlankEmail</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-REG-ED-02: email sai định dạng vi phạm Email</td><td>register_InvalidEmail</td><td>1</td><td>0.011</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-REG-ED-03: password rỗng vi phạm NotBlank</td><td>register_BlankPassword</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-REG-ED-04: password 5 ký tự vi phạm Size</td><td>register_ShortPassword</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-REG-ED-05: password 101 ký tự vi phạm Size</td><td>register_LongPassword</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-REG-ED-06: fullName rỗng vi phạm NotBlank</td><td>register_BlankFullName</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-REG-ED-07: fullName 1 ký tự vi phạm Size</td><td>register_ShortFullName</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-REG-ED-08: fullName 101 ký tự vi phạm Size</td><td>register_LongFullName</td><td>1</td><td>0.012</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-REG-ED-09: phone rỗng vi phạm NotBlank</td><td>register_BlankPhone</td><td>1</td><td>0.011</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-REG-ED-10: phone sai định dạng vi phạm Pattern</td><td>register_InvalidPhone</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-REG-ED-11: role rỗng vi phạm NotBlank</td><td>register_BlankRole</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-UPD-HP-01: UpdateProfileRequest hợp lệ không có violation</td><td>updateProfile_Valid</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-UPD-ED-01: fullName 1 ký tự vi phạm Size</td><td>updateProfile_ShortFullName</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-UPD-ED-02: fullName 101 ký tự vi phạm Size</td><td>updateProfile_LongFullName</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-UPD-ED-03: fullName 2 và 100 ký tự hợp lệ tại biên</td><td>updateProfile_BoundaryFullNameIsValid</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-VCH-HP-01: VoucherRequest hợp lệ không có violation</td><td>voucher_Valid</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-VCH-ED-01: code rỗng vi phạm NotBlank</td><td>voucher_BlankCode</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-VCH-ED-02: discountType rỗng vi phạm NotBlank</td><td>voucher_BlankDiscountType</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-VCH-ED-03: discountValue null vi phạm NotNull</td><td>voucher_NullDiscountValue</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-VCH-ED-04: discountValue bằng 0 vi phạm Positive</td><td>voucher_ZeroDiscountValue</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-VCH-ED-05: discountValue âm vi phạm Positive</td><td>voucher_NegativeDiscountValue</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-VCH-ED-06: startDate null vi phạm NotNull</td><td>voucher_NullStartDate</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>RequestValidationTest</td><td>không</td><td>TC-DTO-REQ-VCH-ED-07: endDate null vi phạm NotNull</td><td>voucher_NullEndDate</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>ApiResponseTest</td><td>không</td><td>TC-DTO-API-HP-01: success(data) đặt success, message mặc định, data, timestamp</td><td>successWithData</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>ApiResponseTest</td><td>không</td><td>TC-DTO-API-HP-02: success(message, data) giữ đúng message và data</td><td>successWithMessageAndData</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>ApiResponseTest</td><td>không</td><td>TC-DTO-API-HP-03: success(message) để data null</td><td>successWithMessageOnly</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>ApiResponseTest</td><td>không</td><td>TC-DTO-API-HP-04: error(message) đặt success false và data null</td><td>errorWithMessage</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>ApiResponseTest</td><td>không</td><td>TC-DTO-API-HP-05: validationError(map) đặt message và errors</td><td>validationErrorWithMap</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>ApiResponseTest</td><td>không</td><td>TC-DTO-API-ED-01: data/errors null bị bỏ khỏi JSON, timestamp là chuỗi ISO</td><td>nullFieldsAreOmitted</td><td>1</td><td>0.013</td><td>Đạt</td></tr>
+<tr><td>ResponseSerializationTest</td><td>không</td><td>TC-DTO-RES-ADR-HP-01: AddressResponse serialize camelCase và round-trip</td><td>address_RoundTrip</td><td>1</td><td>0.019</td><td>Đạt</td></tr>
+<tr><td>ResponseSerializationTest</td><td>không</td><td>TC-DTO-RES-DRV-HP-01: DriverResponse serialize camelCase và round-trip</td><td>driver_RoundTrip</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>ResponseSerializationTest</td><td>không</td><td>TC-DTO-RES-DASH-HP-01: DashboardResponse serialize số liệu và round-trip</td><td>dashboard_RoundTrip</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>ResponseSerializationTest</td><td>không</td><td>TC-DTO-RES-JWT-HP-01: JwtResponse serialize token/roles và round-trip</td><td>jwt_RoundTrip</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>ResponseSerializationTest</td><td>không</td><td>TC-DTO-RES-LOG-HP-01: LogResponse serialize createdAt ISO và round-trip</td><td>log_RoundTrip</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>ResponseSerializationTest</td><td>không</td><td>TC-DTO-RES-NTF-HP-01: NotificationResponse serialize isRead và round-trip</td><td>notification_RoundTrip</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>ResponseSerializationTest</td><td>không</td><td>TC-DTO-RES-ORH-HP-01: OrderHistoryResponse giữ nguyên chuỗi createdAt</td><td>orderHistory_RoundTrip</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>ResponseSerializationTest</td><td>không</td><td>TC-DTO-RES-ORD-HP-01: OrderResponse serialize đủ field và round-trip</td><td>order_RoundTrip</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
+<tr><td>ResponseSerializationTest</td><td>không</td><td>TC-DTO-RES-ORD-ED-01: OrderResponse optional field null vẫn có key và round-trip null</td><td>order_NullOptionalFieldsAreSerialized</td><td>1</td><td>0.012</td><td>Đạt</td></tr>
+<tr><td>ResponseSerializationTest</td><td>không</td><td>TC-DTO-RES-REV-HP-01: ReviewResponse serialize createdAt ISO và round-trip</td><td>review_RoundTrip</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>ResponseSerializationTest</td><td>không</td><td>TC-DTO-RES-TXN-HP-01: TransactionResponse serialize createdAt ISO và round-trip</td><td>transaction_RoundTrip</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>ResponseSerializationTest</td><td>không</td><td>TC-DTO-RES-USER-HP-01: UserResponse giữ chuỗi createdAt và cờ isActive/isVerified</td><td>user_RoundTrip</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>ResponseSerializationTest</td><td>không</td><td>TC-DTO-RES-VCH-HP-01: VoucherResponse serialize ngày ISO và round-trip</td><td>voucher_RoundTrip</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>ResponseSerializationTest</td><td>không</td><td>TC-DTO-RES-WAL-HP-01: WalletResponse serialize ngày ISO và round-trip</td><td>wallet_RoundTrip</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-USER-HP-01: User mặc định đúng và callback cập nhật timestamp</td><td>user_DefaultsAndCallbacks</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-USER-ED-01: User giữ nguyên giá trị non-default qua callback</td><td>user_NonDefaultPreserved</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-CUS-HP-01: Customer mặc định đúng và callback cập nhật timestamp</td><td>customer_DefaultsAndCallbacks</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-CUS-ED-01: Customer giữ nguyên giá trị non-default qua callback</td><td>customer_NonDefaultPreserved</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-DRV-HP-01: Driver mặc định đúng và callback cập nhật timestamp</td><td>driver_DefaultsAndCallbacks</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-DRV-ED-01: Driver giữ nguyên giá trị non-default qua callback</td><td>driver_NonDefaultPreserved</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-ADR-HP-01: Address mặc định đúng và callback cập nhật timestamp</td><td>address_DefaultsAndCallbacks</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-ADR-ED-01: Address giữ nguyên giá trị non-default qua callback</td><td>address_NonDefaultPreserved</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-ORD-HP-01: Order mặc định đúng và callback cập nhật timestamp</td><td>order_DefaultsAndCallbacks</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-ORD-ED-01: Order giữ nguyên giá trị non-default qua callback</td><td>order_NonDefaultPreserved</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-ORH-HP-01: OrderHistory không có default và onCreate chỉ set createdAt</td><td>orderHistory_DefaultsAndCallback</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-ORH-ED-01: OrderHistory giữ nguyên giá trị non-default qua callback</td><td>orderHistory_NonDefaultPreserved</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-PAY-HP-01: Payment mặc định đúng và callback cập nhật timestamp</td><td>payment_DefaultsAndCallbacks</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-PAY-ED-01: Payment giữ nguyên giá trị non-default qua callback</td><td>payment_NonDefaultPreserved</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-TXN-HP-01: Transaction không có default và onCreate chỉ set createdAt</td><td>transaction_DefaultsAndCallback</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-TXN-ED-01: Transaction giữ nguyên giá trị non-default qua callback</td><td>transaction_NonDefaultPreserved</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-WAL-HP-01: Wallet mặc định đúng và callback cập nhật timestamp</td><td>wallet_DefaultsAndCallbacks</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-WAL-ED-01: Wallet giữ nguyên số dư non-default qua callback</td><td>wallet_NonDefaultPreserved</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-VCH-HP-01: Voucher mặc định đúng và callback cập nhật timestamp</td><td>voucher_DefaultsAndCallbacks</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-VCH-ED-01: Voucher giữ nguyên giá trị non-default qua callback</td><td>voucher_NonDefaultPreserved</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-REV-HP-01: Review không có default và onCreate chỉ set createdAt</td><td>review_DefaultsAndCallback</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-REV-ED-01: Review giữ nguyên giá trị non-default qua callback</td><td>review_NonDefaultPreserved</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-NTF-HP-01: Notification mặc định đúng và onCreate chỉ set createdAt</td><td>notification_DefaultsAndCallback</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-NTF-ED-01: Notification giữ nguyên giá trị non-default qua callback</td><td>notification_NonDefaultPreserved</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-OTP-HP-01: OtpCode mặc định đúng và onCreate chỉ set createdAt</td><td>otpCode_DefaultsAndCallback</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-OTP-ED-01: OtpCode giữ nguyên giá trị non-default qua callback</td><td>otpCode_NonDefaultPreserved</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-RFT-HP-01: RefreshToken mặc định đúng và onCreate chỉ set createdAt</td><td>refreshToken_DefaultsAndCallback</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-RFT-ED-01: RefreshToken giữ nguyên trạng thái revoked qua callback</td><td>refreshToken_NonDefaultPreserved</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-ROL-HP-01: Role không có default và onCreate chỉ set createdAt</td><td>role_DefaultsAndCallback</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-ROL-ED-01: Role giữ nguyên giá trị non-default qua callback</td><td>role_NonDefaultPreserved</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-LOG-HP-01: Log không có default và onCreate chỉ set createdAt</td><td>log_DefaultsAndCallback</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>EntityDefaultsAndLifecycleTest</td><td>không</td><td>TC-ENT-LOG-ED-01: Log giữ nguyên giá trị non-default qua callback</td><td>log_NonDefaultPreserved</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>DomainExceptionTest</td><td>không</td><td>TC-EXC-DOM-HP-01: BadRequestException giữ message và map 400</td><td>badRequest_MessageAndStatus</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>DomainExceptionTest</td><td>không</td><td>TC-EXC-DOM-HP-02: ResourceNotFoundException giữ message và map 404</td><td>resourceNotFound_MessageAndStatus</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>DomainExceptionTest</td><td>không</td><td>TC-EXC-DOM-HP-03: ResourceNotFoundException format message theo resource/field/value</td><td>resourceNotFound_FormattedMessage</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>DomainExceptionTest</td><td>không</td><td>TC-EXC-DOM-HP-04: DuplicateResourceException giữ message và map 409</td><td>duplicateResource_MessageAndStatus</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>DomainExceptionTest</td><td>không</td><td>TC-EXC-DOM-HP-05: UnauthorizedException giữ message và map 401</td><td>unauthorized_MessageAndStatus</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>DomainExceptionTest</td><td>không</td><td>TC-EXC-DOM-HP-06: VoucherExpiredException giữ message và không có @ResponseStatus</td><td>voucherExpired_MessageAndNoStatus</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>DomainExceptionTest</td><td>không</td><td>TC-EXC-DOM-HP-07: PaymentFailedException giữ message và không có @ResponseStatus</td><td>paymentFailed_MessageAndNoStatus</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>DomainExceptionTest</td><td>không</td><td>TC-EXC-DOM-ED-01: Constructor nhận message null không ném và giữ null</td><td>nullMessage_IsAccepted</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>GlobalExceptionHandlerTest</td><td>không</td><td>TC-EXC-HND-HP-01: ResourceNotFoundException trả 404 với message gốc</td><td>resourceNotFound_Returns404</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>GlobalExceptionHandlerTest</td><td>không</td><td>TC-EXC-HND-HP-02: DuplicateResourceException trả 409</td><td>duplicateResource_Returns409</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>GlobalExceptionHandlerTest</td><td>không</td><td>TC-EXC-HND-HP-03: BadRequestException trả 400</td><td>badRequest_Returns400</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>GlobalExceptionHandlerTest</td><td>không</td><td>TC-EXC-HND-HP-04: UnauthorizedException trả 401</td><td>unauthorized_Returns401</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>GlobalExceptionHandlerTest</td><td>không</td><td>TC-EXC-HND-HP-05: BadCredentialsException trả 401 với message cố định</td><td>badCredentials_ReturnsFixedMessage</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>GlobalExceptionHandlerTest</td><td>không</td><td>TC-EXC-HND-HP-06: AccessDeniedException trả 403 với message cố định</td><td>accessDenied_ReturnsFixedMessage</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>GlobalExceptionHandlerTest</td><td>không</td><td>TC-EXC-HND-HP-07: PaymentFailedException trả 402</td><td>paymentFailed_Returns402</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>GlobalExceptionHandlerTest</td><td>không</td><td>TC-EXC-HND-HP-08: VoucherExpiredException trả 400</td><td>voucherExpired_Returns400</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>GlobalExceptionHandlerTest</td><td>không</td><td>TC-EXC-HND-ED-01: Validation error trả 400 với map 2 field/message</td><td>validationErrors_ReturnsFieldMap</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>GlobalExceptionHandlerTest</td><td>không</td><td>TC-EXC-HND-EX-01: Exception chung trả 500, message cố định, không lộ chi tiết</td><td>genericException_ReturnsFixedMessage</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>AddressRepositoryTest</td><td>không</td><td>TC-REPO-ADR-HP-01: Địa chỉ mặc định đứng trước trong danh sách</td><td>findByCustomerIdOrderByIsDefaultDesc_DefaultFirst</td><td>1</td><td>0.033</td><td>Đạt</td></tr>
+<tr><td>AddressRepositoryTest</td><td>không</td><td>TC-REPO-ADR-ED-01: Customer không có địa chỉ trả danh sách rỗng</td><td>findByCustomerIdOrderByIsDefaultDesc_Unknown</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>CustomerRepositoryTest</td><td>không</td><td>TC-REPO-CUS-HP-01: Tìm khách hàng theo user id trả đúng bản ghi</td><td>findByUserId_Found</td><td>1</td><td>0.015</td><td>Đạt</td></tr>
+<tr><td>CustomerRepositoryTest</td><td>không</td><td>TC-REPO-CUS-ED-01: User id không tồn tại trả Optional rỗng</td><td>findByUserId_Unknown</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
+<tr><td>CustomerRepositoryTest</td><td>không</td><td>TC-REPO-CUS-EX-01: Hai khách hàng cùng user vi phạm unique constraint</td><td>duplicateUser_Throws</td><td>1</td><td>0.023</td><td>Đạt</td></tr>
+<tr><td>DriverRepositoryTest</td><td>không</td><td>TC-REPO-DRV-HP-01: Tìm tài xế theo user id trả đúng bản ghi</td><td>findByUserId_Found</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
+<tr><td>DriverRepositoryTest</td><td>không</td><td>TC-REPO-DRV-HP-02: Lọc tài xế available đúng trạng thái</td><td>findByIsAvailableTrueAndStatus_Filters</td><td>1</td><td>0.017</td><td>Đạt</td></tr>
+<tr><td>DriverRepositoryTest</td><td>không</td><td>TC-REPO-DRV-HP-03: Top 10 tài xế sắp xếp giảm dần theo số đơn</td><td>findTop10ByOrderByTotalDeliveriesDesc_LimitsAndOrders</td><td>1</td><td>0.054</td><td>Đạt</td></tr>
+<tr><td>DriverRepositoryTest</td><td>không</td><td>TC-REPO-DRV-ED-01: User id không tồn tại trả Optional rỗng</td><td>findByUserId_Unknown</td><td>1</td><td>0.012</td><td>Đạt</td></tr>
+<tr><td>DriverRepositoryTest</td><td>không</td><td>TC-REPO-DRV-ED-02: Không có tài xế khớp available và trạng thái trả danh sách rỗng</td><td>findByIsAvailableTrueAndStatus_NoMatch</td><td>1</td><td>0.017</td><td>Đạt</td></tr>
+<tr><td>DriverRepositoryTest</td><td>không</td><td>TC-REPO-DRV-ED-03: Ít hơn 10 bản ghi thì trả tất cả đúng thứ tự</td><td>findTop10ByOrderByTotalDeliveriesDesc_FewerThanTen</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>DriverRepositoryTest</td><td>không</td><td>TC-REPO-DRV-EX-01: Hai tài xế cùng user vi phạm unique constraint</td><td>duplicateUser_Throws</td><td>1</td><td>0.020</td><td>Đạt</td></tr>
+<tr><td>LogRepositoryTest</td><td>không</td><td>TC-REPO-LOG-HP-01: Tất cả log sắp xếp mới nhất trước</td><td>findAllByOrderByCreatedAtDesc_NewestFirst</td><td>1</td><td>0.010</td><td>Đạt</td></tr>
+<tr><td>LogRepositoryTest</td><td>không</td><td>TC-REPO-LOG-HP-02: Log theo user sắp xếp mới nhất trước</td><td>findByUserIdOrderByCreatedAtDesc_NewestFirst</td><td>1</td><td>0.025</td><td>Đạt</td></tr>
+<tr><td>LogRepositoryTest</td><td>không</td><td>TC-REPO-LOG-ED-01: Chưa có log trả Page rỗng</td><td>findAllByOrderByCreatedAtDesc_Empty</td><td>1</td><td>0.014</td><td>Đạt</td></tr>
+<tr><td>LogRepositoryTest</td><td>không</td><td>TC-REPO-LOG-ED-02: User không có log trả Page rỗng</td><td>findByUserIdOrderByCreatedAtDesc_Unknown</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
+<tr><td>NotificationRepositoryTest</td><td>không</td><td>TC-REPO-NTF-HP-01: Thông báo của user sắp xếp mới nhất trước</td><td>findByUserIdOrderByCreatedAtDesc_NewestFirst</td><td>1</td><td>0.021</td><td>Đạt</td></tr>
+<tr><td>NotificationRepositoryTest</td><td>không</td><td>TC-REPO-NTF-HP-02: Đếm đúng số thông báo chưa đọc của user</td><td>countByUserIdAndIsReadFalse_Counts</td><td>1</td><td>0.028</td><td>Đạt</td></tr>
+<tr><td>NotificationRepositoryTest</td><td>không</td><td>TC-REPO-NTF-ED-01: User không có thông báo trả Page rỗng</td><td>findByUserIdOrderByCreatedAtDesc_Unknown</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
+<tr><td>NotificationRepositoryTest</td><td>không</td><td>TC-REPO-NTF-ED-02: User không có thông báo chưa đọc trả 0</td><td>countByUserIdAndIsReadFalse_NoRows</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
+<tr><td>OrderHistoryRepositoryTest</td><td>không</td><td>TC-REPO-ORH-HP-01: Lịch sử đơn hàng sắp xếp mới nhất trước</td><td>findByOrderIdOrderByCreatedAtDesc_NewestFirst</td><td>1</td><td>0.010</td><td>Đạt</td></tr>
+<tr><td>OrderHistoryRepositoryTest</td><td>không</td><td>TC-REPO-ORH-ED-01: Đơn hàng không có lịch sử trả danh sách rỗng</td><td>findByOrderIdOrderByCreatedAtDesc_Unknown</td><td>1</td><td>0.011</td><td>Đạt</td></tr>
+<tr><td>OrderRepositoryTest</td><td>không</td><td>TC-REPO-ORD-HP-01: Tìm đơn hàng theo mã trả đúng bản ghi</td><td>findByOrderCode_Found</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>OrderRepositoryTest</td><td>không</td><td>TC-REPO-ORD-HP-02: Đơn của khách sắp xếp mới nhất trước</td><td>findByCustomerIdOrderByCreatedAtDesc_NewestFirst</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>OrderRepositoryTest</td><td>không</td><td>TC-REPO-ORD-HP-03: Đơn của tài xế sắp xếp mới nhất trước</td><td>findByDriverIdOrderByCreatedAtDesc_NewestFirst</td><td>1</td><td>0.045</td><td>Đạt</td></tr>
+<tr><td>OrderRepositoryTest</td><td>không</td><td>TC-REPO-ORD-HP-04: Lọc đơn theo trạng thái có phân trang</td><td>findByStatus_Paged</td><td>1</td><td>0.016</td><td>Đạt</td></tr>
+<tr><td>OrderRepositoryTest</td><td>không</td><td>TC-REPO-ORD-HP-05: Lọc đơn theo trạng thái trả danh sách</td><td>findByStatus_List</td><td>1</td><td>0.011</td><td>Đạt</td></tr>
+<tr><td>OrderRepositoryTest</td><td>không</td><td>TC-REPO-ORD-HP-06: Đếm đơn theo trạng thái</td><td>countByStatus_Counts</td><td>1</td><td>0.014</td><td>Đạt</td></tr>
+<tr><td>OrderRepositoryTest</td><td>không</td><td>TC-REPO-ORD-HP-07: countOrdersAfter tính cả đơn tại đúng mốc thời gian</td><td>countOrdersAfter_IncludesBoundary</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
+<tr><td>OrderRepositoryTest</td><td>không</td><td>TC-REPO-ORD-HP-08: calculateRevenueAfter chỉ cộng đơn DELIVERED sau mốc</td><td>calculateRevenueAfter_SumsDeliveredAfter</td><td>1</td><td>0.015</td><td>Đạt</td></tr>
+<tr><td>OrderRepositoryTest</td><td>không</td><td>TC-REPO-ORD-ED-01: Mã đơn không tồn tại trả Optional rỗng</td><td>findByOrderCode_Unknown</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>OrderRepositoryTest</td><td>không</td><td>TC-REPO-ORD-ED-02: Khách không có đơn trả Page rỗng</td><td>findByCustomerIdOrderByCreatedAtDesc_Unknown</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
+<tr><td>OrderRepositoryTest</td><td>không</td><td>TC-REPO-ORD-ED-03: Tài xế không có đơn trả Page rỗng</td><td>findByDriverIdOrderByCreatedAtDesc_Unknown</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>OrderRepositoryTest</td><td>không</td><td>TC-REPO-ORD-ED-04: Không có đơn ở trạng thái lọc trả Page rỗng</td><td>findByStatus_NoMatch</td><td>1</td><td>0.014</td><td>Đạt</td></tr>
+<tr><td>OrderRepositoryTest</td><td>không</td><td>TC-REPO-ORD-ED-05: countByStatus không có đơn trả 0</td><td>countByStatus_NoRows</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>OrderRepositoryTest</td><td>không</td><td>TC-REPO-ORD-ED-06: countOrdersAfter mốc tương lai trả 0</td><td>countOrdersAfter_NoRows</td><td>1</td><td>0.024</td><td>Đạt</td></tr>
+<tr><td>OrderRepositoryTest</td><td>không</td><td>TC-REPO-ORD-ED-07: calculateRevenueAfter không có đơn sau mốc trả ZERO</td><td>calculateRevenueAfter_NoRows</td><td>1</td><td>0.023</td><td>Đạt</td></tr>
+<tr><td>OrderRepositoryTest</td><td>không</td><td>TC-REPO-ORD-EX-01: Mã đơn trùng vi phạm unique constraint</td><td>duplicateOrderCode_Throws</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>OtpCodeRepositoryTest</td><td>không</td><td>TC-REPO-OTP-HP-01: Lấy OTP chưa dùng mới nhất đúng purpose</td><td>findTopByUserIdAndPurposeAndIsUsedFalseOrderByCreatedAtDesc_NewestUnused</td><td>1</td><td>0.017</td><td>Đạt</td></tr>
+<tr><td>OtpCodeRepositoryTest</td><td>không</td><td>TC-REPO-OTP-ED-01: User không có OTP trả Optional rỗng</td><td>findTopByUserIdAndPurposeAndIsUsedFalseOrderByCreatedAtDesc_None</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
+<tr><td>OtpCodeRepositoryTest</td><td>không</td><td>TC-REPO-OTP-ED-02: Bỏ qua OTP đã dùng và OTP khác purpose</td><td>findTopByUserIdAndPurposeAndIsUsedFalseOrderByCreatedAtDesc_SkipsInvalid</td><td>1</td><td>0.011</td><td>Đạt</td></tr>
+<tr><td>PaymentRepositoryTest</td><td>không</td><td>TC-REPO-PAY-HP-01: Tìm thanh toán theo order id trả đúng bản ghi</td><td>findByOrderId_Found</td><td>1</td><td>0.015</td><td>Đạt</td></tr>
+<tr><td>PaymentRepositoryTest</td><td>không</td><td>TC-REPO-PAY-ED-01: Đơn hàng chưa có thanh toán trả Optional rỗng</td><td>findByOrderId_Unknown</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
+<tr><td>PaymentRepositoryTest</td><td>không</td><td>TC-REPO-PAY-EX-01: Hai thanh toán cùng order vi phạm unique constraint</td><td>duplicateOrder_Throws</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
+<tr><td>RefreshTokenRepositoryTest</td><td>không</td><td>TC-REPO-RFT-HP-01: Tìm token đang active theo chuỗi token</td><td>findByTokenAndIsRevokedFalse_Active</td><td>1</td><td>0.014</td><td>Đạt</td></tr>
+<tr><td>RefreshTokenRepositoryTest</td><td>không</td><td>TC-REPO-RFT-HP-02: revokeAllByUserId thu hồi toàn bộ token của user, không đụng user khác</td><td>revokeAllByUserId_RevokesOnlyTargetUser</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>RefreshTokenRepositoryTest</td><td>không</td><td>TC-REPO-RFT-ED-01: Token đã thu hồi không được trả về</td><td>findByTokenAndIsRevokedFalse_Revoked</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
+<tr><td>RefreshTokenRepositoryTest</td><td>không</td><td>TC-REPO-RFT-ED-02: User không có token thì revokeAllByUserId không lỗi và không đổi token khác</td><td>revokeAllByUserId_NoTokens_NoOp</td><td>1</td><td>0.021</td><td>Đạt</td></tr>
+<tr><td>RefreshTokenRepositoryTest</td><td>không</td><td>TC-REPO-RFT-EX-01: Chuỗi token trùng vi phạm unique constraint</td><td>duplicateToken_Throws</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>ReviewRepositoryTest</td><td>không</td><td>TC-REPO-REV-HP-01: Tìm đánh giá theo order id trả đúng bản ghi</td><td>findByOrderId_Found</td><td>1</td><td>0.055</td><td>Đạt</td></tr>
+<tr><td>ReviewRepositoryTest</td><td>không</td><td>TC-REPO-REV-HP-02: Đánh giá của tài xế sắp xếp mới nhất trước</td><td>findByDriverIdOrderByCreatedAtDesc_NewestFirst</td><td>1</td><td>0.020</td><td>Đạt</td></tr>
+<tr><td>ReviewRepositoryTest</td><td>không</td><td>TC-REPO-REV-HP-03: existsByOrderId trả true khi đơn đã được đánh giá</td><td>existsByOrderId_True</td><td>1</td><td>0.030</td><td>Đạt</td></tr>
+<tr><td>ReviewRepositoryTest</td><td>không</td><td>TC-REPO-REV-HP-04: Điểm trung bình của tài xế được tính đúng</td><td>calculateAverageRatingByDriverId_Average</td><td>1</td><td>0.014</td><td>Đạt</td></tr>
+<tr><td>ReviewRepositoryTest</td><td>không</td><td>TC-REPO-REV-ED-01: Order id không tồn tại trả Optional rỗng</td><td>findByOrderId_Unknown</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
+<tr><td>ReviewRepositoryTest</td><td>không</td><td>TC-REPO-REV-ED-02: Tài xế không có đánh giá trả Page rỗng</td><td>findByDriverIdOrderByCreatedAtDesc_Unknown</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
+<tr><td>ReviewRepositoryTest</td><td>không</td><td>TC-REPO-REV-ED-03: existsByOrderId trả false khi đơn chưa được đánh giá</td><td>existsByOrderId_False</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
+<tr><td>ReviewRepositoryTest</td><td>không</td><td>TC-REPO-REV-ED-04: Tài xế không có review trả điểm trung bình null</td><td>calculateAverageRatingByDriverId_NoReviews</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
+<tr><td>ReviewRepositoryTest</td><td>không</td><td>TC-REPO-REV-EX-01: Hai đánh giá cùng order vi phạm unique constraint</td><td>duplicateOrder_Throws</td><td>1</td><td>0.015</td><td>Đạt</td></tr>
+<tr><td>RoleRepositoryTest</td><td>không</td><td>TC-REPO-ROLE-HP-01: Tìm vai trò theo tên trả đúng bản ghi</td><td>findByName_Found</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>RoleRepositoryTest</td><td>không</td><td>TC-REPO-ROLE-ED-01: Tên vai trò không tồn tại trả Optional rỗng</td><td>findByName_Unknown</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
+<tr><td>RoleRepositoryTest</td><td>không</td><td>TC-REPO-ROLE-EX-01: Tên vai trò trùng vi phạm unique constraint</td><td>duplicateName_Throws</td><td>1</td><td>0.017</td><td>Đạt</td></tr>
+<tr><td>TransactionRepositoryTest</td><td>không</td><td>TC-REPO-TXN-HP-01: Giao dịch mới nhất đứng trước và phân trang đúng</td><td>findByWalletIdOrderByCreatedAtDesc_NewestFirst</td><td>1</td><td>0.020</td><td>Đạt</td></tr>
+<tr><td>TransactionRepositoryTest</td><td>không</td><td>TC-REPO-TXN-ED-01: Ví không tồn tại trả Page rỗng</td><td>findByWalletIdOrderByCreatedAtDesc_Unknown</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
+<tr><td>UserRepositoryTest</td><td>không</td><td>TC-REPO-USER-HP-01: Tìm người dùng theo email trả đúng bản ghi</td><td>findByEmail_Found</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
+<tr><td>UserRepositoryTest</td><td>không</td><td>TC-REPO-USER-HP-02: Tìm người dùng theo số điện thoại trả đúng bản ghi</td><td>findByPhone_Found</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>UserRepositoryTest</td><td>không</td><td>TC-REPO-USER-HP-03: existsByEmail trả true khi email tồn tại</td><td>existsByEmail_True</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>UserRepositoryTest</td><td>không</td><td>TC-REPO-USER-HP-04: existsByPhone trả true khi số điện thoại tồn tại</td><td>existsByPhone_True</td><td>1</td><td>0.017</td><td>Đạt</td></tr>
+<tr><td>UserRepositoryTest</td><td>không</td><td>TC-REPO-USER-ED-01: Email không tồn tại trả Optional rỗng</td><td>findByEmail_Unknown</td><td>1</td><td>0.016</td><td>Đạt</td></tr>
+<tr><td>UserRepositoryTest</td><td>không</td><td>TC-REPO-USER-ED-02: Số điện thoại không tồn tại trả Optional rỗng</td><td>findByPhone_Unknown</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>UserRepositoryTest</td><td>không</td><td>TC-REPO-USER-ED-03: existsByEmail trả false khi email không tồn tại</td><td>existsByEmail_False</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>UserRepositoryTest</td><td>không</td><td>TC-REPO-USER-ED-04: existsByPhone trả false khi số điện thoại không tồn tại</td><td>existsByPhone_False</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>UserRepositoryTest</td><td>không</td><td>TC-REPO-USER-EX-01: Email trùng vi phạm unique constraint</td><td>duplicateEmail_Throws</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
+<tr><td>UserRepositoryTest</td><td>không</td><td>TC-REPO-USER-EX-02: Số điện thoại trùng vi phạm unique constraint</td><td>duplicatePhone_Throws</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
+<tr><td>VoucherRepositoryTest</td><td>không</td><td>TC-REPO-VCH-HP-01: Tìm voucher theo mã trả đúng bản ghi</td><td>findByCode_Found</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
+<tr><td>VoucherRepositoryTest</td><td>không</td><td>TC-REPO-VCH-HP-02: findActiveVouchers chỉ trả voucher đang hiệu lực</td><td>findActiveVouchers_OnlyActive</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
+<tr><td>VoucherRepositoryTest</td><td>không</td><td>TC-REPO-VCH-ED-01: Mã voucher không tồn tại trả Optional rỗng</td><td>findByCode_Unknown</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
+<tr><td>VoucherRepositoryTest</td><td>không</td><td>TC-REPO-VCH-ED-02: Biên startDate/endDate bằng now vẫn active và loại voucher inactive</td><td>findActiveVouchers_BoundaryAndInactive</td><td>1</td><td>0.010</td><td>Đạt</td></tr>
+<tr><td>VoucherRepositoryTest</td><td>không</td><td>TC-REPO-VCH-EX-01: Mã voucher trùng vi phạm unique constraint</td><td>duplicateCode_Throws</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
+<tr><td>WalletRepositoryTest</td><td>không</td><td>TC-REPO-WAL-HP-01: Tìm ví theo driver id trả đúng bản ghi</td><td>findByDriverId_Found</td><td>1</td><td>0.011</td><td>Đạt</td></tr>
+<tr><td>WalletRepositoryTest</td><td>không</td><td>TC-REPO-WAL-ED-01: Driver chưa có ví trả Optional rỗng</td><td>findByDriverId_Unknown</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
+<tr><td>WalletRepositoryTest</td><td>không</td><td>TC-REPO-WAL-EX-01: Hai ví cùng driver vi phạm unique constraint</td><td>duplicateDriver_Throws</td><td>1</td><td>0.014</td><td>Đạt</td></tr>
+<tr><td>CustomUserDetailsServiceTest</td><td>không</td><td>UD-TC01: Load user thành công - enabled, authority = ROLE_ADMIN</td><td>loadUserByUsername_Success</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>CustomUserDetailsServiceTest</td><td>không</td><td>UD-TC02: Load user - tài khoản bị khóa → disabled = true</td><td>loadUserByUsername_InactiveUser</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>CustomUserDetailsServiceTest</td><td>không</td><td>UD-TC03: Load user - không tồn tại → UsernameNotFoundException</td><td>loadUserByUsername_NotFound</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>CustomUserDetailsServiceTest</td><td>không</td><td>UD-TC04: Load user - nhiều roles → authorities chứa cả 2 roles</td><td>loadUserByUsername_MultipleRoles</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
+<tr><td>CustomUserDetailsServiceTest</td><td>không</td><td>UD-TC05: Verify repository chỉ gọi 1 lần - không có side effects</td><td>loadUserByUsername_VerifySingleCall</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>JwtAuthenticationFilterTest</td><td>không</td><td>JWT-F-TC01: Bearer token hợp lệ thiết lập authentication đầy đủ và gọi chain</td><td>doFilter_ValidBearerToken</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
+<tr><td>JwtAuthenticationFilterTest</td><td>không</td><td>JWT-F-TC02: Thiếu header Authorization thì bỏ qua JWT và vẫn gọi chain</td><td>doFilter_MissingAuthorizationHeader</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>JwtAuthenticationFilterTest</td><td>không</td><td>JWT-F-TC03: Header sai scheme thì bỏ qua JWT và vẫn gọi chain</td><td>doFilter_WrongScheme</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>JwtAuthenticationFilterTest</td><td>không</td><td>JWT-F-TC04: Bearer không có token thì bỏ qua JWT và vẫn gọi chain</td><td>doFilter_EmptyBearerToken</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>JwtAuthenticationFilterTest</td><td>không</td><td>JWT-F-TC05: Token không hợp lệ thì không authentication và vẫn gọi chain</td><td>doFilter_InvalidToken</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>JwtAuthenticationFilterTest</td><td>không</td><td>JWT-F-TC06: validateToken ném exception thì filter không ném ra ngoài và vẫn gọi chain</td><td>doFilter_ValidateTokenThrows</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>JwtAuthenticationFilterTest</td><td>không</td><td>JWT-F-TC07: getEmailFromToken ném exception thì vẫn gọi chain, không authentication</td><td>doFilter_GetEmailThrows</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>JwtAuthenticationFilterTest</td><td>không</td><td>JWT-F-TC08: loadUserByUsername ném exception thì vẫn gọi chain, không authentication</td><td>doFilter_LoadUserThrows</td><td>1</td><td>0.064</td><td>Đạt</td></tr>
+<tr><td>JwtTokenProviderTest</td><td>GenerateTests</td><td>Tạo access token từ email</td><td>generateAccessToken_FromEmail</td><td>1</td><td>0.018</td><td>Đạt</td></tr>
+<tr><td>JwtTokenProviderTest</td><td>GenerateTests</td><td>Tạo access token từ Authentication</td><td>generateAccessToken_FromAuth</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>JwtTokenProviderTest</td><td>GenerateTests</td><td>Tạo refresh token</td><td>generateRefreshToken</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>JwtTokenProviderTest</td><td>GenerateTests</td><td>Access token và refresh token khác nhau</td><td>accessAndRefresh_AreDifferent</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>JwtTokenProviderTest</td><td>ValidateTests</td><td>Token hợp lệ → true</td><td>validateToken_Valid</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>JwtTokenProviderTest</td><td>ValidateTests</td><td>Token sai format → false</td><td>validateToken_Invalid</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>JwtTokenProviderTest</td><td>ValidateTests</td><td>Token rỗng → false</td><td>validateToken_Empty</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>JwtTokenProviderTest</td><td>ValidateTests</td><td>Extract email từ token</td><td>getEmailFromToken</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>JwtTokenProviderTest</td><td>ValidateTests</td><td>Extract email giữ đúng giá trị gốc</td><td>getEmailFromToken_PreservesOriginal</td><td>1</td><td>0.040</td><td>Đạt</td></tr>
+<tr><td>JwtTokenProviderTest</td><td>ValidateTests</td><td>getRefreshTokenExpirationMs trả về giá trị đúng</td><td>getRefreshTokenExpirationMs</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>AdminServiceImplTest</td><td>DashboardTests</td><td>AD-TC01: Dashboard stats - dữ liệu bình thường</td><td>getDashboardStats_Success</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>AdminServiceImplTest</td><td>DashboardTests</td><td>AD-TC02: Dashboard stats - revenue null → return 0</td><td>getDashboardStats_NullRevenue</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>AdminServiceImplTest</td><td>GetUsersTests</td><td>AD-TC03: Lấy danh sách users (phân trang)</td><td>getAllUsers_WithPagination</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>AdminServiceImplTest</td><td>GetUsersTests</td><td>AD-TC04: Lấy user theo ID - thành công</td><td>getUserById_Success</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>AdminServiceImplTest</td><td>GetUsersTests</td><td>AD-TC05: Lấy user theo ID - không tìm thấy → ResourceNotFoundException</td><td>getUserById_NotFound</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>AdminServiceImplTest</td><td>ToggleActiveTests</td><td>AD-TC06: Kích hoạt tài khoản - isActive = true</td><td>toggleUserActive_Activate</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>AdminServiceImplTest</td><td>ToggleActiveTests</td><td>AD-TC07: Vô hiệu hóa tài khoản - isActive = false</td><td>toggleUserActive_Deactivate</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>AdminServiceImplTest</td><td>ToggleActiveTests</td><td>AD-TC08: Toggle - user không tồn tại → ResourceNotFoundException</td><td>toggleUserActive_NotFound</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>AdminServiceImplTest</td><td>DeleteUserTests</td><td>AD-TC09: Xóa user - thành công</td><td>deleteUser_Success</td><td>1</td><td>0.073</td><td>Đạt</td></tr>
+<tr><td>AdminServiceImplTest</td><td>DeleteUserTests</td><td>AD-TC10: Xóa user - không tồn tại → ResourceNotFoundException</td><td>deleteUser_NotFound</td><td>1</td><td>0.013</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>RegisterTests</td><td>TC01 - Đăng ký thành công</td><td>register_Success</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>RegisterTests</td><td>TC02 - Email trùng lặp → DuplicateResourceException</td><td>register_DuplicateEmail</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>RegisterTests</td><td>TC03 - SĐT trùng lặp → DuplicateResourceException</td><td>register_DuplicatePhone</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>RegisterTests</td><td>TC04 - Role không tồn tại → ResourceNotFoundException</td><td>register_RoleNotFound</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>RegisterTests</td><td>TC05 - ArgumentCaptor kiểm tra User được save</td><td>register_CaptureUser</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>RegisterTests</td><td>TC23 - Đăng ký role DRIVER → tạo hồ sơ Driver, không tạo Customer</td><td>register_DriverRole</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>LoginTests</td><td>TC06 - Đăng nhập thành công</td><td>login_Success</td><td>1</td><td>0.018</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>LoginTests</td><td>TC07 - Sai mật khẩu → BadCredentialsException</td><td>login_WrongPassword</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>LoginTests</td><td>TC08 - Tài khoản bị vô hiệu hóa → UnauthorizedException</td><td>login_Inactive</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>LoginTests</td><td>TC09 - User không tồn tại → ResourceNotFoundException</td><td>login_NotFound</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>LoginTests</td><td>TC10 - InOrder kiểm tra thứ tự gọi dependency</td><td>login_InOrder</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>RefreshTests</td><td>TC11 - Refresh token thành công</td><td>refresh_Success</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>RefreshTests</td><td>TC12 - Token không hợp lệ → UnauthorizedException</td><td>refresh_Invalid</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>RefreshTests</td><td>TC13 - Token hết hạn → UnauthorizedException</td><td>refresh_Expired</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>PasswordTests</td><td>TC14 - Quên mật khẩu - gửi OTP thành công</td><td>forgotPassword_Success</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>PasswordTests</td><td>TC15 - Quên mật khẩu - email không tồn tại → ResourceNotFoundException</td><td>forgotPassword_NotFound</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>PasswordTests</td><td>TC16 - Reset mật khẩu thành công</td><td>resetPassword_Success</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>PasswordTests</td><td>TC17 - Reset mật khẩu - OTP sai → BadRequestException</td><td>resetPassword_BadOtp</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>PasswordTests</td><td>TC18 - Đổi mật khẩu thành công</td><td>changePassword_Success</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>PasswordTests</td><td>TC19 - Đổi mật khẩu - sai mật khẩu cũ → BadRequestException</td><td>changePassword_WrongOld</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>PasswordTests</td><td>TC20 - Logout revoke token thành công</td><td>logout_Success</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>PasswordTests</td><td>TC21 - Logout token không tồn tại → không throw exception</td><td>logout_NoToken</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>PasswordTests</td><td>TC22 - Get profile thành công</td><td>getProfile_Success</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>UpdateProfileTests</td><td>TC24 - Cập nhật hồ sơ thành công - đủ trường</td><td>updateProfile_Success_AllFields</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>UpdateProfileTests</td><td>TC25 - Cập nhật SĐT trùng người khác → DuplicateResourceException</td><td>updateProfile_DuplicatePhone</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>AuthServiceImplTest</td><td>UpdateProfileTests</td><td>TC26 - Cập nhật hồ sơ - user không tồn tại → ResourceNotFoundException</td><td>updateProfile_UserNotFound</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>CustomerServiceImplTest</td><td>GetProfileTests</td><td>CS-TC01: Lấy profile thành công</td><td>getProfile_Success</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>CustomerServiceImplTest</td><td>GetProfileTests</td><td>CS-TC02: Lấy profile - user không tồn tại → ResourceNotFoundException</td><td>getProfile_NotFound</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>CustomerServiceImplTest</td><td>UpdateProfileTests</td><td>CS-TC03: Cập nhật profile - fullName thành công</td><td>updateProfile_FullName</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>CustomerServiceImplTest</td><td>UpdateProfileTests</td><td>CS-TC04: Cập nhật profile - SĐT trùng → DuplicateResourceException</td><td>updateProfile_DuplicatePhone</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>CustomerServiceImplTest</td><td>AddressTests</td><td>CS-TC05: Lấy danh sách địa chỉ thành công</td><td>getAddresses_Success</td><td>1</td><td>0.012</td><td>Đạt</td></tr>
+<tr><td>CustomerServiceImplTest</td><td>AddressTests</td><td>CS-TC06: Thêm địa chỉ mới thành công</td><td>addAddress_Success</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>CustomerServiceImplTest</td><td>AddressTests</td><td>CS-TC07: Thêm địa chỉ mặc định - reset các địa chỉ cũ</td><td>addAddress_SetDefault_ResetsOldDefaults</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>CustomerServiceImplTest</td><td>AddressTests</td><td>CS-TC08: Cập nhật địa chỉ - thành công</td><td>updateAddress_Success</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>CustomerServiceImplTest</td><td>AddressTests</td><td>CS-TC09: Cập nhật địa chỉ - không thuộc customer → BadRequestException</td><td>updateAddress_WrongCustomer</td><td>1</td><td>0.074</td><td>Đạt</td></tr>
+<tr><td>CustomerServiceImplTest</td><td>AddressTests</td><td>CS-TC10: Xóa địa chỉ - thành công</td><td>deleteAddress_Success</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>CustomerServiceImplTest</td><td>AddressTests</td><td>CS-TC11: Xóa địa chỉ - không thuộc customer → BadRequestException</td><td>deleteAddress_WrongCustomer</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>CustomerServiceImplTest</td><td>AddressTests</td><td>CS-TC12: Đặt địa chỉ mặc định - reset cũ và set mới</td><td>setDefaultAddress_Success</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
+<tr><td>DistanceServiceImplTest</td><td>không</td><td>Khoảng cách giữa 2 điểm trùng nhau = 0</td><td>samePoint_ZeroDistance</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>DistanceServiceImplTest</td><td>không</td><td>Q.1 → Q.3 HCM (~3-4km)</td><td>hcm_District1To3</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
 <tr><td>DistanceServiceImplTest</td><td>không</td><td>HCM → Hà Nội (~1200km)</td><td>hcm_ToHanoi</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
-<tr><td>DistanceServiceImplTest</td><td>không</td><td>Khoảng cách xấp xỉ 111km/degree</td><td>degreeApproximation</td><td>2</td><td>0.070</td><td>Đạt</td></tr>
-<tr><td>DistanceServiceImplTest</td><td>không</td><td>Estimate time - 25km → ~60 phút</td><td>estimateTime_25km</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
-<tr><td>DistanceServiceImplTest</td><td>không</td><td>Estimate time - 5km → ~12 phút</td><td>estimateTime_5km</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
-<tr><td>DistanceServiceImplTest</td><td>không</td><td>Estimate time - 0km → 0 phút</td><td>estimateTime_Zero</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
-<tr><td>DistanceServiceImplTest</td><td>không</td><td>Khoảng cách luôn dương</td><td>distance_AlwaysPositive</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
-<tr><td>DistanceServiceImplTest</td><td>không</td><td>Khoảng cách đối xứng (A→B = B→A)</td><td>distance_Symmetric</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
-<tr><td>DriverServiceImplTest</td><td>ToggleAvailabilityTests</td><td>DR-TC01: Bật trạng thái khả dụng - ONLINE</td><td>toggleAvailability_SetOnline</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
-<tr><td>DriverServiceImplTest</td><td>ToggleAvailabilityTests</td><td>DR-TC02: Tắt trạng thái khả dụng - OFFLINE</td><td>toggleAvailability_SetOffline</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
-<tr><td>DriverServiceImplTest</td><td>ToggleAvailabilityTests</td><td>DR-TC03: Toggle - driver không tồn tại → ResourceNotFoundException</td><td>toggleAvailability_DriverNotFound</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
-<tr><td>DriverServiceImplTest</td><td>AcceptOrderTests</td><td>DR-TC04: Nhận đơn hàng thành công - delegate sang OrderService</td><td>acceptOrder_Success</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
-<tr><td>DriverServiceImplTest</td><td>AcceptOrderTests</td><td>DR-TC05: Nhận đơn - tài xế không khả dụng → BadRequestException</td><td>acceptOrder_DriverUnavailable</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
-<tr><td>DriverServiceImplTest</td><td>AcceptOrderTests</td><td>DR-TC15: Nhận đơn - driver không tồn tại → ResourceNotFoundException</td><td>acceptOrder_DriverNotFound</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
-<tr><td>DriverServiceImplTest</td><td>AcceptOrderTests</td><td>DR-TC06: Từ chối đơn hàng - ghi audit log và gửi thông báo</td><td>rejectOrder_Success</td><td>1</td><td>0.271</td><td>Đạt</td></tr>
-<tr><td>DriverServiceImplTest</td><td>AcceptOrderTests</td><td>DR-TC18: Từ chối đơn - đơn không tồn tại → ResourceNotFoundException</td><td>rejectOrder_OrderNotFound</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
-<tr><td>DriverServiceImplTest</td><td>CompleteDeliveryTests</td><td>DR-TC07: Hoàn thành giao hàng thành công</td><td>completeDelivery_Success</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
-<tr><td>DriverServiceImplTest</td><td>CompleteDeliveryTests</td><td>DR-TC08: Hoàn thành giao hàng - đơn không thuộc driver → BadRequestException</td><td>completeDelivery_WrongDriver</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
-<tr><td>DriverServiceImplTest</td><td>CompleteDeliveryTests</td><td>DR-TC09: Hoàn thành giao hàng - đơn chưa đang giao → BadRequestException</td><td>completeDelivery_WrongStatus</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
-<tr><td>DriverServiceImplTest</td><td>CompleteDeliveryTests</td><td>DR-TC16: Hoàn thành giao hàng - driver không tồn tại → ResourceNotFoundException</td><td>completeDelivery_DriverNotFound</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
-<tr><td>DriverServiceImplTest</td><td>HistoryAndEarningsTests</td><td>DR-TC10: Lấy lịch sử giao hàng - delegate sang OrderService</td><td>getDeliveryHistory_Success</td><td>1</td><td>0.011</td><td>Đạt</td></tr>
-<tr><td>DriverServiceImplTest</td><td>HistoryAndEarningsTests</td><td>DR-TC11: Lấy thu nhập tài xế</td><td>getEarnings_Success</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
-<tr><td>DriverServiceImplTest</td><td>HistoryAndEarningsTests</td><td>DR-TC12: Lấy thu nhập - driver không tồn tại → ResourceNotFoundException</td><td>getEarnings_DriverNotFound</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
-<tr><td>DriverServiceImplTest</td><td>HistoryAndEarningsTests</td><td>DR-TC17: Lấy lịch sử - driver không tồn tại → ResourceNotFoundException</td><td>getDeliveryHistory_DriverNotFound</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
-<tr><td>DriverServiceImplTest</td><td>GetDriverProfileTests</td><td>DR-TC13: Lấy hồ sơ tài xế thành công - map đủ trường</td><td>getDriverProfile_Success</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
-<tr><td>DriverServiceImplTest</td><td>GetDriverProfileTests</td><td>DR-TC14: Lấy hồ sơ - driver không tồn tại → ResourceNotFoundException</td><td>getDriverProfile_DriverNotFound</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
-<tr><td>NotificationServiceImplTest</td><td>SendNotificationTests</td><td>NF-TC01: Gửi notification thành công - isRead = false</td><td>sendNotification_Success</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
-<tr><td>NotificationServiceImplTest</td><td>SendNotificationTests</td><td>NF-TC02: Gửi order notification - type = ORDER, referenceId = orderId</td><td>sendOrderNotification_Success</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
-<tr><td>NotificationServiceImplTest</td><td>SendNotificationTests</td><td>NF-TC03: ArgumentCaptor - verify notification content chính xác</td><td>sendNotification_VerifyContent</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
-<tr><td>NotificationServiceImplTest</td><td>SendNotificationTests</td><td>NF-TC04: Lấy notifications (phân trang)</td><td>getUserNotifications_Success</td><td>1</td><td>0.185</td><td>Đạt</td></tr>
-<tr><td>NotificationServiceImplTest</td><td>MarkAsReadTests</td><td>NF-TC05: Đánh dấu đã đọc - thành công</td><td>markAsRead_Success</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
-<tr><td>NotificationServiceImplTest</td><td>MarkAsReadTests</td><td>NF-TC06: Đánh dấu đã đọc - không tìm thấy → silent (không throw)</td><td>markAsRead_NotFound</td><td>1</td><td>0.010</td><td>Đạt</td></tr>
-<tr><td>NotificationServiceImplTest</td><td>MarkAsReadTests</td><td>NF-TC07: Đếm notification chưa đọc</td><td>getUnreadCount_Success</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
-<tr><td>OrderServiceImplTest</td><td>CreateOrderTests</td><td>Tạo đơn thành công - Happy path</td><td>createOrder_Success</td><td>1</td><td>0.010</td><td>Đạt</td></tr>
-<tr><td>OrderServiceImplTest</td><td>CreateOrderTests</td><td>Tạo đơn - Customer không tồn tại</td><td>createOrder_CustomerNotFound</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
-<tr><td>OrderServiceImplTest</td><td>CreateOrderTests</td><td>Tạo đơn với voucher</td><td>createOrder_WithVoucher</td><td>1</td><td>0.010</td><td>Đạt</td></tr>
-<tr><td>OrderServiceImplTest</td><td>CreateOrderTests</td><td>Tạo đơn - verify ArgumentCaptor cho Order save</td><td>createOrder_VerifyOrderSaved</td><td>1</td><td>0.014</td><td>Đạt</td></tr>
-<tr><td>OrderServiceImplTest</td><td>GetOrderTests</td><td>Lấy đơn theo ID</td><td>getOrderById_Success</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
-<tr><td>OrderServiceImplTest</td><td>GetOrderTests</td><td>Lấy đơn theo ID - không tìm thấy</td><td>getOrderById_NotFound</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
-<tr><td>OrderServiceImplTest</td><td>GetOrderTests</td><td>Lấy đơn theo mã code</td><td>getOrderByCode_Success</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
-<tr><td>OrderServiceImplTest</td><td>GetOrderTests</td><td>Danh sách đơn hàng customer (pagination)</td><td>getCustomerOrders_WithPagination</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
-<tr><td>OrderServiceImplTest</td><td>AssignDriverTests</td><td>Gán tài xế thành công</td><td>assignDriver_Success</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
-<tr><td>OrderServiceImplTest</td><td>AssignDriverTests</td><td>Gán tài xế - đơn sai trạng thái</td><td>assignDriver_WrongStatus</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
-<tr><td>OrderServiceImplTest</td><td>AssignDriverTests</td><td>Gán tài xế - driver không khả dụng</td><td>assignDriver_DriverUnavailable</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
-<tr><td>OrderServiceImplTest</td><td>AssignDriverTests</td><td>Gán tài xế - verify thông báo gửi cho cả 2 bên</td><td>assignDriver_VerifyNotifications</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
-<tr><td>OrderServiceImplTest</td><td>StatusTests</td><td>Cập nhật PENDING → CONFIRMED</td><td>updateStatus_PendingToConfirmed</td><td>1</td><td>0.014</td><td>Đạt</td></tr>
-<tr><td>OrderServiceImplTest</td><td>StatusTests</td><td>Cập nhật IN_TRANSIT → DELIVERED (driver stats update)</td><td>updateStatus_Delivered</td><td>1</td><td>0.008</td><td>Đạt</td></tr>
-<tr><td>OrderServiceImplTest</td><td>StatusTests</td><td>Cập nhật trạng thái không hợp lệ (DELIVERED → PENDING)</td><td>updateStatus_InvalidTransition</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
-<tr><td>OrderServiceImplTest</td><td>CancelTests</td><td>Hủy đơn thành công</td><td>cancelOrder_Success</td><td>1</td><td>0.012</td><td>Đạt</td></tr>
-<tr><td>OrderServiceImplTest</td><td>CancelTests</td><td>Hủy đơn đã giao - thất bại</td><td>cancelOrder_AlreadyDelivered</td><td>1</td><td>0.721</td><td>Đạt</td></tr>
-<tr><td>PaymentServiceImplTest</td><td>ProcessPaymentTests</td><td>PM-TC01: Thanh toán tiền mặt (CASH) thành công - status = PENDING</td><td>processPayment_Cash_Success</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
-<tr><td>PaymentServiceImplTest</td><td>ProcessPaymentTests</td><td>PM-TC02: Thanh toán online thành công - status = COMPLETED, paidAt != null</td><td>processPayment_BankTransfer_Success</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
-<tr><td>PaymentServiceImplTest</td><td>ProcessPaymentTests</td><td>PM-TC03: Thanh toán thất bại - Order không tồn tại → ResourceNotFoundException</td><td>processPayment_OrderNotFound</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
-<tr><td>PaymentServiceImplTest</td><td>ProcessPaymentTests</td><td>PM-TC04: Thanh toán thất bại - Amount null → PaymentFailedException</td><td>processPayment_NullAmount</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
-<tr><td>PaymentServiceImplTest</td><td>ProcessPaymentTests</td><td>PM-TC05: Thanh toán thất bại - Amount ≤ 0 → PaymentFailedException</td><td>processPayment_NegativeAmount</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
-<tr><td>PaymentServiceImplTest</td><td>ProcessPaymentTests</td><td>PM-TC06: ArgumentCaptor - kiểm tra Payment được save với đúng dữ liệu</td><td>processPayment_CapturePaymentSaved</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
-<tr><td>PaymentServiceImplTest</td><td>RefundPaymentTests</td><td>PM-TC07: Hoàn tiền thành công - status chuyển thành REFUNDED</td><td>refundPayment_Success</td><td>1</td><td>0.012</td><td>Đạt</td></tr>
-<tr><td>PaymentServiceImplTest</td><td>RefundPaymentTests</td><td>PM-TC08: Hoàn tiền - không tìm thấy Payment → return false, không save</td><td>refundPayment_NotFound</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
-<tr><td>PaymentServiceImplTest</td><td>GetPaymentStatusTests</td><td>PM-TC09: Trạng thái thanh toán - tìm thấy → return COMPLETED</td><td>getPaymentStatus_Found</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
-<tr><td>PaymentServiceImplTest</td><td>GetPaymentStatusTests</td><td>PM-TC10: Trạng thái thanh toán - không tìm thấy → return NOT_FOUND</td><td>getPaymentStatus_NotFound</td><td>1</td><td>0.169</td><td>Đạt</td></tr>
-<tr><td>PricingServiceImplTest</td><td>BasePriceTests</td><td>Base price luôn = 15,000₫</td><td>calculateBasePrice</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>DistanceServiceImplTest</td><td>không</td><td>Khoảng cách xấp xỉ 111km/degree</td><td>degreeApproximation</td><td>2</td><td>0.021</td><td>Đạt</td></tr>
+<tr><td>DistanceServiceImplTest</td><td>không</td><td>Estimate time - 25km → ~60 phút</td><td>estimateTime_25km</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>DistanceServiceImplTest</td><td>không</td><td>Estimate time - 5km → ~12 phút</td><td>estimateTime_5km</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>DistanceServiceImplTest</td><td>không</td><td>Estimate time - 0km → 0 phút</td><td>estimateTime_Zero</td><td>1</td><td>0.011</td><td>Đạt</td></tr>
+<tr><td>DistanceServiceImplTest</td><td>không</td><td>Khoảng cách luôn dương</td><td>distance_AlwaysPositive</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>DistanceServiceImplTest</td><td>không</td><td>Khoảng cách đối xứng (A→B = B→A)</td><td>distance_Symmetric</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>DriverServiceImplTest</td><td>ToggleAvailabilityTests</td><td>DR-TC01: Bật trạng thái khả dụng - ONLINE</td><td>toggleAvailability_SetOnline</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>DriverServiceImplTest</td><td>ToggleAvailabilityTests</td><td>DR-TC02: Tắt trạng thái khả dụng - OFFLINE</td><td>toggleAvailability_SetOffline</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>DriverServiceImplTest</td><td>ToggleAvailabilityTests</td><td>DR-TC03: Toggle - driver không tồn tại → ResourceNotFoundException</td><td>toggleAvailability_DriverNotFound</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>DriverServiceImplTest</td><td>AcceptOrderTests</td><td>DR-TC04: Nhận đơn hàng thành công - delegate sang OrderService</td><td>acceptOrder_Success</td><td>1</td><td>0.025</td><td>Đạt</td></tr>
+<tr><td>DriverServiceImplTest</td><td>AcceptOrderTests</td><td>DR-TC05: Nhận đơn - tài xế không khả dụng → BadRequestException</td><td>acceptOrder_DriverUnavailable</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>DriverServiceImplTest</td><td>AcceptOrderTests</td><td>DR-TC15: Nhận đơn - driver không tồn tại → ResourceNotFoundException</td><td>acceptOrder_DriverNotFound</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>DriverServiceImplTest</td><td>AcceptOrderTests</td><td>DR-TC06: Từ chối đơn hàng - ghi audit log và gửi thông báo</td><td>rejectOrder_Success</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>DriverServiceImplTest</td><td>AcceptOrderTests</td><td>DR-TC18: Từ chối đơn - đơn không tồn tại → ResourceNotFoundException</td><td>rejectOrder_OrderNotFound</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>DriverServiceImplTest</td><td>CompleteDeliveryTests</td><td>DR-TC07: Hoàn thành giao hàng thành công</td><td>completeDelivery_Success</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>DriverServiceImplTest</td><td>CompleteDeliveryTests</td><td>DR-TC08: Hoàn thành giao hàng - đơn không thuộc driver → BadRequestException</td><td>completeDelivery_WrongDriver</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>DriverServiceImplTest</td><td>CompleteDeliveryTests</td><td>DR-TC09: Hoàn thành giao hàng - đơn chưa đang giao → BadRequestException</td><td>completeDelivery_WrongStatus</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>DriverServiceImplTest</td><td>CompleteDeliveryTests</td><td>DR-TC16: Hoàn thành giao hàng - driver không tồn tại → ResourceNotFoundException</td><td>completeDelivery_DriverNotFound</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>DriverServiceImplTest</td><td>HistoryAndEarningsTests</td><td>DR-TC10: Lấy lịch sử giao hàng - delegate sang OrderService</td><td>getDeliveryHistory_Success</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>DriverServiceImplTest</td><td>HistoryAndEarningsTests</td><td>DR-TC11: Lấy thu nhập tài xế</td><td>getEarnings_Success</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>DriverServiceImplTest</td><td>HistoryAndEarningsTests</td><td>DR-TC12: Lấy thu nhập - driver không tồn tại → ResourceNotFoundException</td><td>getEarnings_DriverNotFound</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
+<tr><td>DriverServiceImplTest</td><td>HistoryAndEarningsTests</td><td>DR-TC19: Lấy danh sách đơn mới (available orders) - delegate sang OrderService</td><td>getAvailableOrders_Success</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>DriverServiceImplTest</td><td>HistoryAndEarningsTests</td><td>DR-TC20: Lấy đơn mới - driver không tồn tại → ResourceNotFoundException</td><td>getAvailableOrders_DriverNotFound</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>DriverServiceImplTest</td><td>HistoryAndEarningsTests</td><td>DR-TC17: Lấy lịch sử - driver không tồn tại → ResourceNotFoundException</td><td>getDeliveryHistory_DriverNotFound</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>DriverServiceImplTest</td><td>GetDriverProfileTests</td><td>DR-TC13: Lấy hồ sơ tài xế thành công - map đủ trường</td><td>getDriverProfile_Success</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>DriverServiceImplTest</td><td>GetDriverProfileTests</td><td>DR-TC14: Lấy hồ sơ - driver không tồn tại → ResourceNotFoundException</td><td>getDriverProfile_DriverNotFound</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>NotificationServiceImplTest</td><td>SendNotificationTests</td><td>NF-TC01: Gửi notification thành công - isRead = false</td><td>sendNotification_Success</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>NotificationServiceImplTest</td><td>SendNotificationTests</td><td>NF-TC02: Gửi order notification - type = ORDER, referenceId = orderId</td><td>sendOrderNotification_Success</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>NotificationServiceImplTest</td><td>SendNotificationTests</td><td>NF-TC03: ArgumentCaptor - verify notification content chính xác</td><td>sendNotification_VerifyContent</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>NotificationServiceImplTest</td><td>SendNotificationTests</td><td>NF-TC04: Lấy notifications (phân trang)</td><td>getUserNotifications_Success</td><td>1</td><td>0.107</td><td>Đạt</td></tr>
+<tr><td>NotificationServiceImplTest</td><td>MarkAsReadTests</td><td>NF-TC05: Đánh dấu đã đọc - thành công</td><td>markAsRead_Success</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>NotificationServiceImplTest</td><td>MarkAsReadTests</td><td>NF-TC06: Đánh dấu đã đọc - không tìm thấy → silent (không throw)</td><td>markAsRead_NotFound</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>NotificationServiceImplTest</td><td>DeleteNotificationTests</td><td>NF-TC08: Xóa notification thành công</td><td>deleteNotification_Success</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>NotificationServiceImplTest</td><td>DeleteNotificationTests</td><td>NF-TC09: Xóa notification - không tìm thấy → ResourceNotFoundException</td><td>deleteNotification_NotFound</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>NotificationServiceImplTest</td><td>DeleteNotificationTests</td><td>NF-TC07: Đếm notification chưa đọc</td><td>getUnreadCount_Success</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>OrderServiceImplTest</td><td>CreateOrderTests</td><td>Tạo đơn thành công - Happy path</td><td>createOrder_Success</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
+<tr><td>OrderServiceImplTest</td><td>CreateOrderTests</td><td>Tạo đơn - Customer không tồn tại</td><td>createOrder_CustomerNotFound</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>OrderServiceImplTest</td><td>CreateOrderTests</td><td>Tạo đơn với voucher</td><td>createOrder_WithVoucher</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>OrderServiceImplTest</td><td>CreateOrderTests</td><td>Tạo đơn - verify ArgumentCaptor cho Order save</td><td>createOrder_VerifyOrderSaved</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
+<tr><td>OrderServiceImplTest</td><td>GetOrderTests</td><td>Lấy đơn theo ID</td><td>getOrderById_Success</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>OrderServiceImplTest</td><td>GetOrderTests</td><td>Lấy đơn theo ID - không tìm thấy</td><td>getOrderById_NotFound</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
+<tr><td>OrderServiceImplTest</td><td>GetOrderTests</td><td>Lấy đơn theo mã code</td><td>getOrderByCode_Success</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>OrderServiceImplTest</td><td>GetOrderTests</td><td>Danh sách đơn hàng customer (pagination)</td><td>getCustomerOrders_WithPagination</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>OrderServiceImplTest</td><td>AvailableOrdersAndHistoryTests</td><td>ORD-TC18: Lấy danh sách đơn mới (PENDING + CONFIRMED) cho tài xế</td><td>getAvailableOrders_Success</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>OrderServiceImplTest</td><td>AvailableOrdersAndHistoryTests</td><td>ORD-TC19: Lấy lịch sử đơn hàng - map đủ trường</td><td>getOrderHistory_Success</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>OrderServiceImplTest</td><td>AvailableOrdersAndHistoryTests</td><td>ORD-TC20: Lấy lịch sử - đơn không tồn tại → ResourceNotFoundException</td><td>getOrderHistory_NotFound</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>OrderServiceImplTest</td><td>AssignDriverTests</td><td>Gán tài xế thành công</td><td>assignDriver_Success</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>OrderServiceImplTest</td><td>AssignDriverTests</td><td>Gán tài xế - đơn sai trạng thái</td><td>assignDriver_WrongStatus</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
+<tr><td>OrderServiceImplTest</td><td>AssignDriverTests</td><td>Gán tài xế - driver không khả dụng</td><td>assignDriver_DriverUnavailable</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>OrderServiceImplTest</td><td>AssignDriverTests</td><td>Gán tài xế - verify thông báo gửi cho cả 2 bên</td><td>assignDriver_VerifyNotifications</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>OrderServiceImplTest</td><td>StatusTests</td><td>Cập nhật PENDING → CONFIRMED</td><td>updateStatus_PendingToConfirmed</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>OrderServiceImplTest</td><td>StatusTests</td><td>Cập nhật IN_TRANSIT → DELIVERED (driver stats update)</td><td>updateStatus_Delivered</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>OrderServiceImplTest</td><td>StatusTests</td><td>Cập nhật trạng thái không hợp lệ (DELIVERED → PENDING)</td><td>updateStatus_InvalidTransition</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
+<tr><td>OrderServiceImplTest</td><td>CancelTests</td><td>Hủy đơn thành công</td><td>cancelOrder_Success</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>OrderServiceImplTest</td><td>CancelTests</td><td>Hủy đơn đã giao - thất bại</td><td>cancelOrder_AlreadyDelivered</td><td>1</td><td>0.278</td><td>Đạt</td></tr>
+<tr><td>PaymentServiceImplTest</td><td>ProcessPaymentTests</td><td>PM-TC01: Thanh toán tiền mặt (CASH) thành công - status = PENDING</td><td>processPayment_Cash_Success</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>PaymentServiceImplTest</td><td>ProcessPaymentTests</td><td>PM-TC02: Thanh toán online thành công - status = COMPLETED, paidAt != null</td><td>processPayment_BankTransfer_Success</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>PaymentServiceImplTest</td><td>ProcessPaymentTests</td><td>PM-TC03: Thanh toán thất bại - Order không tồn tại → ResourceNotFoundException</td><td>processPayment_OrderNotFound</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>PaymentServiceImplTest</td><td>ProcessPaymentTests</td><td>PM-TC04: Thanh toán thất bại - Amount null → PaymentFailedException</td><td>processPayment_NullAmount</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>PaymentServiceImplTest</td><td>ProcessPaymentTests</td><td>PM-TC05: Thanh toán thất bại - Amount ≤ 0 → PaymentFailedException</td><td>processPayment_NegativeAmount</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>PaymentServiceImplTest</td><td>ProcessPaymentTests</td><td>PM-TC06: ArgumentCaptor - kiểm tra Payment được save với đúng dữ liệu</td><td>processPayment_CapturePaymentSaved</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>PaymentServiceImplTest</td><td>RefundPaymentTests</td><td>PM-TC07: Hoàn tiền thành công - status chuyển thành REFUNDED</td><td>refundPayment_Success</td><td>1</td><td>0.010</td><td>Đạt</td></tr>
+<tr><td>PaymentServiceImplTest</td><td>RefundPaymentTests</td><td>PM-TC08: Hoàn tiền - không tìm thấy Payment → return false, không save</td><td>refundPayment_NotFound</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>PaymentServiceImplTest</td><td>GetPaymentStatusTests</td><td>PM-TC09: Trạng thái thanh toán - tìm thấy → return COMPLETED</td><td>getPaymentStatus_Found</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>PaymentServiceImplTest</td><td>GetPaymentStatusTests</td><td>PM-TC10: Trạng thái thanh toán - không tìm thấy → return NOT_FOUND</td><td>getPaymentStatus_NotFound</td><td>1</td><td>0.070</td><td>Đạt</td></tr>
+<tr><td>PricingServiceImplTest</td><td>BasePriceTests</td><td>Base price luôn = 15,000₫</td><td>calculateBasePrice</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
 <tr><td>PricingServiceImplTest</td><td>DistancePriceTests</td><td>0km → 0₫</td><td>distancePrice_Zero</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
-<tr><td>PricingServiceImplTest</td><td>DistancePriceTests</td><td>1km → 5,000₫</td><td>distancePrice_OneKm</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
-<tr><td>PricingServiceImplTest</td><td>DistancePriceTests</td><td>Distance price calculation</td><td>distancePrice_Parametrized</td><td>4</td><td>0.008</td><td>Đạt</td></tr>
-<tr><td>PricingServiceImplTest</td><td>WeightTests</td><td>null weight → 0₫ surcharge</td><td>weightSurcharge_Null</td><td>1</td><td>0.029</td><td>Đạt</td></tr>
-<tr><td>PricingServiceImplTest</td><td>WeightTests</td><td>≤5kg → 0₫ surcharge</td><td>weightSurcharge_UnderThreshold</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
-<tr><td>PricingServiceImplTest</td><td>WeightTests</td><td>5kg (boundary) → 0₫ surcharge</td><td>weightSurcharge_ExactThreshold</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
-<tr><td>PricingServiceImplTest</td><td>WeightTests</td><td>6kg → 3,000₫ surcharge (1kg excess)</td><td>weightSurcharge_OneKgOver</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
-<tr><td>PricingServiceImplTest</td><td>WeightTests</td><td>10kg → 15,000₫ surcharge (5kg excess)</td><td>weightSurcharge_FiveKgOver</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
-<tr><td>PricingServiceImplTest</td><td>WeightTests</td><td>Weight surcharge parametrized</td><td>weightSurcharge_Parametrized</td><td>4</td><td>0.015</td><td>Đạt</td></tr>
-<tr><td>PricingServiceImplTest</td><td>TotalPriceTests</td><td>5km, 2kg → base + distance + 0 surcharge</td><td>totalPrice_NormalOrder</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>PricingServiceImplTest</td><td>DistancePriceTests</td><td>1km → 5,000₫</td><td>distancePrice_OneKm</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>PricingServiceImplTest</td><td>DistancePriceTests</td><td>Distance price calculation</td><td>distancePrice_Parametrized</td><td>4</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>PricingServiceImplTest</td><td>WeightTests</td><td>null weight → 0₫ surcharge</td><td>weightSurcharge_Null</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>PricingServiceImplTest</td><td>WeightTests</td><td>≤5kg → 0₫ surcharge</td><td>weightSurcharge_UnderThreshold</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>PricingServiceImplTest</td><td>WeightTests</td><td>5kg (boundary) → 0₫ surcharge</td><td>weightSurcharge_ExactThreshold</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>PricingServiceImplTest</td><td>WeightTests</td><td>6kg → 3,000₫ surcharge (1kg excess)</td><td>weightSurcharge_OneKgOver</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>PricingServiceImplTest</td><td>WeightTests</td><td>10kg → 15,000₫ surcharge (5kg excess)</td><td>weightSurcharge_FiveKgOver</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>PricingServiceImplTest</td><td>WeightTests</td><td>Weight surcharge parametrized</td><td>weightSurcharge_Parametrized</td><td>4</td><td>0.005</td><td>Đạt</td></tr>
+<tr><td>PricingServiceImplTest</td><td>TotalPriceTests</td><td>5km, 2kg → base + distance + 0 surcharge</td><td>totalPrice_NormalOrder</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
 <tr><td>PricingServiceImplTest</td><td>TotalPriceTests</td><td>10km, 8kg → base + distance + weight surcharge</td><td>totalPrice_HeavyOrder</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
-<tr><td>PricingServiceImplTest</td><td>TotalPriceTests</td><td>0km, 0kg → only base price</td><td>totalPrice_ZeroDistance</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
-<tr><td>PricingServiceImplTest</td><td>EarningsTests</td><td>40,000₫ → 32,000₫ earnings (80%)</td><td>driverEarnings_Normal</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>PricingServiceImplTest</td><td>TotalPriceTests</td><td>0km, 0kg → only base price</td><td>totalPrice_ZeroDistance</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>PricingServiceImplTest</td><td>EarningsTests</td><td>40,000₫ → 32,000₫ earnings (80%)</td><td>driverEarnings_Normal</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
 <tr><td>PricingServiceImplTest</td><td>EarningsTests</td><td>0₫ → 0₫ earnings</td><td>driverEarnings_Zero</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
-<tr><td>PricingServiceImplTest</td><td>EarningsTests</td><td>100,000₫ → 80,000₫ earnings</td><td>driverEarnings_Large</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
-<tr><td>ReviewServiceImplTest</td><td>không</td><td>Đánh giá 5 sao thành công</td><td>createReview_Success</td><td>1</td><td>0.012</td><td>Đạt</td></tr>
-<tr><td>ReviewServiceImplTest</td><td>không</td><td>Rating ngoài khoảng 1-5</td><td>createReview_InvalidRating</td><td>1</td><td>0.214</td><td>Đạt</td></tr>
-<tr><td>ReviewServiceImplTest</td><td>không</td><td>Đánh giá trùng - đã đánh giá rồi</td><td>createReview_AlreadyReviewed</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
-<tr><td>ReviewServiceImplTest</td><td>không</td><td>Đánh giá đơn chưa giao</td><td>createReview_NotDelivered</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
-<tr><td>ReviewServiceImplTest</td><td>không</td><td>Đánh giá đơn không thuộc customer</td><td>createReview_WrongCustomer</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
-<tr><td>ReviewServiceImplTest</td><td>không</td><td>Lấy review theo orderId</td><td>getOrderReview_Success</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
-<tr><td>ReviewServiceImplTest</td><td>không</td><td>Lấy review - không tìm thấy</td><td>getOrderReview_NotFound</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
-<tr><td>VoucherServiceImplTest</td><td>ValidateTests</td><td>Validate thành công</td><td>validate_Success</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
-<tr><td>VoucherServiceImplTest</td><td>ValidateTests</td><td>Voucher không tồn tại</td><td>validate_NotFound</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
-<tr><td>VoucherServiceImplTest</td><td>ValidateTests</td><td>Voucher bị vô hiệu hóa</td><td>validate_Inactive</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
-<tr><td>VoucherServiceImplTest</td><td>ValidateTests</td><td>Voucher hết hạn</td><td>validate_Expired</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
-<tr><td>VoucherServiceImplTest</td><td>ValidateTests</td><td>Voucher chưa có hiệu lực</td><td>validate_NotYetActive</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
-<tr><td>VoucherServiceImplTest</td><td>ValidateTests</td><td>Voucher hết lượt sử dụng</td><td>validate_UsageLimitReached</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
-<tr><td>VoucherServiceImplTest</td><td>ValidateTests</td><td>Giá trị đơn hàng thấp hơn tối thiểu</td><td>validate_BelowMinOrder</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
-<tr><td>VoucherServiceImplTest</td><td>ApplyTests</td><td>Áp dụng voucher % - bình thường</td><td>apply_Percentage</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>PricingServiceImplTest</td><td>EarningsTests</td><td>100,000₫ → 80,000₫ earnings</td><td>driverEarnings_Large</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>ReviewServiceImplTest</td><td>không</td><td>Đánh giá 5 sao thành công</td><td>createReview_Success</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>ReviewServiceImplTest</td><td>không</td><td>Rating ngoài khoảng 1-5</td><td>createReview_InvalidRating</td><td>1</td><td>0.085</td><td>Đạt</td></tr>
+<tr><td>ReviewServiceImplTest</td><td>không</td><td>Đánh giá trùng - đã đánh giá rồi</td><td>createReview_AlreadyReviewed</td><td>1</td><td>0.015</td><td>Đạt</td></tr>
+<tr><td>ReviewServiceImplTest</td><td>không</td><td>Đánh giá đơn chưa giao</td><td>createReview_NotDelivered</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>ReviewServiceImplTest</td><td>không</td><td>Đánh giá đơn không thuộc customer</td><td>createReview_WrongCustomer</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>ReviewServiceImplTest</td><td>không</td><td>Lấy review theo orderId</td><td>getOrderReview_Success</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>ReviewServiceImplTest</td><td>không</td><td>Lấy review - không tìm thấy</td><td>getOrderReview_NotFound</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>VoucherServiceImplTest</td><td>ValidateTests</td><td>Validate thành công</td><td>validate_Success</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>VoucherServiceImplTest</td><td>ValidateTests</td><td>Voucher không tồn tại</td><td>validate_NotFound</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>VoucherServiceImplTest</td><td>ValidateTests</td><td>Voucher bị vô hiệu hóa</td><td>validate_Inactive</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>VoucherServiceImplTest</td><td>ValidateTests</td><td>Voucher hết hạn</td><td>validate_Expired</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>VoucherServiceImplTest</td><td>ValidateTests</td><td>Voucher chưa có hiệu lực</td><td>validate_NotYetActive</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>VoucherServiceImplTest</td><td>ValidateTests</td><td>Voucher hết lượt sử dụng</td><td>validate_UsageLimitReached</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>VoucherServiceImplTest</td><td>ValidateTests</td><td>Giá trị đơn hàng thấp hơn tối thiểu</td><td>validate_BelowMinOrder</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>VoucherServiceImplTest</td><td>ApplyTests</td><td>Áp dụng voucher % - bình thường</td><td>apply_Percentage</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
 <tr><td>VoucherServiceImplTest</td><td>ApplyTests</td><td>Áp dụng voucher % - cap tại maxDiscount</td><td>apply_Percentage_MaxDiscount</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
 <tr><td>VoucherServiceImplTest</td><td>ApplyTests</td><td>Áp dụng voucher số tiền cố định</td><td>apply_Fixed</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
-<tr><td>VoucherServiceImplTest</td><td>ApplyTests</td><td>Lấy danh sách voucher đang hoạt động</td><td>getActiveVouchers</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
-<tr><td>VoucherServiceImplTest</td><td>ApplyTests</td><td>Tạo voucher thành công</td><td>createVoucher_Success</td><td>1</td><td>0.255</td><td>Đạt</td></tr>
-<tr><td>VoucherServiceImplTest</td><td>ApplyTests</td><td>Tạo voucher - mã đã tồn tại</td><td>createVoucher_Duplicate</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
-<tr><td>VoucherServiceImplTest</td><td>ManagementTests</td><td>Lấy voucher theo ID thành công</td><td>getVoucherById_Success</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
-<tr><td>VoucherServiceImplTest</td><td>ManagementTests</td><td>Lấy voucher theo ID - không tồn tại → ResourceNotFoundException</td><td>getVoucherById_NotFound</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
-<tr><td>VoucherServiceImplTest</td><td>ManagementTests</td><td>Lấy toàn bộ voucher</td><td>getAllVouchers_Success</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
-<tr><td>VoucherServiceImplTest</td><td>ManagementTests</td><td>Toggle - đang hoạt động → vô hiệu hóa</td><td>toggleActive_Deactivate</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
-<tr><td>VoucherServiceImplTest</td><td>ManagementTests</td><td>Toggle - đang vô hiệu → kích hoạt lại</td><td>toggleActive_Activate</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
-<tr><td>WalletServiceImplTest</td><td>GetWalletTests</td><td>WL-TC01: Lấy ví thành công - ví đã tồn tại</td><td>getWallet_Success</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
-<tr><td>WalletServiceImplTest</td><td>GetWalletTests</td><td>WL-TC02: Ví chưa tồn tại → tự động tạo ví mới số dư 0</td><td>getWallet_AutoCreateWhenMissing</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
-<tr><td>WalletServiceImplTest</td><td>GetWalletTests</td><td>WL-TC03: Lấy ví - driver không tồn tại → ResourceNotFoundException</td><td>getWallet_DriverNotFound</td><td>1</td><td>0.011</td><td>Đạt</td></tr>
-<tr><td>WalletServiceImplTest</td><td>AddEarningTests</td><td>WL-TC04: Cộng thu nhập thành công - ArgumentCaptor kiểm tra Transaction</td><td>addEarning_Success</td><td>1</td><td>0.011</td><td>Đạt</td></tr>
-<tr><td>WalletServiceImplTest</td><td>AddEarningTests</td><td>WL-TC05: Số tiền null → BadRequestException, không chạm repository</td><td>addEarning_NullAmount</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
-<tr><td>WalletServiceImplTest</td><td>AddEarningTests</td><td>WL-TC06: Số tiền bằng 0 → BadRequestException</td><td>addEarning_ZeroAmount</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
-<tr><td>WalletServiceImplTest</td><td>AddEarningTests</td><td>WL-TC07: Số tiền âm → BadRequestException</td><td>addEarning_NegativeAmount</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
-<tr><td>WalletServiceImplTest</td><td>AddEarningTests</td><td>WL-TC08: Cộng thu nhập - driver không tồn tại → ResourceNotFoundException</td><td>addEarning_DriverNotFound</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
+<tr><td>VoucherServiceImplTest</td><td>ApplyTests</td><td>Lấy danh sách voucher đang hoạt động</td><td>getActiveVouchers</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>VoucherServiceImplTest</td><td>ApplyTests</td><td>Tạo voucher thành công</td><td>createVoucher_Success</td><td>1</td><td>0.079</td><td>Đạt</td></tr>
+<tr><td>VoucherServiceImplTest</td><td>ApplyTests</td><td>Tạo voucher - mã đã tồn tại</td><td>createVoucher_Duplicate</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>VoucherServiceImplTest</td><td>ManagementTests</td><td>Lấy voucher theo ID thành công</td><td>getVoucherById_Success</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>VoucherServiceImplTest</td><td>ManagementTests</td><td>Lấy voucher theo ID - không tồn tại → ResourceNotFoundException</td><td>getVoucherById_NotFound</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>VoucherServiceImplTest</td><td>ManagementTests</td><td>Lấy toàn bộ voucher</td><td>getAllVouchers_Success</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>VoucherServiceImplTest</td><td>ManagementTests</td><td>Toggle - đang hoạt động → vô hiệu hóa</td><td>toggleActive_Deactivate</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>VoucherServiceImplTest</td><td>ManagementTests</td><td>Toggle - đang vô hiệu → kích hoạt lại</td><td>toggleActive_Activate</td><td>1</td><td>0.000</td><td>Đạt</td></tr>
+<tr><td>WalletServiceImplTest</td><td>GetWalletTests</td><td>WL-TC01: Lấy ví thành công - ví đã tồn tại</td><td>getWallet_Success</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>WalletServiceImplTest</td><td>GetWalletTests</td><td>WL-TC02: Ví chưa tồn tại → tự động tạo ví mới số dư 0</td><td>getWallet_AutoCreateWhenMissing</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
+<tr><td>WalletServiceImplTest</td><td>GetWalletTests</td><td>WL-TC03: Lấy ví - driver không tồn tại → ResourceNotFoundException</td><td>getWallet_DriverNotFound</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>WalletServiceImplTest</td><td>AddEarningTests</td><td>WL-TC04: Cộng thu nhập thành công - ArgumentCaptor kiểm tra Transaction</td><td>addEarning_Success</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>WalletServiceImplTest</td><td>AddEarningTests</td><td>WL-TC05: Số tiền null → BadRequestException, không chạm repository</td><td>addEarning_NullAmount</td><td>1</td><td>0.001</td><td>Đạt</td></tr>
+<tr><td>WalletServiceImplTest</td><td>AddEarningTests</td><td>WL-TC06: Số tiền bằng 0 → BadRequestException</td><td>addEarning_ZeroAmount</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>WalletServiceImplTest</td><td>AddEarningTests</td><td>WL-TC07: Số tiền âm → BadRequestException</td><td>addEarning_NegativeAmount</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>WalletServiceImplTest</td><td>AddEarningTests</td><td>WL-TC08: Cộng thu nhập - driver không tồn tại → ResourceNotFoundException</td><td>addEarning_DriverNotFound</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
 <tr><td>WalletServiceImplTest</td><td>AddEarningTests</td><td>WL-TC09: Cộng thu nhập - ví chưa tồn tại → tự tạo ví rồi cộng</td><td>addEarning_CreatesWalletWhenMissing</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
-<tr><td>WalletServiceImplTest</td><td>GetTransactionsTests</td><td>WL-TC10: Lấy lịch sử giao dịch - map đủ field, order null → orderId null</td><td>getTransactions_Success</td><td>1</td><td>0.021</td><td>Đạt</td></tr>
-<tr><td>WalletServiceImplTest</td><td>GetTransactionsTests</td><td>WL-TC11: Lấy giao dịch - chưa có ví → ResourceNotFoundException</td><td>getTransactions_WalletNotFound</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
-<tr><td>WalletServiceImplTest</td><td>WithdrawTests</td><td>WL-TC12: Rút tiền thành công - ArgumentCaptor kiểm tra Transaction</td><td>withdraw_Success</td><td>1</td><td>0.012</td><td>Đạt</td></tr>
-<tr><td>WalletServiceImplTest</td><td>WithdrawTests</td><td>WL-TC13: Rút tiền null → BadRequestException</td><td>withdraw_NullAmount</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
-<tr><td>WalletServiceImplTest</td><td>WithdrawTests</td><td>WL-TC14: Rút tiền ≤ 0 → BadRequestException</td><td>withdraw_NonPositiveAmount</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
-<tr><td>WalletServiceImplTest</td><td>WithdrawTests</td><td>WL-TC15: Rút tiền - chưa có ví → ResourceNotFoundException</td><td>withdraw_WalletNotFound</td><td>1</td><td>0.007</td><td>Đạt</td></tr>
-<tr><td>WalletServiceImplTest</td><td>WithdrawTests</td><td>WL-TC16: Số dư không đủ → BadRequestException, không lưu gì</td><td>withdraw_InsufficientBalance</td><td>1</td><td>0.353</td><td>Đạt</td></tr>
+<tr><td>WalletServiceImplTest</td><td>GetTransactionsTests</td><td>WL-TC10: Lấy lịch sử giao dịch - map đủ field, order null → orderId null</td><td>getTransactions_Success</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>WalletServiceImplTest</td><td>GetTransactionsTests</td><td>WL-TC11: Lấy giao dịch - chưa có ví → ResourceNotFoundException</td><td>getTransactions_WalletNotFound</td><td>1</td><td>0.006</td><td>Đạt</td></tr>
+<tr><td>WalletServiceImplTest</td><td>WithdrawTests</td><td>WL-TC12: Rút tiền thành công - ArgumentCaptor kiểm tra Transaction</td><td>withdraw_Success</td><td>1</td><td>0.004</td><td>Đạt</td></tr>
+<tr><td>WalletServiceImplTest</td><td>WithdrawTests</td><td>WL-TC13: Rút tiền null → BadRequestException</td><td>withdraw_NullAmount</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>WalletServiceImplTest</td><td>WithdrawTests</td><td>WL-TC14: Rút tiền ≤ 0 → BadRequestException</td><td>withdraw_NonPositiveAmount</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
+<tr><td>WalletServiceImplTest</td><td>WithdrawTests</td><td>WL-TC15: Rút tiền - chưa có ví → ResourceNotFoundException</td><td>withdraw_WalletNotFound</td><td>1</td><td>0.003</td><td>Đạt</td></tr>
+<tr><td>WalletServiceImplTest</td><td>WithdrawTests</td><td>WL-TC16: Số dư không đủ → BadRequestException, không lưu gì</td><td>withdraw_InsufficientBalance</td><td>1</td><td>0.196</td><td>Đạt</td></tr>
 </tbody></table>
 <h2>Hai lớp đối chứng dùng để so sánh có và không dùng kỹ thuật giả lập</h2>
 <p>Kết quả của 2 lớp này lấy từ lần chạy toàn bộ 194 lượt. Thời gian khởi động nền tảng của lớp không dùng kỹ thuật giả lập là 39.654 mili giây, được tính vào thời gian của lớp nên không nằm trong cột thời gian của từng test case.</p>
 <table><thead><tr><th>Lớp kiểm thử</th><th>Nhóm con</th><th>Mã hoặc tên hiển thị</th><th>Phương thức kiểm thử</th><th>Số lượt</th><th>Thời gian (giây)</th><th>Kết quả</th></tr></thead><tbody>
-<tr><td>MockingDemoTest</td><td>không</td><td>DEMO-1: 10.000 lần login THẬT nhưng chỉ dùng Mock - không DB, không mạng</td><td>demo1_mockSpeed_10000Logins</td><td>1</td><td>15.332</td><td>Đạt</td></tr>
-<tr><td>MockingDemoTest</td><td>không</td><td>DEMO-2: Mô phỏng DB sập - Exception path chỉ kiểm thử được khi có Mock</td><td>demo2_mockExceptionPath_dbDown</td><td>1</td><td>0.052</td><td>Đạt</td></tr>
-<tr><td>MockingDemoTest</td><td>không</td><td>DEMO-3: Không phát sinh side-effect thật - email/OTP không bao giờ được gửi</td><td>demo3_mockIsolation_noRealSideEffect</td><td>1</td><td>0.041</td><td>Đạt</td></tr>
-<tr><td>SpringContextDemoTest</td><td>không</td><td>DEMO-4: Bắt buộc nạp toàn bộ Spring Context chỉ để chạy 1 test</td><td>demo4_springContextStartup</td><td>1</td><td>0.019</td><td>Đạt</td></tr>
-<tr><td>SpringContextDemoTest</td><td>không</td><td>DEMO-5: 10 lần login THẬT với H2 - chậm hơn Mock nhiều lần</td><td>demo5_realLogin_withH2</td><td>1</td><td>7.574</td><td>Đạt</td></tr>
+<tr><td>MockingDemoTest</td><td>không</td><td>DEMO-1: 10.000 lần login THẬT nhưng chỉ dùng Mock - không DB, không mạng</td><td>demo1_mockSpeed_10000Logins</td><td>1</td><td>1.849</td><td>Đạt</td></tr>
+<tr><td>MockingDemoTest</td><td>không</td><td>DEMO-2: Mô phỏng DB sập - Exception path chỉ kiểm thử được khi có Mock</td><td>demo2_mockExceptionPath_dbDown</td><td>1</td><td>0.009</td><td>Đạt</td></tr>
+<tr><td>MockingDemoTest</td><td>không</td><td>DEMO-3: Không phát sinh side-effect thật - email/OTP không bao giờ được gửi</td><td>demo3_mockIsolation_noRealSideEffect</td><td>1</td><td>0.002</td><td>Đạt</td></tr>
+<tr><td>SpringContextDemoTest</td><td>không</td><td>DEMO-4: Bắt buộc nạp toàn bộ Spring Context chỉ để chạy 1 test</td><td>demo4_springContextStartup</td><td>1</td><td>0.005</td><td>Đạt</td></tr>
+<tr><td>SpringContextDemoTest</td><td>không</td><td>DEMO-5: 10 lần login THẬT với H2 - chậm hơn Mock nhiều lần</td><td>demo5_realLogin_withH2</td><td>1</td><td>2.178</td><td>Đạt</td></tr>
 </tbody></table>
 <script>function loc(){var k=document.getElementById("q").value.toLowerCase();var rs=document.querySelectorAll("table tbody tr");for(var i=0;i<rs.length;i++){rs[i].style.display=(rs[i].innerText.toLowerCase().indexOf(k)>-1)?"":"none";}}</script>
 </body></html>
