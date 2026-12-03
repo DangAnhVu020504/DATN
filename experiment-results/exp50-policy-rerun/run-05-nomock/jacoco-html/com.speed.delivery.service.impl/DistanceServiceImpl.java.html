@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DistanceServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Speed Delivery</a> &gt; <a href="index.source.html" class="el_package">com.speed.delivery.service.impl</a> &gt; <span class="el_source">DistanceServiceImpl.java</span></div><h1>DistanceServiceImpl.java</h1><pre class="source lang-java linenums">package com.speed.delivery.service.impl;
+
+import com.speed.delivery.config.DistancePolicy;
+import com.speed.delivery.service.DistanceService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+
+/**
+ * DistanceService implementation.
+ * Sử dụng công thức Haversine để tính khoảng cách.
+ */
+<span class="fc" id="L13">@Slf4j</span>
+@Service
+@RequiredArgsConstructor
+public class DistanceServiceImpl implements DistanceService {
+
+    private final DistancePolicy distancePolicy;
+
+    @Override
+    public double calculateDistance(double lat1, double lon1, double lat2, double lon2) {
+<span class="fc" id="L22">        double dLat = Math.toRadians(lat2 - lat1);</span>
+<span class="fc" id="L23">        double dLon = Math.toRadians(lon2 - lon1);</span>
+<span class="fc" id="L24">        double a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +</span>
+<span class="fc" id="L25">                Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2)) *</span>
+<span class="fc" id="L26">                        Math.sin(dLon / 2) * Math.sin(dLon / 2);</span>
+<span class="fc" id="L27">        double c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));</span>
+<span class="fc" id="L28">        double distance = distancePolicy.earthRadiusKm() * c;</span>
+<span class="fc" id="L29">        log.debug(&quot;Distance calculated: {}km&quot;, String.format(&quot;%.2f&quot;, distance));</span>
+<span class="fc" id="L30">        return Math.round(distance * 100.0) / 100.0;</span>
+    }
+
+    @Override
+    public int estimateTimeMinutes(double distanceKm) {
+<span class="fc" id="L35">        return (int) Math.ceil((distanceKm / distancePolicy.averageSpeedKmh()) * 60);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,966 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.speed.delivery.repository.AddressRepositoryTest" time="1.579" tests="2" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="C:\Users\ANHVU\LEARNING\DATN\DATN-Project\speed-backend\target\test-classes;C:\Users\ANHVU\LEARNING\DATN\DATN-Project\speed-backend\target\classes;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-starter-web\3.4.1\spring-boot-starter-web-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-starter\3.4.1\spring-boot-starter-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot\3.4.1\spring-boot-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\3.4.1\spring-boot-autoconfigure-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-starter-logging\3.4.1\spring-boot-starter-logging-3.4.1.jar;C:\Users\ANHVU\.m2\repository\ch\qos\logback\logback-classic\1.5.12\logback-classic-1.5.12.jar;C:\Users\ANHVU\.m2\repository\ch\qos\logback\logback-core\1.5.12\logback-core-1.5.12.jar;C:\Users\ANHVU\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.24.3\log4j-to-slf4j-2.24.3.jar;C:\Users\ANHVU\.m2\repository\org\apache\logging\log4j\log4j-api\2.24.3\log4j-api-2.24.3.jar;C:\Users\ANHVU\.m2\repository\org\slf4j\jul-to-slf4j\2.0.16\jul-to-slf4j-2.0.16.jar;C:\Users\ANHVU\.m2\repository\jakarta\annotation\jakarta.annotation-api\2.1.1\jakarta.annotation-api-2.1.1.jar;C:\Users\ANHVU\.m2\repository\org\yaml\snakeyaml\2.3\snakeyaml-2.3.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-starter-json\3.4.1\spring-boot-starter-json-3.4.1.jar;C:\Users\ANHVU\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jdk8\2.18.2\jackson-datatype-jdk8-2.18.2.jar;C:\Users\ANHVU\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.18.2\jackson-datatype-jsr310-2.18.2.jar;C:\Users\ANHVU\.m2\repository\com\fasterxml\jackson\module\jackson-module-parameter-names\2.18.2\jackson-module-parameter-names-2.18.2.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat\3.4.1\spring-boot-starter-tomcat-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\apache\tomcat\embed\tomcat-embed-core\10.1.34\tomcat-embed-core-10.1.34.jar;C:\Users\ANHVU\.m2\repository\org\apache\tomcat\embed\tomcat-embed-websocket\10.1.34\tomcat-embed-websocket-10.1.34.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-web\6.2.1\spring-web-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-beans\6.2.1\spring-beans-6.2.1.jar;C:\Users\ANHVU\.m2\repository\io\micrometer\micrometer-observation\1.14.2\micrometer-observation-1.14.2.jar;C:\Users\ANHVU\.m2\repository\io\micrometer\micrometer-commons\1.14.2\micrometer-commons-1.14.2.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-webmvc\6.2.1\spring-webmvc-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-context\6.2.1\spring-context-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-expression\6.2.1\spring-expression-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-starter-security\3.4.1\spring-boot-starter-security-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-aop\6.2.1\spring-aop-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\security\spring-security-config\6.4.2\spring-security-config-6.4.2.jar;C:\Users\ANHVU\.m2\repository\org\springframework\security\spring-security-web\6.4.2\spring-security-web-6.4.2.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-starter-data-jpa\3.4.1\spring-boot-starter-data-jpa-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc\3.4.1\spring-boot-starter-jdbc-3.4.1.jar;C:\Users\ANHVU\.m2\repository\com\zaxxer\HikariCP\5.1.0\HikariCP-5.1.0.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-jdbc\6.2.1\spring-jdbc-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\hibernate\orm\hibernate-core\6.6.4.Final\hibernate-core-6.6.4.Final.jar;C:\Users\ANHVU\.m2\repository\jakarta\persistence\jakarta.persistence-api\3.1.0\jakarta.persistence-api-3.1.0.jar;C:\Users\ANHVU\.m2\repository\jakarta\transaction\jakarta.transaction-api\2.0.1\jakarta.transaction-api-2.0.1.jar;C:\Users\ANHVU\.m2\repository\org\jboss\logging\jboss-logging\3.6.1.Final\jboss-logging-3.6.1.Final.jar;C:\Users\ANHVU\.m2\repository\org\hibernate\common\hibernate-commons-annotations\7.0.3.Final\hibernate-commons-annotations-7.0.3.Final.jar;C:\Users\ANHVU\.m2\repository\io\smallrye\jandex\3.2.0\jandex-3.2.0.jar;C:\Users\ANHVU\.m2\repository\com\fasterxml\classmate\1.7.0\classmate-1.7.0.jar;C:\Users\ANHVU\.m2\repository\net\bytebuddy\byte-buddy\1.15.11\byte-buddy-1.15.11.jar;C:\Users\ANHVU\.m2\repository\org\glassfish\jaxb\jaxb-runtime\4.0.5\jaxb-runtime-4.0.5.jar;C:\Users\ANHVU\.m2\repository\org\glassfish\jaxb\jaxb-core\4.0.5\jaxb-core-4.0.5.jar;C:\Users\ANHVU\.m2\repository\org\eclipse\angus\angus-activation\2.0.2\angus-activation-2.0.2.jar;C:\Users\ANHVU\.m2\repository\org\glassfish\jaxb\txw2\4.0.5\txw2-4.0.5.jar;C:\Users\ANHVU\.m2\repository\com\sun\istack\istack-commons-runtime\4.1.2\istack-commons-runtime-4.1.2.jar;C:\Users\ANHVU\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\ANHVU\.m2\repository\org\antlr\antlr4-runtime\4.13.0\antlr4-runtime-4.13.0.jar;C:\Users\ANHVU\.m2\repository\org\springframework\data\spring-data-jpa\3.4.1\spring-data-jpa-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\data\spring-data-commons\3.4.1\spring-data-commons-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-orm\6.2.1\spring-orm-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-tx\6.2.1\spring-tx-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\slf4j\slf4j-api\2.0.16\slf4j-api-2.0.16.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-aspects\6.2.1\spring-aspects-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\aspectj\aspectjweaver\1.9.22.1\aspectjweaver-1.9.22.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-starter-validation\3.4.1\spring-boot-starter-validation-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\apache\tomcat\embed\tomcat-embed-el\10.1.34\tomcat-embed-el-10.1.34.jar;C:\Users\ANHVU\.m2\repository\org\hibernate\validator\hibernate-validator\8.0.2.Final\hibernate-validator-8.0.2.Final.jar;C:\Users\ANHVU\.m2\repository\jakarta\validation\jakarta.validation-api\3.0.2\jakarta.validation-api-3.0.2.jar;C:\Users\ANHVU\.m2\repository\com\mysql\mysql-connector-j\9.1.0\mysql-connector-j-9.1.0.jar;C:\Users\ANHVU\.m2\repository\org\projectlombok\lombok\1.18.36\lombok-1.18.36.jar;C:\Users\ANHVU\.m2\repository\org\mapstruct\mapstruct\1.6.3\mapstruct-1.6.3.jar;C:\Users\ANHVU\.m2\repository\io\jsonwebtoken\jjwt-api\0.12.6\jjwt-api-0.12.6.jar;C:\Users\ANHVU\.m2\repository\io\jsonwebtoken\jjwt-impl\0.12.6\jjwt-impl-0.12.6.jar;C:\Users\ANHVU\.m2\repository\io\jsonwebtoken\jjwt-jackson\0.12.6\jjwt-jackson-0.12.6.jar;C:\Users\ANHVU\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.18.2\jackson-databind-2.18.2.jar;C:\Users\ANHVU\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.18.2\jackson-annotations-2.18.2.jar;C:\Users\ANHVU\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.18.2\jackson-core-2.18.2.jar;C:\Users\ANHVU\.m2\repository\org\springdoc\springdoc-openapi-starter-webmvc-ui\2.7.0\springdoc-openapi-starter-webmvc-ui-2.7.0.jar;C:\Users\ANHVU\.m2\repository\org\springdoc\springdoc-openapi-starter-webmvc-api\2.7.0\springdoc-openapi-starter-webmvc-api-2.7.0.jar;C:\Users\ANHVU\.m2\repository\org\springdoc\springdoc-openapi-starter-common\2.7.0\springdoc-openapi-starter-common-2.7.0.jar;C:\Users\ANHVU\.m2\repository\io\swagger\core\v3\swagger-core-jakarta\2.2.25\swagger-core-jakarta-2.2.25.jar;C:\Users\ANHVU\.m2\repository\org\apache\commons\commons-lang3\3.17.0\commons-lang3-3.17.0.jar;C:\Users\ANHVU\.m2\repository\io\swagger\core\v3\swagger-annotations-jakarta\2.2.25\swagger-annotations-jakarta-2.2.25.jar;C:\Users\ANHVU\.m2\repository\io\swagger\core\v3\swagger-models-jakarta\2.2.25\swagger-models-jakarta-2.2.25.jar;C:\Users\ANHVU\.m2\repository\com\fasterxml\jackson\dataformat\jackson-dataformat-yaml\2.18.2\jackson-dataformat-yaml-2.18.2.jar;C:\Users\ANHVU\.m2\repository\org\webjars\swagger-ui\5.18.2\swagger-ui-5.18.2.jar;C:\Users\ANHVU\.m2\repository\org\webjars\webjars-locator-lite\1.0.1\webjars-locator-lite-1.0.1.jar;C:\Users\ANHVU\.m2\repository\org\jspecify\jspecify\1.0.0\jspecify-1.0.0.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-starter-test\3.4.1\spring-boot-starter-test-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-test\3.4.1\spring-boot-test-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-test-autoconfigure\3.4.1\spring-boot-test-autoconfigure-3.4.1.jar;C:\Users\ANHVU\.m2\repository\com\jayway\jsonpath\json-path\2.9.0\json-path-2.9.0.jar;C:\Users\ANHVU\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.2\jakarta.xml.bind-api-4.0.2.jar;C:\Users\ANHVU\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.3\jakarta.activation-api-2.1.3.jar;C:\Users\ANHVU\.m2\repository\net\minidev\json-smart\2.5.1\json-smart-2.5.1.jar;C:\Users\ANHVU\.m2\repository\net\minidev\accessors-smart\2.5.1\accessors-smart-2.5.1.jar;C:\Users\ANHVU\.m2\repository\org\ow2\asm\asm\9.6\asm-9.6.jar;C:\Users\ANHVU\.m2\repository\org\assertj\assertj-core\3.26.3\assertj-core-3.26.3.jar;C:\Users\ANHVU\.m2\repository\org\awaitility\awaitility\4.2.2\awaitility-4.2.2.jar;C:\Users\ANHVU\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\ANHVU\.m2\repository\org\junit\jupiter\junit-jupiter\5.11.4\junit-jupiter-5.11.4.jar;C:\Users\ANHVU\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.11.4\junit-jupiter-api-5.11.4.jar;C:\Users\ANHVU\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\ANHVU\.m2\repository\org\junit\platform\junit-platform-commons\1.11.4\junit-platform-commons-1.11.4.jar;C:\Users\ANHVU\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\ANHVU\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.11.4\junit-jupiter-params-5.11.4.jar;C:\Users\ANHVU\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.11.4\junit-jupiter-engine-5.11.4.jar;C:\Users\ANHVU\.m2\repository\org\junit\platform\junit-platform-engine\1.11.4\junit-platform-engine-1.11.4.jar;C:\Users\ANHVU\.m2\repository\org\mockito\mockito-core\5.14.2\mockito-core-5.14.2.jar;C:\Users\ANHVU\.m2\repository\net\bytebuddy\byte-buddy-agent\1.15.11\byte-buddy-agent-1.15.11.jar;C:\Users\ANHVU\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\ANHVU\.m2\repository\org\mockito\mockito-junit-jupiter\5.14.2\mockito-junit-jupiter-5.14.2.jar;C:\Users\ANHVU\.m2\repository\org\skyscreamer\jsonassert\1.5.3\jsonassert-1.5.3.jar;C:\Users\ANHVU\.m2\repository\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-core\6.2.1\spring-core-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-jcl\6.2.1\spring-jcl-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-test\6.2.1\spring-test-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\xmlunit\xmlunit-core\2.10.0\xmlunit-core-2.10.0.jar;C:\Users\ANHVU\.m2\repository\org\springframework\security\spring-security-test\6.4.2\spring-security-test-6.4.2.jar;C:\Users\ANHVU\.m2\repository\org\springframework\security\spring-security-core\6.4.2\spring-security-core-6.4.2.jar;C:\Users\ANHVU\.m2\repository\org\springframework\security\spring-security-crypto\6.4.2\spring-security-crypto-6.4.2.jar;C:\Users\ANHVU\.m2\repository\com\h2database\h2\2.3.232\h2-2.3.232.jar;"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://java.oracle.com/"/>
+    <property name="user.timezone" value="Asia/Saigon"/>
+    <property name="org.jboss.logging.provider" value="slf4j"/>
+    <property name="user.country.format" value="VN"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="APPLICATION_NAME" value="speed-delivery-test"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-21.0.10\bin"/>
+    <property name="sun.java.command" value="C:\Users\ANHVU\AppData\Local\Temp\surefire7559320795848655728\surefirebooter-20261123140254435_3.jar C:\Users\ANHVU\AppData\Local\Temp\surefire7559320795848655728 2026-11-23T14-02-54_083-jvmRun1 surefire-20261123140254435_1tmp surefire_0-20261123140254435_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\Users\ANHVU\LEARNING\DATN\DATN-Project\speed-backend\target\test-classes;C:\Users\ANHVU\LEARNING\DATN\DATN-Project\speed-backend\target\classes;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-starter-web\3.4.1\spring-boot-starter-web-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-starter\3.4.1\spring-boot-starter-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot\3.4.1\spring-boot-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\3.4.1\spring-boot-autoconfigure-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-starter-logging\3.4.1\spring-boot-starter-logging-3.4.1.jar;C:\Users\ANHVU\.m2\repository\ch\qos\logback\logback-classic\1.5.12\logback-classic-1.5.12.jar;C:\Users\ANHVU\.m2\repository\ch\qos\logback\logback-core\1.5.12\logback-core-1.5.12.jar;C:\Users\ANHVU\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.24.3\log4j-to-slf4j-2.24.3.jar;C:\Users\ANHVU\.m2\repository\org\apache\logging\log4j\log4j-api\2.24.3\log4j-api-2.24.3.jar;C:\Users\ANHVU\.m2\repository\org\slf4j\jul-to-slf4j\2.0.16\jul-to-slf4j-2.0.16.jar;C:\Users\ANHVU\.m2\repository\jakarta\annotation\jakarta.annotation-api\2.1.1\jakarta.annotation-api-2.1.1.jar;C:\Users\ANHVU\.m2\repository\org\yaml\snakeyaml\2.3\snakeyaml-2.3.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-starter-json\3.4.1\spring-boot-starter-json-3.4.1.jar;C:\Users\ANHVU\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jdk8\2.18.2\jackson-datatype-jdk8-2.18.2.jar;C:\Users\ANHVU\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.18.2\jackson-datatype-jsr310-2.18.2.jar;C:\Users\ANHVU\.m2\repository\com\fasterxml\jackson\module\jackson-module-parameter-names\2.18.2\jackson-module-parameter-names-2.18.2.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat\3.4.1\spring-boot-starter-tomcat-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\apache\tomcat\embed\tomcat-embed-core\10.1.34\tomcat-embed-core-10.1.34.jar;C:\Users\ANHVU\.m2\repository\org\apache\tomcat\embed\tomcat-embed-websocket\10.1.34\tomcat-embed-websocket-10.1.34.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-web\6.2.1\spring-web-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-beans\6.2.1\spring-beans-6.2.1.jar;C:\Users\ANHVU\.m2\repository\io\micrometer\micrometer-observation\1.14.2\micrometer-observation-1.14.2.jar;C:\Users\ANHVU\.m2\repository\io\micrometer\micrometer-commons\1.14.2\micrometer-commons-1.14.2.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-webmvc\6.2.1\spring-webmvc-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-context\6.2.1\spring-context-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-expression\6.2.1\spring-expression-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-starter-security\3.4.1\spring-boot-starter-security-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-aop\6.2.1\spring-aop-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\security\spring-security-config\6.4.2\spring-security-config-6.4.2.jar;C:\Users\ANHVU\.m2\repository\org\springframework\security\spring-security-web\6.4.2\spring-security-web-6.4.2.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-starter-data-jpa\3.4.1\spring-boot-starter-data-jpa-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc\3.4.1\spring-boot-starter-jdbc-3.4.1.jar;C:\Users\ANHVU\.m2\repository\com\zaxxer\HikariCP\5.1.0\HikariCP-5.1.0.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-jdbc\6.2.1\spring-jdbc-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\hibernate\orm\hibernate-core\6.6.4.Final\hibernate-core-6.6.4.Final.jar;C:\Users\ANHVU\.m2\repository\jakarta\persistence\jakarta.persistence-api\3.1.0\jakarta.persistence-api-3.1.0.jar;C:\Users\ANHVU\.m2\repository\jakarta\transaction\jakarta.transaction-api\2.0.1\jakarta.transaction-api-2.0.1.jar;C:\Users\ANHVU\.m2\repository\org\jboss\logging\jboss-logging\3.6.1.Final\jboss-logging-3.6.1.Final.jar;C:\Users\ANHVU\.m2\repository\org\hibernate\common\hibernate-commons-annotations\7.0.3.Final\hibernate-commons-annotations-7.0.3.Final.jar;C:\Users\ANHVU\.m2\repository\io\smallrye\jandex\3.2.0\jandex-3.2.0.jar;C:\Users\ANHVU\.m2\repository\com\fasterxml\classmate\1.7.0\classmate-1.7.0.jar;C:\Users\ANHVU\.m2\repository\net\bytebuddy\byte-buddy\1.15.11\byte-buddy-1.15.11.jar;C:\Users\ANHVU\.m2\repository\org\glassfish\jaxb\jaxb-runtime\4.0.5\jaxb-runtime-4.0.5.jar;C:\Users\ANHVU\.m2\repository\org\glassfish\jaxb\jaxb-core\4.0.5\jaxb-core-4.0.5.jar;C:\Users\ANHVU\.m2\repository\org\eclipse\angus\angus-activation\2.0.2\angus-activation-2.0.2.jar;C:\Users\ANHVU\.m2\repository\org\glassfish\jaxb\txw2\4.0.5\txw2-4.0.5.jar;C:\Users\ANHVU\.m2\repository\com\sun\istack\istack-commons-runtime\4.1.2\istack-commons-runtime-4.1.2.jar;C:\Users\ANHVU\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\ANHVU\.m2\repository\org\antlr\antlr4-runtime\4.13.0\antlr4-runtime-4.13.0.jar;C:\Users\ANHVU\.m2\repository\org\springframework\data\spring-data-jpa\3.4.1\spring-data-jpa-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\data\spring-data-commons\3.4.1\spring-data-commons-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-orm\6.2.1\spring-orm-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-tx\6.2.1\spring-tx-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\slf4j\slf4j-api\2.0.16\slf4j-api-2.0.16.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-aspects\6.2.1\spring-aspects-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\aspectj\aspectjweaver\1.9.22.1\aspectjweaver-1.9.22.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-starter-validation\3.4.1\spring-boot-starter-validation-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\apache\tomcat\embed\tomcat-embed-el\10.1.34\tomcat-embed-el-10.1.34.jar;C:\Users\ANHVU\.m2\repository\org\hibernate\validator\hibernate-validator\8.0.2.Final\hibernate-validator-8.0.2.Final.jar;C:\Users\ANHVU\.m2\repository\jakarta\validation\jakarta.validation-api\3.0.2\jakarta.validation-api-3.0.2.jar;C:\Users\ANHVU\.m2\repository\com\mysql\mysql-connector-j\9.1.0\mysql-connector-j-9.1.0.jar;C:\Users\ANHVU\.m2\repository\org\projectlombok\lombok\1.18.36\lombok-1.18.36.jar;C:\Users\ANHVU\.m2\repository\org\mapstruct\mapstruct\1.6.3\mapstruct-1.6.3.jar;C:\Users\ANHVU\.m2\repository\io\jsonwebtoken\jjwt-api\0.12.6\jjwt-api-0.12.6.jar;C:\Users\ANHVU\.m2\repository\io\jsonwebtoken\jjwt-impl\0.12.6\jjwt-impl-0.12.6.jar;C:\Users\ANHVU\.m2\repository\io\jsonwebtoken\jjwt-jackson\0.12.6\jjwt-jackson-0.12.6.jar;C:\Users\ANHVU\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.18.2\jackson-databind-2.18.2.jar;C:\Users\ANHVU\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.18.2\jackson-annotations-2.18.2.jar;C:\Users\ANHVU\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.18.2\jackson-core-2.18.2.jar;C:\Users\ANHVU\.m2\repository\org\springdoc\springdoc-openapi-starter-webmvc-ui\2.7.0\springdoc-openapi-starter-webmvc-ui-2.7.0.jar;C:\Users\ANHVU\.m2\repository\org\springdoc\springdoc-openapi-starter-webmvc-api\2.7.0\springdoc-openapi-starter-webmvc-api-2.7.0.jar;C:\Users\ANHVU\.m2\repository\org\springdoc\springdoc-openapi-starter-common\2.7.0\springdoc-openapi-starter-common-2.7.0.jar;C:\Users\ANHVU\.m2\repository\io\swagger\core\v3\swagger-core-jakarta\2.2.25\swagger-core-jakarta-2.2.25.jar;C:\Users\ANHVU\.m2\repository\org\apache\commons\commons-lang3\3.17.0\commons-lang3-3.17.0.jar;C:\Users\ANHVU\.m2\repository\io\swagger\core\v3\swagger-annotations-jakarta\2.2.25\swagger-annotations-jakarta-2.2.25.jar;C:\Users\ANHVU\.m2\repository\io\swagger\core\v3\swagger-models-jakarta\2.2.25\swagger-models-jakarta-2.2.25.jar;C:\Users\ANHVU\.m2\repository\com\fasterxml\jackson\dataformat\jackson-dataformat-yaml\2.18.2\jackson-dataformat-yaml-2.18.2.jar;C:\Users\ANHVU\.m2\repository\org\webjars\swagger-ui\5.18.2\swagger-ui-5.18.2.jar;C:\Users\ANHVU\.m2\repository\org\webjars\webjars-locator-lite\1.0.1\webjars-locator-lite-1.0.1.jar;C:\Users\ANHVU\.m2\repository\org\jspecify\jspecify\1.0.0\jspecify-1.0.0.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-starter-test\3.4.1\spring-boot-starter-test-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-test\3.4.1\spring-boot-test-3.4.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\boot\spring-boot-test-autoconfigure\3.4.1\spring-boot-test-autoconfigure-3.4.1.jar;C:\Users\ANHVU\.m2\repository\com\jayway\jsonpath\json-path\2.9.0\json-path-2.9.0.jar;C:\Users\ANHVU\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.2\jakarta.xml.bind-api-4.0.2.jar;C:\Users\ANHVU\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.3\jakarta.activation-api-2.1.3.jar;C:\Users\ANHVU\.m2\repository\net\minidev\json-smart\2.5.1\json-smart-2.5.1.jar;C:\Users\ANHVU\.m2\repository\net\minidev\accessors-smart\2.5.1\accessors-smart-2.5.1.jar;C:\Users\ANHVU\.m2\repository\org\ow2\asm\asm\9.6\asm-9.6.jar;C:\Users\ANHVU\.m2\repository\org\assertj\assertj-core\3.26.3\assertj-core-3.26.3.jar;C:\Users\ANHVU\.m2\repository\org\awaitility\awaitility\4.2.2\awaitility-4.2.2.jar;C:\Users\ANHVU\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\ANHVU\.m2\repository\org\junit\jupiter\junit-jupiter\5.11.4\junit-jupiter-5.11.4.jar;C:\Users\ANHVU\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.11.4\junit-jupiter-api-5.11.4.jar;C:\Users\ANHVU\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\ANHVU\.m2\repository\org\junit\platform\junit-platform-commons\1.11.4\junit-platform-commons-1.11.4.jar;C:\Users\ANHVU\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\ANHVU\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.11.4\junit-jupiter-params-5.11.4.jar;C:\Users\ANHVU\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.11.4\junit-jupiter-engine-5.11.4.jar;C:\Users\ANHVU\.m2\repository\org\junit\platform\junit-platform-engine\1.11.4\junit-platform-engine-1.11.4.jar;C:\Users\ANHVU\.m2\repository\org\mockito\mockito-core\5.14.2\mockito-core-5.14.2.jar;C:\Users\ANHVU\.m2\repository\net\bytebuddy\byte-buddy-agent\1.15.11\byte-buddy-agent-1.15.11.jar;C:\Users\ANHVU\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\ANHVU\.m2\repository\org\mockito\mockito-junit-jupiter\5.14.2\mockito-junit-jupiter-5.14.2.jar;C:\Users\ANHVU\.m2\repository\org\skyscreamer\jsonassert\1.5.3\jsonassert-1.5.3.jar;C:\Users\ANHVU\.m2\repository\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-core\6.2.1\spring-core-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-jcl\6.2.1\spring-jcl-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\springframework\spring-test\6.2.1\spring-test-6.2.1.jar;C:\Users\ANHVU\.m2\repository\org\xmlunit\xmlunit-core\2.10.0\xmlunit-core-2.10.0.jar;C:\Users\ANHVU\.m2\repository\org\springframework\security\spring-security-test\6.4.2\spring-security-test-6.4.2.jar;C:\Users\ANHVU\.m2\repository\org\springframework\security\spring-security-core\6.4.2\spring-security-core-6.4.2.jar;C:\Users\ANHVU\.m2\repository\org\springframework\security\spring-security-crypto\6.4.2\spring-security-crypto-6.4.2.jar;C:\Users\ANHVU\.m2\repository\com\h2database\h2\2.3.232\h2-2.3.232.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\ANHVU"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-01-20"/>
+    <property name="java.home" value="C:\Program Files\Java\jdk-21.0.10"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\Users\ANHVU\LEARNING\DATN\DATN-Project\speed-backend"/>
+    <property name="java.vm.compressedOopsMode" value="32-bit"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="FILE_LOG_CHARSET" value="UTF-8"/>
+    <property name="java.awt.headless" value="true"/>
+    <property name="surefire.real.class.path" value="C:\Users\ANHVU\AppData\Local\Temp\surefire7559320795848655728\surefirebooter-20261123140254435_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.10+8-LTS-217"/>
+    <property name="user.name" value="ANHVU"/>
+    <property name="stdout.encoding" value="Cp1252"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="Java(TM) SE Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="Java HotSpot(TM) 64-Bit Server VM"/>
+    <property name="localRepository" value="C:\Users\ANHVU\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="C:\Users\ANHVU\AppData\Local\Temp\"/>
+    <property name="com.zaxxer.hikari.pool_number" value="2"/>
+    <property name="java.version" value="21.0.10"/>
+    <property name="user.dir" value="C:\Users\ANHVU\LEARNING\DATN\DATN-Project\speed-backend"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="PID" value="19024"/>
+    <property name="user.language.format" value="vi"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="CONSOLE_LOG_CHARSET" value="UTF-8"/>
+    <property name="native.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="C:\Program Files\Java\jdk-21.0.10\bin;C:\Windows\Sun\Java\bin;C:\Windows\system32;C:\Windows;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\Java\jdk-21.0.10\bin;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files\dotnet\;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\PuTTY\;C:\Program Files\Microsoft SQL Server\170\Tools\Binn\;C:\msys64\ucrt64\bin;C:\Users\ANHVU\Downloads\apache-maven-3.9.16-bin\apache-maven-3.9.16\bin;C:\Program Files\MySQL\MySQL Server 8.0\bin;C:\Program Files\Cloudflare\Cloudflare WARP\;C:\Users\ANHVU\.herdr\packages\standalone\releases\0.9.1-x86_64-pc-windows-msvc;C:\Users\ANHVU\AppData\Local\Programs\Python\Python310\Scripts\;C:\Users\ANHVU\AppData\Local\Programs\Python\Python310\;C:\Program Files\MySQL\MySQL Shell 8.0\bin\;C:\Users\ANHVU\AppData\Local\Microsoft\WindowsApps;C:\Users\ANHVU\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\ANHVU\AppData\Local\Microsoft\WinGet\Packages\UniKey.UniKey_Microsoft.Winget.Source_8wekyb3d8bbwe;C:\Users\ANHVU\AppData\Roaming\npm;C:\Users\ANHVU\.dotnet\tools;C:\Users\ANHVU\AppData\Local\Programs\Ollama;C:\Users\ANHVU\AppData\Local\Programs\Kiro\bin;C:\Users\ANHVU\AppData\Local\Programs\Antigravity IDE\bin;C:\Users\ANHVU\AppData\Local\Programs\Zed\bin;c:\Users\ANHVU\.antigravity-ide\extensions\vscjava.vscode-java-debug-0.60.0-universal\bundled\scripts\noConfigScripts;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="Cp1252"/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="java.vm.version" value="21.0.10+8-LTS-217"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="65.0"/>
+    <property name="CONSOLE_LOG_PATTERN" value="%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"/>
+    <property name="LOGGED_APPLICATION_NAME" value="[speed-delivery-test] "/>
+  </properties>
+  <testcase name="findByCustomerIdOrderByIsDefaultDesc_DefaultFirst" classname="com.speed.delivery.repository.AddressRepositoryTest" time="0.046">
+    <system-out><![CDATA[
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.1)
+
+2026-11-23 14:03:31 [main] INFO  c.s.d.r.AddressRepositoryTest - Starting AddressRepositoryTest using Java 21.0.10 with PID 19024 (started by ANHVU in C:\Users\ANHVU\LEARNING\DATN\DATN-Project\speed-backend)
+2026-11-23 14:03:31 [main] INFO  c.s.d.r.AddressRepositoryTest - The following 1 profile is active: "test"
+2026-11-23 14:03:32 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    drop table if exists addresses cascade 
+Hibernate: 
+    drop table if exists addresses cascade 
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    drop table if exists customers cascade 
+Hibernate: 
+    drop table if exists customers cascade 
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    drop table if exists drivers cascade 
+Hibernate: 
+    drop table if exists drivers cascade 
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    drop table if exists logs cascade 
+Hibernate: 
+    drop table if exists logs cascade 
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    drop table if exists notifications cascade 
+Hibernate: 
+    drop table if exists notifications cascade 
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    drop table if exists order_history cascade 
+Hibernate: 
+    drop table if exists order_history cascade 
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    drop table if exists orders cascade 
+Hibernate: 
+    drop table if exists orders cascade 
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    drop table if exists otp_codes cascade 
+Hibernate: 
+    drop table if exists otp_codes cascade 
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    drop table if exists payments cascade 
+Hibernate: 
+    drop table if exists payments cascade 
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    drop table if exists refresh_tokens cascade 
+Hibernate: 
+    drop table if exists refresh_tokens cascade 
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    drop table if exists reviews cascade 
+Hibernate: 
+    drop table if exists reviews cascade 
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    drop table if exists roles cascade 
+Hibernate: 
+    drop table if exists roles cascade 
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    drop table if exists transactions cascade 
+Hibernate: 
+    drop table if exists transactions cascade 
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    drop table if exists user_roles cascade 
+Hibernate: 
+    drop table if exists user_roles cascade 
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    drop table if exists users cascade 
+Hibernate: 
+    drop table if exists users cascade 
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    drop table if exists vouchers cascade 
+Hibernate: 
+    drop table if exists vouchers cascade 
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    drop table if exists wallets cascade 
+Hibernate: 
+    drop table if exists wallets cascade 
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    create table addresses (
+        is_default boolean not null,
+        latitude float(53),
+        longitude float(53),
+        created_at timestamp(6) not null,
+        customer_id bigint not null,
+        id bigint generated by default as identity,
+        updated_at timestamp(6) not null,
+        contact_phone varchar(20) not null,
+        label varchar(50),
+        city varchar(100),
+        contact_name varchar(100) not null,
+        district varchar(100),
+        ward varchar(100),
+        address_line varchar(500) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table addresses (
+        is_default boolean not null,
+        latitude float(53),
+        longitude float(53),
+        created_at timestamp(6) not null,
+        customer_id bigint not null,
+        id bigint generated by default as identity,
+        updated_at timestamp(6) not null,
+        contact_phone varchar(20) not null,
+        label varchar(50),
+        city varchar(100),
+        contact_name varchar(100) not null,
+        district varchar(100),
+        ward varchar(100),
+        address_line varchar(500) not null,
+        primary key (id)
+    )
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    create table customers (
+        loyalty_points integer not null,
+        total_orders integer not null,
+        total_spent numeric(38,2) not null,
+        created_at timestamp(6) not null,
+        id bigint generated by default as identity,
+        updated_at timestamp(6) not null,
+        user_id bigint not null unique,
+        primary key (id)
+    )
+Hibernate: 
+    create table customers (
+        loyalty_points integer not null,
+        total_orders integer not null,
+        total_spent numeric(38,2) not null,
+        created_at timestamp(6) not null,
+        id bigint generated by default as identity,
+        updated_at timestamp(6) not null,
+        user_id bigint not null unique,
+        primary key (id)
+    )
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    create table drivers (
+        current_latitude float(53),
+        current_longitude float(53),
+        is_available boolean not null,
+        rating numeric(3,2) not null,
+        total_deliveries integer not null,
+        total_earnings numeric(38,2) not null,
+        created_at timestamp(6) not null,
+        id bigint generated by default as identity,
+        updated_at timestamp(6) not null,
+        user_id bigint not null unique,
+        license_plate varchar(20),
+        vehicle_type varchar(50),
+        status enum ('BUSY','OFFLINE','ONLINE') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table drivers (
+        current_latitude float(53),
+        current_longitude float(53),
+        is_available boolean not null,
+        rating numeric(3,2) not null,
+        total_deliveries integer not null,
+        total_earnings numeric(38,2) not null,
+        created_at timestamp(6) not null,
+        id bigint generated by default as identity,
+        updated_at timestamp(6) not null,
+        user_id bigint not null unique,
+        license_plate varchar(20),
+        vehicle_type varchar(50),
+        status enum ('BUSY','OFFLINE','ONLINE') not null,
+        primary key (id)
+    )
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    create table logs (
+        created_at timestamp(6) not null,
+        entity_id bigint,
+        id bigint generated by default as identity,
+        user_id bigint,
+        entity_type varchar(50),
+        ip_address varchar(50),
+        action varchar(100) not null,
+        details TEXT,
+        primary key (id)
+    )
+Hibernate: 
+    create table logs (
+        created_at timestamp(6) not null,
+        entity_id bigint,
+        id bigint generated by default as identity,
+        user_id bigint,
+        entity_type varchar(50),
+        ip_address varchar(50),
+        action varchar(100) not null,
+        details TEXT,
+        primary key (id)
+    )
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    create table notifications (
+        is_read boolean not null,
+        created_at timestamp(6) not null,
+        id bigint generated by default as identity,
+        reference_id bigint,
+        user_id bigint not null,
+        message varchar(1000) not null,
+        title varchar(255) not null,
+        type enum ('CHAT','ORDER','PAYMENT','PROMOTION','SYSTEM') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table notifications (
+        is_read boolean not null,
+        created_at timestamp(6) not null,
+        id bigint generated by default as identity,
+        reference_id bigint,
+        user_id bigint not null,
+        message varchar(1000) not null,
+        title varchar(255) not null,
+        type enum ('CHAT','ORDER','PAYMENT','PROMOTION','SYSTEM') not null,
+        primary key (id)
+    )
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    create table order_history (
+        changed_by bigint,
+        created_at timestamp(6) not null,
+        id bigint generated by default as identity,
+        order_id bigint not null,
+        note varchar(500),
+        status enum ('ASSIGNED','CANCELLED','CONFIRMED','DELIVERED','IN_TRANSIT','PENDING','PICKING_UP') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table order_history (
+        changed_by bigint,
+        created_at timestamp(6) not null,
+        id bigint generated by default as identity,
+        order_id bigint not null,
+        note varchar(500),
+        status enum ('ASSIGNED','CANCELLED','CONFIRMED','DELIVERED','IN_TRANSIT','PENDING','PICKING_UP') not null,
+        primary key (id)
+    )
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    create table orders (
+        base_price numeric(38,2) not null,
+        delivery_latitude float(53),
+        delivery_longitude float(53),
+        discount_amount numeric(38,2) not null,
+        distance_km numeric(38,2),
+        distance_price numeric(38,2) not null,
+        driver_earning numeric(38,2) not null,
+        package_weight numeric(38,2),
+        pickup_latitude float(53),
+        pickup_longitude float(53),
+        total_price numeric(38,2) not null,
+        weight_surcharge numeric(38,2) not null,
+        accepted_at timestamp(6),
+        cancelled_at timestamp(6),
+        created_at timestamp(6) not null,
+        customer_id bigint not null,
+        delivered_at timestamp(6),
+        driver_id bigint,
+        id bigint generated by default as identity,
+        picked_up_at timestamp(6),
+        scheduled_time timestamp(6),
+        updated_at timestamp(6) not null,
+        voucher_id bigint,
+        delivery_contact_phone varchar(20) not null,
+        order_code varchar(20) not null unique,
+        pickup_contact_phone varchar(20) not null,
+        delivery_contact_name varchar(100) not null,
+        pickup_contact_name varchar(100) not null,
+        delivery_address varchar(500) not null,
+        package_description varchar(500),
+        package_note varchar(500),
+        pickup_address varchar(500) not null,
+        delivery_type enum ('EXPRESS','INSTANT','SCHEDULED','STANDARD') not null,
+        status enum ('ASSIGNED','CANCELLED','CONFIRMED','DELIVERED','IN_TRANSIT','PENDING','PICKING_UP') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table orders (
+        base_price numeric(38,2) not null,
+        delivery_latitude float(53),
+        delivery_longitude float(53),
+        discount_amount numeric(38,2) not null,
+        distance_km numeric(38,2),
+        distance_price numeric(38,2) not null,
+        driver_earning numeric(38,2) not null,
+        package_weight numeric(38,2),
+        pickup_latitude float(53),
+        pickup_longitude float(53),
+        total_price numeric(38,2) not null,
+        weight_surcharge numeric(38,2) not null,
+        accepted_at timestamp(6),
+        cancelled_at timestamp(6),
+        created_at timestamp(6) not null,
+        customer_id bigint not null,
+        delivered_at timestamp(6),
+        driver_id bigint,
+        id bigint generated by default as identity,
+        picked_up_at timestamp(6),
+        scheduled_time timestamp(6),
+        updated_at timestamp(6) not null,
+        voucher_id bigint,
+        delivery_contact_phone varchar(20) not null,
+        order_code varchar(20) not null unique,
+        pickup_contact_phone varchar(20) not null,
+        delivery_contact_name varchar(100) not null,
+        pickup_contact_name varchar(100) not null,
+        delivery_address varchar(500) not null,
+        package_description varchar(500),
+        package_note varchar(500),
+        pickup_address varchar(500) not null,
+        delivery_type enum ('EXPRESS','INSTANT','SCHEDULED','STANDARD') not null,
+        status enum ('ASSIGNED','CANCELLED','CONFIRMED','DELIVERED','IN_TRANSIT','PENDING','PICKING_UP') not null,
+        primary key (id)
+    )
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    create table otp_codes (
+        is_used boolean not null,
+        created_at timestamp(6) not null,
+        expires_at timestamp(6) not null,
+        id bigint generated by default as identity,
+        user_id bigint not null,
+        code varchar(10) not null,
+        purpose varchar(30) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table otp_codes (
+        is_used boolean not null,
+        created_at timestamp(6) not null,
+        expires_at timestamp(6) not null,
+        id bigint generated by default as identity,
+        user_id bigint not null,
+        code varchar(10) not null,
+        purpose varchar(30) not null,
+        primary key (id)
+    )
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    create table payments (
+        amount numeric(38,2) not null,
+        created_at timestamp(6) not null,
+        id bigint generated by default as identity,
+        order_id bigint not null unique,
+        paid_at timestamp(6),
+        updated_at timestamp(6) not null,
+        transaction_id varchar(100),
+        payment_method enum ('BANK_TRANSFER','CASH','CREDIT_CARD','E_WALLET') not null,
+        payment_status enum ('COMPLETED','FAILED','PENDING','REFUNDED') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table payments (
+        amount numeric(38,2) not null,
+        created_at timestamp(6) not null,
+        id bigint generated by default as identity,
+        order_id bigint not null unique,
+        paid_at timestamp(6),
+        updated_at timestamp(6) not null,
+        transaction_id varchar(100),
+        payment_method enum ('BANK_TRANSFER','CASH','CREDIT_CARD','E_WALLET') not null,
+        payment_status enum ('COMPLETED','FAILED','PENDING','REFUNDED') not null,
+        primary key (id)
+    )
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    create table refresh_tokens (
+        is_revoked boolean not null,
+        created_at timestamp(6) not null,
+        expires_at timestamp(6) not null,
+        id bigint generated by default as identity,
+        user_id bigint not null,
+        token varchar(500) not null unique,
+        primary key (id)
+    )
+Hibernate: 
+    create table refresh_tokens (
+        is_revoked boolean not null,
+        created_at timestamp(6) not null,
+        expires_at timestamp(6) not null,
+        id bigint generated by default as identity,
+        user_id bigint not null,
+        token varchar(500) not null unique,
+        primary key (id)
+    )
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    create table reviews (
+        rating integer not null,
+        created_at timestamp(6) not null,
+        customer_id bigint not null,
+        driver_id bigint not null,
+        id bigint generated by default as identity,
+        order_id bigint not null unique,
+        comment varchar(1000),
+        primary key (id)
+    )
+Hibernate: 
+    create table reviews (
+        rating integer not null,
+        created_at timestamp(6) not null,
+        customer_id bigint not null,
+        driver_id bigint not null,
+        id bigint generated by default as identity,
+        order_id bigint not null unique,
+        comment varchar(1000),
+        primary key (id)
+    )
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    create table roles (
+        created_at timestamp(6) not null,
+        id bigint generated by default as identity,
+        name varchar(50) not null unique,
+        description varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table roles (
+        created_at timestamp(6) not null,
+        id bigint generated by default as identity,
+        name varchar(50) not null unique,
+        description varchar(255),
+        primary key (id)
+    )
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    create table transactions (
+        amount numeric(38,2) not null,
+        balance_after numeric(38,2) not null,
+        created_at timestamp(6) not null,
+        id bigint generated by default as identity,
+        order_id bigint,
+        wallet_id bigint not null,
+        description varchar(255),
+        type enum ('BONUS','EARNING','PENALTY','WITHDRAWAL') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table transactions (
+        amount numeric(38,2) not null,
+        balance_after numeric(38,2) not null,
+        created_at timestamp(6) not null,
+        id bigint generated by default as identity,
+        order_id bigint,
+        wallet_id bigint not null,
+        description varchar(255),
+        type enum ('BONUS','EARNING','PENALTY','WITHDRAWAL') not null,
+        primary key (id)
+    )
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    create table user_roles (
+        role_id bigint not null,
+        user_id bigint not null,
+        primary key (role_id, user_id)
+    )
+Hibernate: 
+    create table user_roles (
+        role_id bigint not null,
+        user_id bigint not null,
+        primary key (role_id, user_id)
+    )
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    create table users (
+        is_active boolean not null,
+        is_verified boolean not null,
+        created_at timestamp(6) not null,
+        id bigint generated by default as identity,
+        updated_at timestamp(6) not null,
+        phone varchar(20) unique,
+        full_name varchar(100) not null,
+        avatar_url varchar(500),
+        email varchar(255) not null unique,
+        password varchar(255) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table users (
+        is_active boolean not null,
+        is_verified boolean not null,
+        created_at timestamp(6) not null,
+        id bigint generated by default as identity,
+        updated_at timestamp(6) not null,
+        phone varchar(20) unique,
+        full_name varchar(100) not null,
+        avatar_url varchar(500),
+        email varchar(255) not null unique,
+        password varchar(255) not null,
+        primary key (id)
+    )
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    create table vouchers (
+        discount_value numeric(38,2) not null,
+        is_active boolean not null,
+        max_discount numeric(38,2),
+        min_order_value numeric(38,2),
+        usage_limit integer,
+        used_count integer not null,
+        created_at timestamp(6) not null,
+        end_date timestamp(6) not null,
+        id bigint generated by default as identity,
+        start_date timestamp(6) not null,
+        updated_at timestamp(6) not null,
+        code varchar(50) not null unique,
+        description varchar(255),
+        discount_type enum ('FIXED','PERCENTAGE') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table vouchers (
+        discount_value numeric(38,2) not null,
+        is_active boolean not null,
+        max_discount numeric(38,2),
+        min_order_value numeric(38,2),
+        usage_limit integer,
+        used_count integer not null,
+        created_at timestamp(6) not null,
+        end_date timestamp(6) not null,
+        id bigint generated by default as identity,
+        start_date timestamp(6) not null,
+        updated_at timestamp(6) not null,
+        code varchar(50) not null unique,
+        description varchar(255),
+        discount_type enum ('FIXED','PERCENTAGE') not null,
+        primary key (id)
+    )
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    create table wallets (
+        balance numeric(38,2) not null,
+        created_at timestamp(6) not null,
+        driver_id bigint not null unique,
+        id bigint generated by default as identity,
+        updated_at timestamp(6) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table wallets (
+        balance numeric(38,2) not null,
+        created_at timestamp(6) not null,
+        driver_id bigint not null unique,
+        id bigint generated by default as identity,
+        updated_at timestamp(6) not null,
+        primary key (id)
+    )
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists addresses 
+       add constraint FKhrpf5e8dwasvdc5cticysrt2k 
+       foreign key (customer_id) 
+       references customers
+Hibernate: 
+    alter table if exists addresses 
+       add constraint FKhrpf5e8dwasvdc5cticysrt2k 
+       foreign key (customer_id) 
+       references customers
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists customers 
+       add constraint FKrh1g1a20omjmn6kurd35o3eit 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists customers 
+       add constraint FKrh1g1a20omjmn6kurd35o3eit 
+       foreign key (user_id) 
+       references users
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists drivers 
+       add constraint FKfscpnjt46gco44xh86l99rxh7 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists drivers 
+       add constraint FKfscpnjt46gco44xh86l99rxh7 
+       foreign key (user_id) 
+       references users
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists notifications 
+       add constraint FK9y21adhxn0ayjhfocscqox7bh 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists notifications 
+       add constraint FK9y21adhxn0ayjhfocscqox7bh 
+       foreign key (user_id) 
+       references users
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists order_history 
+       add constraint FKnw2ljd8jnpdc9y2ild52e79t2 
+       foreign key (order_id) 
+       references orders
+Hibernate: 
+    alter table if exists order_history 
+       add constraint FKnw2ljd8jnpdc9y2ild52e79t2 
+       foreign key (order_id) 
+       references orders
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists orders 
+       add constraint FKpxtb8awmi0dk6smoh2vp1litg 
+       foreign key (customer_id) 
+       references customers
+Hibernate: 
+    alter table if exists orders 
+       add constraint FKpxtb8awmi0dk6smoh2vp1litg 
+       foreign key (customer_id) 
+       references customers
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists orders 
+       add constraint FKqohd0dujmkcb12rcjy4b1fj4u 
+       foreign key (driver_id) 
+       references drivers
+Hibernate: 
+    alter table if exists orders 
+       add constraint FKqohd0dujmkcb12rcjy4b1fj4u 
+       foreign key (driver_id) 
+       references drivers
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists orders 
+       add constraint FKdimvsocblb17f45ikjr6xn1wj 
+       foreign key (voucher_id) 
+       references vouchers
+Hibernate: 
+    alter table if exists orders 
+       add constraint FKdimvsocblb17f45ikjr6xn1wj 
+       foreign key (voucher_id) 
+       references vouchers
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists otp_codes 
+       add constraint FKt9j4to767daef0ws3fiixis0y 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists otp_codes 
+       add constraint FKt9j4to767daef0ws3fiixis0y 
+       foreign key (user_id) 
+       references users
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists payments 
+       add constraint FK81gagumt0r8y3rmudcgpbk42l 
+       foreign key (order_id) 
+       references orders
+Hibernate: 
+    alter table if exists payments 
+       add constraint FK81gagumt0r8y3rmudcgpbk42l 
+       foreign key (order_id) 
+       references orders
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists refresh_tokens 
+       add constraint FK1lih5y2npsf8u5o3vhdb9y0os 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists refresh_tokens 
+       add constraint FK1lih5y2npsf8u5o3vhdb9y0os 
+       foreign key (user_id) 
+       references users
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists reviews 
+       add constraint FK4sm0k8kw740iyuex3vwwv1etu 
+       foreign key (customer_id) 
+       references customers
+Hibernate: 
+    alter table if exists reviews 
+       add constraint FK4sm0k8kw740iyuex3vwwv1etu 
+       foreign key (customer_id) 
+       references customers
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists reviews 
+       add constraint FKmfi73nh28gt3n2je68umiktei 
+       foreign key (driver_id) 
+       references drivers
+Hibernate: 
+    alter table if exists reviews 
+       add constraint FKmfi73nh28gt3n2je68umiktei 
+       foreign key (driver_id) 
+       references drivers
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists reviews 
+       add constraint FKqwgq1lxgahsxdspnwqfac6sv6 
+       foreign key (order_id) 
+       references orders
+Hibernate: 
+    alter table if exists reviews 
+       add constraint FKqwgq1lxgahsxdspnwqfac6sv6 
+       foreign key (order_id) 
+       references orders
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists transactions 
+       add constraint FKfyxndk58yiq2vpn0yd4m09kbt 
+       foreign key (order_id) 
+       references orders
+Hibernate: 
+    alter table if exists transactions 
+       add constraint FKfyxndk58yiq2vpn0yd4m09kbt 
+       foreign key (order_id) 
+       references orders
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists transactions 
+       add constraint FK23bop5lktue0o5q7kr19ti8h 
+       foreign key (wallet_id) 
+       references wallets
+Hibernate: 
+    alter table if exists transactions 
+       add constraint FK23bop5lktue0o5q7kr19ti8h 
+       foreign key (wallet_id) 
+       references wallets
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists user_roles 
+       add constraint FKh8ciramu9cc9q3qcqiv4ue8a6 
+       foreign key (role_id) 
+       references roles
+Hibernate: 
+    alter table if exists user_roles 
+       add constraint FKh8ciramu9cc9q3qcqiv4ue8a6 
+       foreign key (role_id) 
+       references roles
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists user_roles 
+       add constraint FKhfh9dx7w3ubf1co1vdev94g3f 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists user_roles 
+       add constraint FKhfh9dx7w3ubf1co1vdev94g3f 
+       foreign key (user_id) 
+       references users
+2026-11-23 14:03:32 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists wallets 
+       add constraint FKrcdpvgjc4wd5u8e4gkb04lhif 
+       foreign key (driver_id) 
+       references drivers
+Hibernate: 
+    alter table if exists wallets 
+       add constraint FKrcdpvgjc4wd5u8e4gkb04lhif 
+       foreign key (driver_id) 
+       references drivers
+2026-11-23 14:03:33 [main] INFO  c.s.d.r.AddressRepositoryTest - Started AddressRepositoryTest in 1.46 seconds (process running for 38.382)
+2026-11-23 14:03:33 [main] DEBUG org.hibernate.SQL - 
+    /* insert for
+        com.speed.delivery.entity.User */insert 
+    into
+        users (avatar_url, created_at, email, full_name, is_active, is_verified, password, phone, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    /* insert for
+        com.speed.delivery.entity.User */insert 
+    into
+        users (avatar_url, created_at, email, full_name, is_active, is_verified, password, phone, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-11-23 14:03:33 [main] DEBUG org.hibernate.SQL - 
+    /* insert for
+        com.speed.delivery.entity.Customer */insert 
+    into
+        customers (created_at, loyalty_points, total_orders, total_spent, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    /* insert for
+        com.speed.delivery.entity.Customer */insert 
+    into
+        customers (created_at, loyalty_points, total_orders, total_spent, updated_at, user_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+2026-11-23 14:03:33 [main] DEBUG org.hibernate.SQL - 
+    /* insert for
+        com.speed.delivery.entity.Address */insert 
+    into
+        addresses (address_line, city, contact_name, contact_phone, created_at, customer_id, district, is_default, label, latitude, longitude, updated_at, ward, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    /* insert for
+        com.speed.delivery.entity.Address */insert 
+    into
+        addresses (address_line, city, contact_name, contact_phone, created_at, customer_id, district, is_default, label, latitude, longitude, updated_at, ward, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-11-23 14:03:33 [main] DEBUG org.hibernate.SQL - 
+    /* insert for
+        com.speed.delivery.entity.Address */insert 
+    into
+        addresses (address_line, city, contact_name, contact_phone, created_at, customer_id, district, is_default, label, latitude, longitude, updated_at, ward, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    /* insert for
+        com.speed.delivery.entity.Address */insert 
+    into
+        addresses (address_line, city, contact_name, contact_phone, created_at, customer_id, district, is_default, label, latitude, longitude, updated_at, ward, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+2026-11-23 14:03:33 [main] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        a1_0.id,
+        a1_0.address_line,
+        a1_0.city,
+        a1_0.contact_name,
+        a1_0.contact_phone,
+        a1_0.created_at,
+        a1_0.customer_id,
+        a1_0.district,
+        a1_0.is_default,
+        a1_0.label,
+        a1_0.latitude,
+        a1_0.longitude,
+        a1_0.updated_at,
+        a1_0.ward 
+    from
+        addresses a1_0 
+    left join
+        customers c1_0 
+            on c1_0.id=a1_0.customer_id 
+    where
+        c1_0.id=? 
+    order by
+        a1_0.is_default desc
+Hibernate: 
+    /* <criteria> */ select
+        a1_0.id,
+        a1_0.address_line,
+        a1_0.city,
+        a1_0.contact_name,
+        a1_0.contact_phone,
+        a1_0.created_at,
+        a1_0.customer_id,
+        a1_0.district,
+        a1_0.is_default,
+        a1_0.label,
+        a1_0.latitude,
+        a1_0.longitude,
+        a1_0.updated_at,
+        a1_0.ward 
+    from
+        addresses a1_0 
+    left join
+        customers c1_0 
+            on c1_0.id=a1_0.customer_id 
+    where
+        c1_0.id=? 
+    order by
+        a1_0.is_default desc
+]]></system-out>
+  </testcase>
+  <testcase name="findByCustomerIdOrderByIsDefaultDesc_Unknown" classname="com.speed.delivery.repository.AddressRepositoryTest" time="0.008">
+    <system-out><![CDATA[2026-11-23 14:03:33 [main] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        a1_0.id,
+        a1_0.address_line,
+        a1_0.city,
+        a1_0.contact_name,
+        a1_0.contact_phone,
+        a1_0.created_at,
+        a1_0.customer_id,
+        a1_0.district,
+        a1_0.is_default,
+        a1_0.label,
+        a1_0.latitude,
+        a1_0.longitude,
+        a1_0.updated_at,
+        a1_0.ward 
+    from
+        addresses a1_0 
+    left join
+        customers c1_0 
+            on c1_0.id=a1_0.customer_id 
+    where
+        c1_0.id=? 
+    order by
+        a1_0.is_default desc
+Hibernate: 
+    /* <criteria> */ select
+        a1_0.id,
+        a1_0.address_line,
+        a1_0.city,
+        a1_0.contact_name,
+        a1_0.contact_phone,
+        a1_0.created_at,
+        a1_0.customer_id,
+        a1_0.district,
+        a1_0.is_default,
+        a1_0.label,
+        a1_0.latitude,
+        a1_0.longitude,
+        a1_0.updated_at,
+        a1_0.ward 
+    from
+        addresses a1_0 
+    left join
+        customers c1_0 
+            on c1_0.id=a1_0.customer_id 
+    where
+        c1_0.id=? 
+    order by
+        a1_0.is_default desc
+]]></system-out>
+  </testcase>
+</testsuite>

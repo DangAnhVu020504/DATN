@@ -1,0 +1,7 @@
+﻿group,classes,tests,mock,nomock,surefire_mean_sec,surefire_run10_sec
+Unit Test (Mock),22,249,249,0,9.62,9.831
+MVC Slice (Spring),1,16,16,0,7.997,6.48
+Unit Test (No Mock),12,173,0,173,1.059,0.913
+Demo (Mockito),1,3,3,0,2.621,2.751
+Spring Context/Integration,1,2,0,2,14.877,14.86
+JPA Slice,16,81,0,81,3.493,3.165

@@ -8,6 +8,7 @@ import com.speed.delivery.exception.VoucherExpiredException;
 import com.speed.delivery.repository.VoucherRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -57,6 +58,7 @@ class VoucherServiceImplTest {
     // ===== VALIDATE VOUCHER =====
     @Nested @DisplayName("Validate Voucher") class ValidateTests {
         @Test @DisplayName("Validate thành công")
+        @Tag("exp-mock")
         void validate_Success() {
             given(voucherRepository.findByCode("SALE20")).willReturn(Optional.of(percentVoucher));
             Voucher result = voucherService.validateVoucher("SALE20", BigDecimal.valueOf(50000));
@@ -79,6 +81,7 @@ class VoucherServiceImplTest {
         }
 
         @Test @DisplayName("Voucher hết hạn")
+        @Tag("exp-mock")
         void validate_Expired() {
             percentVoucher.setEndDate(LocalDateTime.now().minusDays(1));
             given(voucherRepository.findByCode("SALE20")).willReturn(Optional.of(percentVoucher));
@@ -95,6 +98,7 @@ class VoucherServiceImplTest {
         }
 
         @Test @DisplayName("Voucher hết lượt sử dụng")
+        @Tag("exp-mock")
         void validate_UsageLimitReached() {
             percentVoucher.setUsedCount(100);
             given(voucherRepository.findByCode("SALE20")).willReturn(Optional.of(percentVoucher));
@@ -103,6 +107,7 @@ class VoucherServiceImplTest {
         }
 
         @Test @DisplayName("Giá trị đơn hàng thấp hơn tối thiểu")
+        @Tag("exp-mock")
         void validate_BelowMinOrder() {
             given(voucherRepository.findByCode("SALE20")).willReturn(Optional.of(percentVoucher));
             assertThatThrownBy(() -> voucherService.validateVoucher("SALE20", BigDecimal.valueOf(10000)))
@@ -122,6 +127,7 @@ class VoucherServiceImplTest {
         }
 
         @Test @DisplayName("Áp dụng voucher % - cap tại maxDiscount")
+        @Tag("exp-mock")
         void apply_Percentage_MaxDiscount() {
             BigDecimal discount = voucherService.applyVoucher(percentVoucher, BigDecimal.valueOf(100000));
             // 100000 * 20% = 20000 → capped at 10000

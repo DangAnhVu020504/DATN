@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>WalletServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Speed Delivery</a> &gt; <a href="index.source.html" class="el_package">com.speed.delivery.service.impl</a> &gt; <span class="el_source">WalletServiceImpl.java</span></div><h1>WalletServiceImpl.java</h1><pre class="source lang-java linenums">package com.speed.delivery.service.impl;
+
+import com.speed.delivery.dto.response.TransactionResponse;
+import com.speed.delivery.dto.response.WalletResponse;
+import com.speed.delivery.entity.Driver;
+import com.speed.delivery.entity.Transaction;
+import com.speed.delivery.entity.Wallet;
+import com.speed.delivery.enums.TransactionType;
+import com.speed.delivery.exception.BadRequestException;
+import com.speed.delivery.exception.ResourceNotFoundException;
+import com.speed.delivery.repository.DriverRepository;
+import com.speed.delivery.repository.TransactionRepository;
+import com.speed.delivery.repository.WalletRepository;
+import com.speed.delivery.service.WalletService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+
+/**
+ * WalletService implementation - Quản lý ví tài xế.
+ *
+ * &lt;p&gt;Dependencies (3 — cần Mock trong test):&lt;/p&gt;
+ * &lt;ul&gt;
+ *   &lt;li&gt;WalletRepository — CRUD ví&lt;/li&gt;
+ *   &lt;li&gt;TransactionRepository — CRUD giao dịch&lt;/li&gt;
+ *   &lt;li&gt;DriverRepository — Tìm tài xế&lt;/li&gt;
+ * &lt;/ul&gt;
+ */
+<span class="fc" id="L34">@Slf4j</span>
+@Service
+@RequiredArgsConstructor
+public class WalletServiceImpl implements WalletService {
+
+    private final WalletRepository walletRepository;
+    private final TransactionRepository transactionRepository;
+    private final DriverRepository driverRepository;
+
+    @Override
+    @Transactional(readOnly = true)
+    public WalletResponse getWallet(Long driverId) {
+<span class="fc" id="L46">        Driver driver = driverRepository.findById(driverId)</span>
+<span class="pc" id="L47">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Driver&quot;, &quot;id&quot;, driverId));</span>
+
+<span class="fc" id="L49">        Wallet wallet = walletRepository.findByDriverId(driverId)</span>
+<span class="pc" id="L50">                .orElseGet(() -&gt; createWallet(driver));</span>
+
+<span class="fc" id="L52">        return mapWalletResponse(wallet);</span>
+    }
+
+    @Override
+    @Transactional
+    public WalletResponse addEarning(Long driverId, Long orderId, BigDecimal amount) {
+<span class="fc" id="L58">        log.info(&quot;Adding earning {} to driver {} for order {}&quot;, amount, driverId, orderId);</span>
+
+<span class="pc bpc" id="L60" title="2 of 4 branches missed.">        if (amount == null || amount.compareTo(BigDecimal.ZERO) &lt;= 0) {</span>
+<span class="nc" id="L61">            throw new BadRequestException(&quot;Số tiền phải lớn hơn 0&quot;);</span>
+        }
+
+<span class="fc" id="L64">        Driver driver = driverRepository.findById(driverId)</span>
+<span class="pc" id="L65">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Driver&quot;, &quot;id&quot;, driverId));</span>
+
+<span class="fc" id="L67">        Wallet wallet = walletRepository.findByDriverId(driverId)</span>
+<span class="pc" id="L68">                .orElseGet(() -&gt; createWallet(driver));</span>
+
+<span class="fc" id="L70">        wallet.setBalance(wallet.getBalance().add(amount));</span>
+<span class="fc" id="L71">        wallet = walletRepository.save(wallet);</span>
+
+        // Tạo giao dịch
+<span class="fc" id="L74">        Transaction transaction = Transaction.builder()</span>
+<span class="fc" id="L75">                .wallet(wallet)</span>
+<span class="fc" id="L76">                .order(com.speed.delivery.entity.Order.builder().id(orderId).build())</span>
+<span class="fc" id="L77">                .type(TransactionType.EARNING)</span>
+<span class="fc" id="L78">                .amount(amount)</span>
+<span class="fc" id="L79">                .balanceAfter(wallet.getBalance())</span>
+<span class="fc" id="L80">                .description(&quot;Thu nhập đơn hàng #&quot; + orderId)</span>
+<span class="fc" id="L81">                .build();</span>
+<span class="fc" id="L82">        transactionRepository.save(transaction);</span>
+
+<span class="fc" id="L84">        log.info(&quot;Earning added: driver={}, amount={}, newBalance={}&quot;, driverId, amount, wallet.getBalance());</span>
+<span class="fc" id="L85">        return mapWalletResponse(wallet);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page&lt;TransactionResponse&gt; getTransactions(Long driverId, Pageable pageable) {
+<span class="nc" id="L91">        Wallet wallet = walletRepository.findByDriverId(driverId)</span>
+<span class="nc" id="L92">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Wallet&quot;, &quot;driverId&quot;, driverId));</span>
+
+<span class="nc" id="L94">        return transactionRepository.findByWalletIdOrderByCreatedAtDesc(wallet.getId(), pageable)</span>
+<span class="nc" id="L95">                .map(this::mapTransactionResponse);</span>
+    }
+
+    @Override
+    @Transactional
+    public WalletResponse withdraw(Long driverId, BigDecimal amount) {
+<span class="fc" id="L101">        log.info(&quot;Withdraw {} from driver {}&quot;, amount, driverId);</span>
+
+<span class="pc bpc" id="L103" title="1 of 4 branches missed.">        if (amount == null || amount.compareTo(BigDecimal.ZERO) &lt;= 0) {</span>
+<span class="fc" id="L104">            throw new BadRequestException(&quot;Số tiền rút phải lớn hơn 0&quot;);</span>
+        }
+
+<span class="fc" id="L107">        Wallet wallet = walletRepository.findByDriverId(driverId)</span>
+<span class="pc" id="L108">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Wallet&quot;, &quot;driverId&quot;, driverId));</span>
+
+<span class="pc bpc" id="L110" title="1 of 2 branches missed.">        if (wallet.getBalance().compareTo(amount) &lt; 0) {</span>
+<span class="fc" id="L111">            throw new BadRequestException(&quot;Số dư không đủ. Số dư hiện tại: &quot; + wallet.getBalance());</span>
+        }
+
+<span class="nc" id="L114">        wallet.setBalance(wallet.getBalance().subtract(amount));</span>
+<span class="nc" id="L115">        wallet = walletRepository.save(wallet);</span>
+
+        // Tạo giao dịch rút tiền
+<span class="nc" id="L118">        Transaction transaction = Transaction.builder()</span>
+<span class="nc" id="L119">                .wallet(wallet)</span>
+<span class="nc" id="L120">                .type(TransactionType.WITHDRAWAL)</span>
+<span class="nc" id="L121">                .amount(amount)</span>
+<span class="nc" id="L122">                .balanceAfter(wallet.getBalance())</span>
+<span class="nc" id="L123">                .description(&quot;Rút tiền&quot;)</span>
+<span class="nc" id="L124">                .build();</span>
+<span class="nc" id="L125">        transactionRepository.save(transaction);</span>
+
+<span class="nc" id="L127">        log.info(&quot;Withdrawal completed: driver={}, amount={}, newBalance={}&quot;, driverId, amount, wallet.getBalance());</span>
+<span class="nc" id="L128">        return mapWalletResponse(wallet);</span>
+    }
+
+    // ===== Private Helpers =====
+
+    private Wallet createWallet(Driver driver) {
+<span class="nc" id="L134">        Wallet wallet = Wallet.builder()</span>
+<span class="nc" id="L135">                .driver(driver)</span>
+<span class="nc" id="L136">                .balance(BigDecimal.ZERO)</span>
+<span class="nc" id="L137">                .build();</span>
+<span class="nc" id="L138">        return walletRepository.save(wallet);</span>
+    }
+
+    private WalletResponse mapWalletResponse(Wallet wallet) {
+<span class="fc" id="L142">        return WalletResponse.builder()</span>
+<span class="fc" id="L143">                .id(wallet.getId())</span>
+<span class="fc" id="L144">                .driverId(wallet.getDriver().getId())</span>
+<span class="fc" id="L145">                .driverName(wallet.getDriver().getUser().getFullName())</span>
+<span class="fc" id="L146">                .balance(wallet.getBalance())</span>
+<span class="fc" id="L147">                .createdAt(wallet.getCreatedAt())</span>
+<span class="fc" id="L148">                .updatedAt(wallet.getUpdatedAt())</span>
+<span class="fc" id="L149">                .build();</span>
+    }
+
+    private TransactionResponse mapTransactionResponse(Transaction tx) {
+<span class="nc" id="L153">        return TransactionResponse.builder()</span>
+<span class="nc" id="L154">                .id(tx.getId())</span>
+<span class="nc" id="L155">                .type(tx.getType().name())</span>
+<span class="nc" id="L156">                .amount(tx.getAmount())</span>
+<span class="nc" id="L157">                .balanceAfter(tx.getBalanceAfter())</span>
+<span class="nc" id="L158">                .description(tx.getDescription())</span>
+<span class="nc bnc" id="L159" title="All 2 branches missed.">                .orderId(tx.getOrder() != null ? tx.getOrder().getId() : null)</span>
+<span class="nc" id="L160">                .createdAt(tx.getCreatedAt())</span>
+<span class="nc" id="L161">                .build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

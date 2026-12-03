@@ -1,0 +1,15 @@
+﻿chi_so,plan_a,plan_b
+So lan chay do,10,10
+Warm-up calls,200,200
+Measured calls/run,500,500
+per_call_us mean,94.347,1739.105
+per_call_us median,76.914,1745.702
+per_call_us min,69.998,1458.845
+per_call_us max,219.626,1900.914
+per_call_us stdev,45.421,133.726
+wall_sec mean,7.744,21.185
+context_startup_ms mean,N/A,10030.6
+ratio B/A mean,20.89,
+improvement A vs B mean %,94.381,
+ratio B/A of means,18.433,
+improvement A vs B of means %,94.575,

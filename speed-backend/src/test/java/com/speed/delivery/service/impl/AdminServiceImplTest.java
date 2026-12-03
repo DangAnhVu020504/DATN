@@ -10,6 +10,7 @@ import com.speed.delivery.service.AuditLogService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -86,6 +87,7 @@ class AdminServiceImplTest {
 
         @Test
         @DisplayName("AD-TC01: Dashboard stats - dữ liệu bình thường")
+        @Tag("exp-mock")
         void getDashboardStats_Success() {
             // Arrange: Mock tất cả count queries
             given(orderRepository.count()).willReturn(50L);
@@ -122,6 +124,7 @@ class AdminServiceImplTest {
 
         @Test
         @DisplayName("AD-TC02: Dashboard stats - revenue null → return 0")
+        @Tag("exp-mock")
         void getDashboardStats_NullRevenue() {
             // Arrange: Revenue trả về null (chưa có đơn hàng nào delivered)
             given(orderRepository.count()).willReturn(0L);
@@ -238,6 +241,7 @@ class AdminServiceImplTest {
 
         @Test
         @DisplayName("AD-TC08: Toggle - user không tồn tại → ResourceNotFoundException")
+        @Tag("exp-mock")
         void toggleUserActive_NotFound() {
             // Arrange: UserRepository trả về empty
             given(userRepository.findById(999L)).willReturn(Optional.empty());

@@ -1,0 +1,3 @@
+﻿nhom,so_test,luot_thuc_thi,wall_tb_s,maven_tb_s,surefire_tb_s,spring_khoi_dong_tb_s,ms_moi_test,ms_moi_luot,min_surefire_s,max_surefire_s,do_lech_chuan_s
+50 test dung Mock,50,53,35.435,32.526,8.315,N/A,166.3,156.89,7.055,10.631,1.412
+50 test khong dung Mock,50,53,48.471,45.717,20.961,15.322,419.22,395.49,20.197,21.439,0.525

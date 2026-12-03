@@ -1,0 +1,21 @@
+﻿sequence,plan,run,wall_sec,exit_code,ab_result
+1,A,1,8.799,0,AB_RESULT plan=A run=1 warmup=200 iterations=500 total_ns=35664500 per_call_us=71.329 context_startup_ms=-1
+2,B,1,22.574,0,AB_RESULT plan=B run=1 warmup=200 iterations=500 total_ns=721908600 per_call_us=1443.817 context_startup_ms=11141
+3,B,2,24.117,0,AB_RESULT plan=B run=2 warmup=200 iterations=500 total_ns=741212400 per_call_us=1482.425 context_startup_ms=12501
+4,A,2,8.336,0,AB_RESULT plan=A run=2 warmup=200 iterations=500 total_ns=41501700 per_call_us=83.003 context_startup_ms=-1
+5,A,3,7.908,0,AB_RESULT plan=A run=3 warmup=200 iterations=500 total_ns=53090800 per_call_us=106.182 context_startup_ms=-1
+6,B,3,21.402,0,AB_RESULT plan=B run=3 warmup=200 iterations=500 total_ns=782104700 per_call_us=1564.209 context_startup_ms=10141
+7,B,4,20.976,0,AB_RESULT plan=B run=4 warmup=200 iterations=500 total_ns=749827400 per_call_us=1499.655 context_startup_ms=9946
+8,A,4,7.994,0,AB_RESULT plan=A run=4 warmup=200 iterations=500 total_ns=41135300 per_call_us=82.271 context_startup_ms=-1
+9,A,5,7.661,0,AB_RESULT plan=A run=5 warmup=200 iterations=500 total_ns=37835100 per_call_us=75.670 context_startup_ms=-1
+10,B,5,21.355,0,AB_RESULT plan=B run=5 warmup=200 iterations=500 total_ns=675967900 per_call_us=1351.936 context_startup_ms=10244
+11,B,6,21.403,0,AB_RESULT plan=B run=6 warmup=200 iterations=500 total_ns=789357400 per_call_us=1578.715 context_startup_ms=10229
+12,A,6,8.087,0,AB_RESULT plan=A run=6 warmup=200 iterations=500 total_ns=41719000 per_call_us=83.438 context_startup_ms=-1
+13,A,7,7.907,0,AB_RESULT plan=A run=7 warmup=200 iterations=500 total_ns=40394800 per_call_us=80.790 context_startup_ms=-1
+14,B,7,21.307,0,AB_RESULT plan=B run=7 warmup=200 iterations=500 total_ns=796704600 per_call_us=1593.409 context_startup_ms=10269
+15,B,8,21.503,0,AB_RESULT plan=B run=8 warmup=200 iterations=500 total_ns=982043900 per_call_us=1964.088 context_startup_ms=10042
+16,A,8,8.193,0,AB_RESULT plan=A run=8 warmup=200 iterations=500 total_ns=56630000 per_call_us=113.260 context_startup_ms=-1
+17,A,9,10.481,0,AB_RESULT plan=A run=9 warmup=200 iterations=500 total_ns=42765300 per_call_us=85.531 context_startup_ms=-1
+18,B,9,23.84,0,AB_RESULT plan=B run=9 warmup=200 iterations=500 total_ns=694617500 per_call_us=1389.235 context_startup_ms=11841
+19,B,10,21.903,0,AB_RESULT plan=B run=10 warmup=200 iterations=500 total_ns=625743000 per_call_us=1251.486 context_startup_ms=10523
+20,A,10,8.168,0,AB_RESULT plan=A run=10 warmup=200 iterations=500 total_ns=44597200 per_call_us=89.194 context_startup_ms=-1

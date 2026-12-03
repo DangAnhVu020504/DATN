@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>VoucherServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Speed Delivery</a> &gt; <a href="index.source.html" class="el_package">com.speed.delivery.service.impl</a> &gt; <span class="el_source">VoucherServiceImpl.java</span></div><h1>VoucherServiceImpl.java</h1><pre class="source lang-java linenums">package com.speed.delivery.service.impl;
+
+import com.speed.delivery.entity.Voucher;
+import com.speed.delivery.enums.DiscountType;
+import com.speed.delivery.exception.BadRequestException;
+import com.speed.delivery.exception.ResourceNotFoundException;
+import com.speed.delivery.exception.VoucherExpiredException;
+import com.speed.delivery.repository.VoucherRepository;
+import com.speed.delivery.service.VoucherService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.LocalDateTime;
+import java.util.List;
+
+/**
+ * VoucherService implementation - Quản lý mã giảm giá.
+ */
+<span class="fc" id="L23">@Slf4j</span>
+@Service
+@RequiredArgsConstructor
+public class VoucherServiceImpl implements VoucherService {
+
+    private final VoucherRepository voucherRepository;
+
+    @Override
+    @Transactional(readOnly = true)
+    public Voucher validateVoucher(String code, BigDecimal orderValue) {
+<span class="fc" id="L33">        log.info(&quot;Validating voucher: {}&quot;, code);</span>
+
+<span class="fc" id="L35">        Voucher voucher = voucherRepository.findByCode(code)</span>
+<span class="pc" id="L36">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Voucher&quot;, &quot;code&quot;, code));</span>
+
+<span class="pc bpc" id="L38" title="1 of 2 branches missed.">        if (!voucher.getIsActive()) {</span>
+<span class="nc" id="L39">            throw new BadRequestException(&quot;Voucher đã bị vô hiệu hóa&quot;);</span>
+        }
+
+<span class="fc" id="L42">        LocalDateTime now = LocalDateTime.now();</span>
+<span class="pc bpc" id="L43" title="1 of 4 branches missed.">        if (now.isBefore(voucher.getStartDate()) || now.isAfter(voucher.getEndDate())) {</span>
+<span class="fc" id="L44">            throw new VoucherExpiredException(&quot;Voucher đã hết hạn hoặc chưa có hiệu lực&quot;);</span>
+        }
+
+<span class="fc bfc" id="L47" title="All 2 branches covered.">        if (voucher.getUsedCount() &gt;= voucher.getUsageLimit()) {</span>
+<span class="fc" id="L48">            throw new BadRequestException(&quot;Voucher đã hết lượt sử dụng&quot;);</span>
+        }
+
+<span class="fc bfc" id="L51" title="All 2 branches covered.">        if (orderValue.compareTo(voucher.getMinOrderValue()) &lt; 0) {</span>
+<span class="fc" id="L52">            throw new BadRequestException(</span>
+<span class="fc" id="L53">                    &quot;Giá trị đơn hàng tối thiểu để sử dụng voucher là: &quot; + voucher.getMinOrderValue());</span>
+        }
+
+<span class="fc" id="L56">        return voucher;</span>
+    }
+
+    @Override
+    @Transactional
+    public BigDecimal applyVoucher(Voucher voucher, BigDecimal orderValue) {
+        BigDecimal discount;
+
+<span class="pc bpc" id="L64" title="1 of 2 branches missed.">        if (voucher.getDiscountType() == DiscountType.PERCENTAGE) {</span>
+<span class="fc" id="L65">            discount = orderValue.multiply(voucher.getDiscountValue())</span>
+<span class="fc" id="L66">                    .divide(BigDecimal.valueOf(100), 0, RoundingMode.CEILING);</span>
+<span class="pc bpc" id="L67" title="1 of 4 branches missed.">            if (voucher.getMaxDiscount() != null &amp;&amp; discount.compareTo(voucher.getMaxDiscount()) &gt; 0) {</span>
+<span class="fc" id="L68">                discount = voucher.getMaxDiscount();</span>
+            }
+        } else {
+<span class="nc" id="L71">            discount = voucher.getDiscountValue();</span>
+        }
+
+        // Cập nhật lượt sử dụng
+<span class="fc" id="L75">        voucher.setUsedCount(voucher.getUsedCount() + 1);</span>
+<span class="fc" id="L76">        voucherRepository.save(voucher);</span>
+
+<span class="fc" id="L78">        log.info(&quot;Voucher {} applied, discount: {}&quot;, voucher.getCode(), discount);</span>
+<span class="fc" id="L79">        return discount;</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;Voucher&gt; getActiveVouchers() {
+<span class="nc" id="L85">        return voucherRepository.findActiveVouchers(LocalDateTime.now());</span>
+    }
+
+    @Override
+    @Transactional
+    public Voucher createVoucher(Voucher voucher) {
+<span class="nc bnc" id="L91" title="All 2 branches missed.">        if (voucherRepository.findByCode(voucher.getCode()).isPresent()) {</span>
+<span class="nc" id="L92">            throw new BadRequestException(&quot;Mã voucher đã tồn tại: &quot; + voucher.getCode());</span>
+        }
+<span class="nc" id="L94">        return voucherRepository.save(voucher);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Voucher getVoucherById(Long id) {
+<span class="nc" id="L100">        return voucherRepository.findById(id)</span>
+<span class="nc" id="L101">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Voucher&quot;, &quot;id&quot;, id));</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;Voucher&gt; getAllVouchers() {
+<span class="nc" id="L107">        return voucherRepository.findAll();</span>
+    }
+
+    @Override
+    @Transactional
+    public Voucher toggleActive(Long id) {
+<span class="nc" id="L113">        Voucher voucher = getVoucherById(id);</span>
+<span class="nc bnc" id="L114" title="All 2 branches missed.">        voucher.setIsActive(!voucher.getIsActive());</span>
+<span class="nc" id="L115">        Voucher saved = voucherRepository.save(voucher);</span>
+<span class="nc" id="L116">        log.info(&quot;Voucher {} active set to {}&quot;, voucher.getCode(), saved.getIsActive());</span>
+<span class="nc" id="L117">        return saved;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

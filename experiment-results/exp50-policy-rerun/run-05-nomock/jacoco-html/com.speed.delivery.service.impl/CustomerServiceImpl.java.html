@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CustomerServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Speed Delivery</a> &gt; <a href="index.source.html" class="el_package">com.speed.delivery.service.impl</a> &gt; <span class="el_source">CustomerServiceImpl.java</span></div><h1>CustomerServiceImpl.java</h1><pre class="source lang-java linenums">package com.speed.delivery.service.impl;
+
+import com.speed.delivery.dto.request.AddressRequest;
+import com.speed.delivery.dto.request.UpdateProfileRequest;
+import com.speed.delivery.dto.response.AddressResponse;
+import com.speed.delivery.dto.response.UserResponse;
+import com.speed.delivery.entity.*;
+import com.speed.delivery.exception.*;
+import com.speed.delivery.repository.*;
+import com.speed.delivery.service.AuditLogService;
+import com.speed.delivery.service.CustomerService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+/**
+ * CustomerService implementation.
+ */
+<span class="fc" id="L23">@Slf4j</span>
+@Service
+@RequiredArgsConstructor
+public class CustomerServiceImpl implements CustomerService {
+
+    private final UserRepository userRepository;
+    private final CustomerRepository customerRepository;
+    private final AddressRepository addressRepository;
+    private final AuditLogService auditLogService;
+
+    @Override
+    @Transactional(readOnly = true)
+    public UserResponse getProfile(String email) {
+<span class="nc" id="L36">        User user = userRepository.findByEmail(email)</span>
+<span class="nc" id="L37">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;User&quot;, &quot;email&quot;, email));</span>
+<span class="nc" id="L38">        return mapUserResponse(user);</span>
+    }
+
+    @Override
+    @Transactional
+    public UserResponse updateProfile(String email, UpdateProfileRequest request) {
+<span class="fc" id="L44">        User user = userRepository.findByEmail(email)</span>
+<span class="pc" id="L45">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;User&quot;, &quot;email&quot;, email));</span>
+
+<span class="fc bfc" id="L47" title="All 2 branches covered.">        if (request.getFullName() != null) user.setFullName(request.getFullName());</span>
+<span class="fc bfc" id="L48" title="All 2 branches covered.">        if (request.getPhone() != null) {</span>
+<span class="pc bpc" id="L49" title="2 of 4 branches missed.">            if (userRepository.existsByPhone(request.getPhone()) &amp;&amp; !request.getPhone().equals(user.getPhone())) {</span>
+<span class="fc" id="L50">                throw new DuplicateResourceException(&quot;Số điện thoại đã được sử dụng&quot;);</span>
+            }
+<span class="nc" id="L52">            user.setPhone(request.getPhone());</span>
+        }
+<span class="pc bpc" id="L54" title="1 of 2 branches missed.">        if (request.getAvatarUrl() != null) user.setAvatarUrl(request.getAvatarUrl());</span>
+
+<span class="fc" id="L56">        user = userRepository.save(user);</span>
+<span class="fc" id="L57">        auditLogService.log(user.getId(), &quot;UPDATE_PROFILE&quot;, &quot;User&quot;, user.getId(), &quot;Customer profile updated&quot;);</span>
+<span class="fc" id="L58">        return mapUserResponse(user);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;AddressResponse&gt; getAddresses(Long customerId) {
+<span class="nc" id="L64">        customerRepository.findById(customerId)</span>
+<span class="nc" id="L65">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Customer&quot;, &quot;id&quot;, customerId));</span>
+<span class="nc" id="L66">        return addressRepository.findByCustomerIdOrderByIsDefaultDesc(customerId).stream()</span>
+<span class="nc" id="L67">                .map(this::mapAddressResponse)</span>
+<span class="nc" id="L68">                .collect(Collectors.toList());</span>
+    }
+
+    @Override
+    @Transactional
+    public AddressResponse addAddress(Long customerId, AddressRequest request) {
+<span class="fc" id="L74">        Customer customer = customerRepository.findById(customerId)</span>
+<span class="pc" id="L75">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Customer&quot;, &quot;id&quot;, customerId));</span>
+
+<span class="fc" id="L77">        Address address = Address.builder()</span>
+<span class="fc" id="L78">                .customer(customer)</span>
+<span class="fc" id="L79">                .label(request.getLabel())</span>
+<span class="fc" id="L80">                .contactName(request.getContactName())</span>
+<span class="fc" id="L81">                .contactPhone(request.getContactPhone())</span>
+<span class="fc" id="L82">                .addressLine(request.getAddressLine())</span>
+<span class="fc" id="L83">                .ward(request.getWard())</span>
+<span class="fc" id="L84">                .district(request.getDistrict())</span>
+<span class="fc" id="L85">                .city(request.getCity())</span>
+<span class="fc" id="L86">                .latitude(request.getLatitude())</span>
+<span class="fc" id="L87">                .longitude(request.getLongitude())</span>
+<span class="pc bpc" id="L88" title="2 of 4 branches missed.">                .isDefault(request.getIsDefault() != null &amp;&amp; request.getIsDefault())</span>
+<span class="fc" id="L89">                .build();</span>
+
+<span class="pc bpc" id="L91" title="1 of 2 branches missed.">        if (address.getIsDefault()) {</span>
+<span class="fc" id="L92">            resetDefaultAddresses(customerId);</span>
+        }
+
+<span class="fc" id="L95">        address = addressRepository.save(address);</span>
+<span class="fc" id="L96">        auditLogService.log(customer.getUser().getId(), &quot;ADD_ADDRESS&quot;, &quot;Address&quot;, address.getId(), &quot;Address added&quot;);</span>
+<span class="fc" id="L97">        return mapAddressResponse(address);</span>
+    }
+
+    @Override
+    @Transactional
+    public AddressResponse updateAddress(Long customerId, Long addressId, AddressRequest request) {
+<span class="fc" id="L103">        Address address = addressRepository.findById(addressId)</span>
+<span class="pc" id="L104">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Address&quot;, &quot;id&quot;, addressId));</span>
+
+<span class="pc bpc" id="L106" title="1 of 2 branches missed.">        if (!address.getCustomer().getId().equals(customerId)) {</span>
+<span class="fc" id="L107">            throw new BadRequestException(&quot;Địa chỉ không thuộc về khách hàng này&quot;);</span>
+        }
+
+<span class="nc" id="L110">        address.setLabel(request.getLabel());</span>
+<span class="nc" id="L111">        address.setContactName(request.getContactName());</span>
+<span class="nc" id="L112">        address.setContactPhone(request.getContactPhone());</span>
+<span class="nc" id="L113">        address.setAddressLine(request.getAddressLine());</span>
+<span class="nc" id="L114">        address.setWard(request.getWard());</span>
+<span class="nc" id="L115">        address.setDistrict(request.getDistrict());</span>
+<span class="nc" id="L116">        address.setCity(request.getCity());</span>
+<span class="nc" id="L117">        address.setLatitude(request.getLatitude());</span>
+<span class="nc" id="L118">        address.setLongitude(request.getLongitude());</span>
+
+<span class="nc bnc" id="L120" title="All 4 branches missed.">        if (request.getIsDefault() != null &amp;&amp; request.getIsDefault()) {</span>
+<span class="nc" id="L121">            resetDefaultAddresses(customerId);</span>
+<span class="nc" id="L122">            address.setIsDefault(true);</span>
+        }
+
+<span class="nc" id="L125">        address = addressRepository.save(address);</span>
+<span class="nc" id="L126">        return mapAddressResponse(address);</span>
+    }
+
+    @Override
+    @Transactional
+    public void deleteAddress(Long customerId, Long addressId) {
+<span class="nc" id="L132">        Address address = addressRepository.findById(addressId)</span>
+<span class="nc" id="L133">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Address&quot;, &quot;id&quot;, addressId));</span>
+<span class="nc bnc" id="L134" title="All 2 branches missed.">        if (!address.getCustomer().getId().equals(customerId)) {</span>
+<span class="nc" id="L135">            throw new BadRequestException(&quot;Địa chỉ không thuộc về khách hàng này&quot;);</span>
+        }
+<span class="nc" id="L137">        addressRepository.delete(address);</span>
+<span class="nc" id="L138">    }</span>
+
+    @Override
+    @Transactional
+    public void setDefaultAddress(Long customerId, Long addressId) {
+<span class="nc" id="L143">        Address address = addressRepository.findById(addressId)</span>
+<span class="nc" id="L144">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Address&quot;, &quot;id&quot;, addressId));</span>
+<span class="nc bnc" id="L145" title="All 2 branches missed.">        if (!address.getCustomer().getId().equals(customerId)) {</span>
+<span class="nc" id="L146">            throw new BadRequestException(&quot;Địa chỉ không thuộc về khách hàng này&quot;);</span>
+        }
+<span class="nc" id="L148">        resetDefaultAddresses(customerId);</span>
+<span class="nc" id="L149">        address.setIsDefault(true);</span>
+<span class="nc" id="L150">        addressRepository.save(address);</span>
+<span class="nc" id="L151">    }</span>
+
+    private void resetDefaultAddresses(Long customerId) {
+<span class="fc" id="L154">        addressRepository.findByCustomerIdOrderByIsDefaultDesc(customerId).forEach(a -&gt; {</span>
+<span class="pc bpc" id="L155" title="1 of 2 branches missed.">            if (a.getIsDefault()) {</span>
+<span class="fc" id="L156">                a.setIsDefault(false);</span>
+<span class="fc" id="L157">                addressRepository.save(a);</span>
+            }
+<span class="fc" id="L159">        });</span>
+<span class="fc" id="L160">    }</span>
+
+    private UserResponse mapUserResponse(User user) {
+<span class="fc" id="L163">        return UserResponse.builder()</span>
+<span class="fc" id="L164">                .id(user.getId())</span>
+<span class="fc" id="L165">                .email(user.getEmail())</span>
+<span class="fc" id="L166">                .fullName(user.getFullName())</span>
+<span class="fc" id="L167">                .phone(user.getPhone())</span>
+<span class="fc" id="L168">                .avatarUrl(user.getAvatarUrl())</span>
+<span class="fc" id="L169">                .isActive(user.getIsActive())</span>
+<span class="fc" id="L170">                .isVerified(user.getIsVerified())</span>
+<span class="fc" id="L171">                .roles(user.getRoles().stream().map(Role::getName).collect(Collectors.toList()))</span>
+<span class="pc bpc" id="L172" title="1 of 2 branches missed.">                .createdAt(user.getCreatedAt() != null ? user.getCreatedAt().toString() : null)</span>
+<span class="fc" id="L173">                .build();</span>
+    }
+
+    private AddressResponse mapAddressResponse(Address address) {
+<span class="fc" id="L177">        return AddressResponse.builder()</span>
+<span class="fc" id="L178">                .id(address.getId())</span>
+<span class="fc" id="L179">                .label(address.getLabel())</span>
+<span class="fc" id="L180">                .contactName(address.getContactName())</span>
+<span class="fc" id="L181">                .contactPhone(address.getContactPhone())</span>
+<span class="fc" id="L182">                .addressLine(address.getAddressLine())</span>
+<span class="fc" id="L183">                .ward(address.getWard())</span>
+<span class="fc" id="L184">                .district(address.getDistrict())</span>
+<span class="fc" id="L185">                .city(address.getCity())</span>
+<span class="fc" id="L186">                .latitude(address.getLatitude())</span>
+<span class="fc" id="L187">                .longitude(address.getLongitude())</span>
+<span class="fc" id="L188">                .isDefault(address.getIsDefault())</span>
+<span class="fc" id="L189">                .build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

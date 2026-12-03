@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AuthServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Speed Delivery</a> &gt; <a href="index.source.html" class="el_package">com.speed.delivery.service.impl</a> &gt; <span class="el_source">AuthServiceImpl.java</span></div><h1>AuthServiceImpl.java</h1><pre class="source lang-java linenums">package com.speed.delivery.service.impl;
+
+import com.speed.delivery.dto.request.*;
+import com.speed.delivery.dto.response.JwtResponse;
+import com.speed.delivery.dto.response.UserResponse;
+import com.speed.delivery.entity.*;
+import com.speed.delivery.exception.*;
+import com.speed.delivery.repository.*;
+import com.speed.delivery.security.JwtTokenProvider;
+import com.speed.delivery.service.*;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.stream.Collectors;
+
+/**
+ * Implementation của AuthService.
+ * Tất cả dependencies được inject qua constructor (Mockable).
+ *
+ * &lt;p&gt;Dependencies cần mock trong test:&lt;/p&gt;
+ * &lt;ul&gt;
+ *   &lt;li&gt;UserRepository&lt;/li&gt;
+ *   &lt;li&gt;RoleRepository&lt;/li&gt;
+ *   &lt;li&gt;CustomerRepository&lt;/li&gt;
+ *   &lt;li&gt;DriverRepository&lt;/li&gt;
+ *   &lt;li&gt;RefreshTokenRepository&lt;/li&gt;
+ *   &lt;li&gt;PasswordEncoder&lt;/li&gt;
+ *   &lt;li&gt;AuthenticationManager&lt;/li&gt;
+ *   &lt;li&gt;JwtTokenProvider&lt;/li&gt;
+ *   &lt;li&gt;OTPService&lt;/li&gt;
+ *   &lt;li&gt;EmailService&lt;/li&gt;
+ *   &lt;li&gt;AuditLogService&lt;/li&gt;
+ * &lt;/ul&gt;
+ */
+<span class="fc" id="L43">@Slf4j</span>
+@Service
+@RequiredArgsConstructor
+public class AuthServiceImpl implements AuthService {
+
+    private final UserRepository userRepository;
+    private final RoleRepository roleRepository;
+    private final CustomerRepository customerRepository;
+    private final DriverRepository driverRepository;
+    private final RefreshTokenRepository refreshTokenRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final AuthenticationManager authenticationManager;
+    private final JwtTokenProvider jwtTokenProvider;
+    private final OTPService otpService;
+    private final EmailService emailService;
+    private final AuditLogService auditLogService;
+
+    @Override
+    @Transactional
+    public JwtResponse register(RegisterRequest request) {
+<span class="fc" id="L63">        log.info(&quot;Registering new user with email: {}&quot;, request.getEmail());</span>
+
+        // Check duplicate email
+<span class="fc bfc" id="L66" title="All 2 branches covered.">        if (userRepository.existsByEmail(request.getEmail())) {</span>
+<span class="fc" id="L67">            throw new DuplicateResourceException(&quot;Email đã được sử dụng: &quot; + request.getEmail());</span>
+        }
+
+        // Check duplicate phone
+<span class="pc bpc" id="L71" title="1 of 2 branches missed.">        if (userRepository.existsByPhone(request.getPhone())) {</span>
+<span class="nc" id="L72">            throw new DuplicateResourceException(&quot;Số điện thoại đã được sử dụng: &quot; + request.getPhone());</span>
+        }
+
+        // Find role
+<span class="pc bpc" id="L76" title="1 of 2 branches missed.">        String roleName = request.getRole().startsWith(&quot;ROLE_&quot;) ? request.getRole() : &quot;ROLE_&quot; + request.getRole().toUpperCase();</span>
+<span class="fc" id="L77">        Role role = roleRepository.findByName(roleName)</span>
+<span class="pc" id="L78">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Role&quot;, &quot;name&quot;, roleName));</span>
+
+        // Create user
+<span class="fc" id="L81">        User user = User.builder()</span>
+<span class="fc" id="L82">                .email(request.getEmail())</span>
+<span class="fc" id="L83">                .password(passwordEncoder.encode(request.getPassword()))</span>
+<span class="fc" id="L84">                .fullName(request.getFullName())</span>
+<span class="fc" id="L85">                .phone(request.getPhone())</span>
+<span class="fc" id="L86">                .isActive(true)</span>
+<span class="fc" id="L87">                .isVerified(false)</span>
+<span class="fc" id="L88">                .build();</span>
+<span class="fc" id="L89">        user.getRoles().add(role);</span>
+<span class="fc" id="L90">        user = userRepository.save(user);</span>
+
+        // Create profile based on role
+<span class="pc bpc" id="L93" title="1 of 2 branches missed.">        if (&quot;ROLE_CUSTOMER&quot;.equals(roleName)) {</span>
+<span class="fc" id="L94">            Customer customer = Customer.builder().user(user).build();</span>
+<span class="fc" id="L95">            customerRepository.save(customer);</span>
+<span class="pc bnc" id="L96" title="All 2 branches missed.">        } else if (&quot;ROLE_DRIVER&quot;.equals(roleName)) {</span>
+<span class="nc" id="L97">            Driver driver = Driver.builder().user(user).build();</span>
+<span class="nc" id="L98">            driverRepository.save(driver);</span>
+        }
+
+        // Generate tokens
+<span class="fc" id="L102">        Authentication authentication = authenticationManager.authenticate(</span>
+<span class="fc" id="L103">                new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));</span>
+
+<span class="fc" id="L105">        String accessToken = jwtTokenProvider.generateAccessToken(authentication);</span>
+<span class="fc" id="L106">        String refreshToken = createRefreshToken(user);</span>
+
+        // Send welcome email
+<span class="fc" id="L109">        emailService.sendWelcomeEmail(user.getEmail(), user.getFullName());</span>
+
+        // Audit log
+<span class="fc" id="L112">        auditLogService.log(user.getId(), &quot;REGISTER&quot;, &quot;User&quot;, user.getId(), &quot;New user registered: &quot; + user.getEmail());</span>
+
+<span class="fc" id="L114">        log.info(&quot;User registered successfully: {}&quot;, user.getEmail());</span>
+
+<span class="fc" id="L116">        return buildJwtResponse(user, accessToken, refreshToken);</span>
+    }
+
+    @Override
+    @Transactional
+    public JwtResponse login(LoginRequest request) {
+<span class="fc" id="L122">        log.info(&quot;User login attempt: {}&quot;, request.getEmail());</span>
+
+<span class="fc" id="L124">        Authentication authentication = authenticationManager.authenticate(</span>
+<span class="fc" id="L125">                new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));</span>
+
+<span class="fc" id="L127">        User user = userRepository.findByEmail(request.getEmail())</span>
+<span class="pc" id="L128">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;User&quot;, &quot;email&quot;, request.getEmail()));</span>
+
+<span class="pc bpc" id="L130" title="1 of 2 branches missed.">        if (!user.getIsActive()) {</span>
+<span class="nc" id="L131">            throw new UnauthorizedException(&quot;Tài khoản đã bị vô hiệu hóa&quot;);</span>
+        }
+
+<span class="fc" id="L134">        String accessToken = jwtTokenProvider.generateAccessToken(authentication);</span>
+<span class="fc" id="L135">        String refreshToken = createRefreshToken(user);</span>
+
+<span class="fc" id="L137">        auditLogService.log(user.getId(), &quot;LOGIN&quot;, &quot;User&quot;, user.getId(), &quot;User logged in&quot;);</span>
+
+<span class="fc" id="L139">        log.info(&quot;User logged in successfully: {}&quot;, user.getEmail());</span>
+
+<span class="fc" id="L141">        return buildJwtResponse(user, accessToken, refreshToken);</span>
+    }
+
+    @Override
+    @Transactional
+    public JwtResponse refreshToken(RefreshTokenRequest request) {
+<span class="fc" id="L147">        log.info(&quot;Refreshing token&quot;);</span>
+
+<span class="fc" id="L149">        RefreshToken storedToken = refreshTokenRepository</span>
+<span class="fc" id="L150">                .findByTokenAndIsRevokedFalse(request.getRefreshToken())</span>
+<span class="pc" id="L151">                .orElseThrow(() -&gt; new UnauthorizedException(&quot;Refresh token không hợp lệ&quot;));</span>
+
+<span class="nc bnc" id="L153" title="All 2 branches missed.">        if (storedToken.getExpiresAt().isBefore(LocalDateTime.now())) {</span>
+<span class="nc" id="L154">            storedToken.setIsRevoked(true);</span>
+<span class="nc" id="L155">            refreshTokenRepository.save(storedToken);</span>
+<span class="nc" id="L156">            throw new UnauthorizedException(&quot;Refresh token đã hết hạn&quot;);</span>
+        }
+
+        // Revoke old token (rotation)
+<span class="nc" id="L160">        storedToken.setIsRevoked(true);</span>
+<span class="nc" id="L161">        refreshTokenRepository.save(storedToken);</span>
+
+<span class="nc" id="L163">        User user = storedToken.getUser();</span>
+<span class="nc" id="L164">        String newAccessToken = jwtTokenProvider.generateAccessToken(user.getEmail());</span>
+<span class="nc" id="L165">        String newRefreshToken = createRefreshToken(user);</span>
+
+<span class="nc" id="L167">        return buildJwtResponse(user, newAccessToken, newRefreshToken);</span>
+    }
+
+    @Override
+    @Transactional
+    public void forgotPassword(String email) {
+<span class="nc" id="L173">        log.info(&quot;Forgot password request for: {}&quot;, email);</span>
+
+<span class="nc" id="L175">        User user = userRepository.findByEmail(email)</span>
+<span class="nc" id="L176">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;User&quot;, &quot;email&quot;, email));</span>
+
+<span class="nc" id="L178">        String otp = otpService.generateOtp(user.getId(), &quot;PASSWORD_RESET&quot;);</span>
+<span class="nc" id="L179">        emailService.sendOtpEmail(user.getEmail(), otp);</span>
+
+<span class="nc" id="L181">        auditLogService.log(user.getId(), &quot;FORGOT_PASSWORD&quot;, &quot;User&quot;, user.getId(), &quot;Password reset OTP sent&quot;);</span>
+<span class="nc" id="L182">    }</span>
+
+    @Override
+    @Transactional
+    public void resetPassword(String email, String otp, String newPassword) {
+<span class="nc" id="L187">        log.info(&quot;Reset password for: {}&quot;, email);</span>
+
+<span class="nc" id="L189">        User user = userRepository.findByEmail(email)</span>
+<span class="nc" id="L190">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;User&quot;, &quot;email&quot;, email));</span>
+
+<span class="nc" id="L192">        boolean isValid = otpService.verifyOtp(user.getId(), otp, &quot;PASSWORD_RESET&quot;);</span>
+<span class="nc bnc" id="L193" title="All 2 branches missed.">        if (!isValid) {</span>
+<span class="nc" id="L194">            throw new BadRequestException(&quot;Mã OTP không hợp lệ hoặc đã hết hạn&quot;);</span>
+        }
+
+<span class="nc" id="L197">        user.setPassword(passwordEncoder.encode(newPassword));</span>
+<span class="nc" id="L198">        userRepository.save(user);</span>
+
+        // Revoke all refresh tokens
+<span class="nc" id="L201">        refreshTokenRepository.revokeAllByUserId(user.getId());</span>
+
+<span class="nc" id="L203">        auditLogService.log(user.getId(), &quot;RESET_PASSWORD&quot;, &quot;User&quot;, user.getId(), &quot;Password reset successfully&quot;);</span>
+<span class="nc" id="L204">    }</span>
+
+    @Override
+    @Transactional
+    public void changePassword(String email, ChangePasswordRequest request) {
+<span class="nc" id="L209">        log.info(&quot;Change password for: {}&quot;, email);</span>
+
+<span class="nc" id="L211">        User user = userRepository.findByEmail(email)</span>
+<span class="nc" id="L212">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;User&quot;, &quot;email&quot;, email));</span>
+
+<span class="nc bnc" id="L214" title="All 2 branches missed.">        if (!passwordEncoder.matches(request.getCurrentPassword(), user.getPassword())) {</span>
+<span class="nc" id="L215">            throw new BadRequestException(&quot;Mật khẩu hiện tại không chính xác&quot;);</span>
+        }
+
+<span class="nc" id="L218">        user.setPassword(passwordEncoder.encode(request.getNewPassword()));</span>
+<span class="nc" id="L219">        userRepository.save(user);</span>
+
+<span class="nc" id="L221">        auditLogService.log(user.getId(), &quot;CHANGE_PASSWORD&quot;, &quot;User&quot;, user.getId(), &quot;Password changed&quot;);</span>
+<span class="nc" id="L222">    }</span>
+
+    @Override
+    @Transactional
+    public void logout(String email, String refreshToken) {
+<span class="fc" id="L227">        log.info(&quot;User logout: {}&quot;, email);</span>
+
+<span class="fc" id="L229">        refreshTokenRepository.findByTokenAndIsRevokedFalse(refreshToken)</span>
+<span class="fc" id="L230">                .ifPresent(token -&gt; {</span>
+<span class="nc" id="L231">                    token.setIsRevoked(true);</span>
+<span class="nc" id="L232">                    refreshTokenRepository.save(token);</span>
+<span class="nc" id="L233">                });</span>
+
+<span class="fc" id="L235">        User user = userRepository.findByEmail(email).orElse(null);</span>
+<span class="pc bpc" id="L236" title="1 of 2 branches missed.">        if (user != null) {</span>
+<span class="fc" id="L237">            auditLogService.log(user.getId(), &quot;LOGOUT&quot;, &quot;User&quot;, user.getId(), &quot;User logged out&quot;);</span>
+        }
+<span class="fc" id="L239">    }</span>
+
+    @Override
+    @Transactional(readOnly = true)
+    public UserResponse getProfile(String email) {
+<span class="nc" id="L244">        User user = userRepository.findByEmail(email)</span>
+<span class="nc" id="L245">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;User&quot;, &quot;email&quot;, email));</span>
+<span class="nc" id="L246">        return buildUserResponse(user);</span>
+    }
+
+    @Override
+    @Transactional
+    public UserResponse updateProfile(String email, UpdateProfileRequest request) {
+<span class="nc" id="L252">        User user = userRepository.findByEmail(email)</span>
+<span class="nc" id="L253">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;User&quot;, &quot;email&quot;, email));</span>
+
+<span class="nc bnc" id="L255" title="All 2 branches missed.">        if (request.getFullName() != null) {</span>
+<span class="nc" id="L256">            user.setFullName(request.getFullName());</span>
+        }
+<span class="nc bnc" id="L258" title="All 2 branches missed.">        if (request.getPhone() != null) {</span>
+<span class="nc bnc" id="L259" title="All 2 branches missed.">            if (userRepository.existsByPhone(request.getPhone()) &amp;&amp;</span>
+<span class="nc bnc" id="L260" title="All 2 branches missed.">                    !request.getPhone().equals(user.getPhone())) {</span>
+<span class="nc" id="L261">                throw new DuplicateResourceException(&quot;Số điện thoại đã được sử dụng&quot;);</span>
+            }
+<span class="nc" id="L263">            user.setPhone(request.getPhone());</span>
+        }
+<span class="nc bnc" id="L265" title="All 2 branches missed.">        if (request.getAvatarUrl() != null) {</span>
+<span class="nc" id="L266">            user.setAvatarUrl(request.getAvatarUrl());</span>
+        }
+
+<span class="nc" id="L269">        user = userRepository.save(user);</span>
+<span class="nc" id="L270">        auditLogService.log(user.getId(), &quot;UPDATE_PROFILE&quot;, &quot;User&quot;, user.getId(), &quot;Profile updated&quot;);</span>
+
+<span class="nc" id="L272">        return buildUserResponse(user);</span>
+    }
+
+    // ===== Private Helper Methods =====
+
+    private String createRefreshToken(User user) {
+<span class="fc" id="L278">        String tokenValue = jwtTokenProvider.generateRefreshToken(user.getEmail());</span>
+<span class="fc" id="L279">        RefreshToken refreshToken = RefreshToken.builder()</span>
+<span class="fc" id="L280">                .user(user)</span>
+<span class="fc" id="L281">                .token(tokenValue)</span>
+<span class="fc" id="L282">                .expiresAt(LocalDateTime.now().plusSeconds(</span>
+<span class="fc" id="L283">                        jwtTokenProvider.getRefreshTokenExpirationMs() / 1000))</span>
+<span class="fc" id="L284">                .isRevoked(false)</span>
+<span class="fc" id="L285">                .build();</span>
+<span class="fc" id="L286">        refreshTokenRepository.save(refreshToken);</span>
+<span class="fc" id="L287">        return tokenValue;</span>
+    }
+
+    private JwtResponse buildJwtResponse(User user, String accessToken, String refreshToken) {
+<span class="fc" id="L291">        List&lt;String&gt; roles = user.getRoles().stream()</span>
+<span class="fc" id="L292">                .map(Role::getName)</span>
+<span class="fc" id="L293">                .collect(Collectors.toList());</span>
+
+<span class="fc" id="L295">        Long customerId = customerRepository.findByUserId(user.getId())</span>
+<span class="fc" id="L296">                .map(Customer::getId).orElse(null);</span>
+<span class="fc" id="L297">        Long driverId = driverRepository.findByUserId(user.getId())</span>
+<span class="fc" id="L298">                .map(Driver::getId).orElse(null);</span>
+
+<span class="fc" id="L300">        return JwtResponse.builder()</span>
+<span class="fc" id="L301">                .accessToken(accessToken)</span>
+<span class="fc" id="L302">                .refreshToken(refreshToken)</span>
+<span class="fc" id="L303">                .tokenType(&quot;Bearer&quot;)</span>
+<span class="fc" id="L304">                .userId(user.getId())</span>
+<span class="fc" id="L305">                .customerId(customerId)</span>
+<span class="fc" id="L306">                .driverId(driverId)</span>
+<span class="fc" id="L307">                .email(user.getEmail())</span>
+<span class="fc" id="L308">                .fullName(user.getFullName())</span>
+<span class="fc" id="L309">                .roles(roles)</span>
+<span class="fc" id="L310">                .build();</span>
+    }
+
+    private UserResponse buildUserResponse(User user) {
+<span class="nc" id="L314">        List&lt;String&gt; roles = user.getRoles().stream()</span>
+<span class="nc" id="L315">                .map(Role::getName)</span>
+<span class="nc" id="L316">                .collect(Collectors.toList());</span>
+
+<span class="nc" id="L318">        return UserResponse.builder()</span>
+<span class="nc" id="L319">                .id(user.getId())</span>
+<span class="nc" id="L320">                .email(user.getEmail())</span>
+<span class="nc" id="L321">                .fullName(user.getFullName())</span>
+<span class="nc" id="L322">                .phone(user.getPhone())</span>
+<span class="nc" id="L323">                .avatarUrl(user.getAvatarUrl())</span>
+<span class="nc" id="L324">                .isActive(user.getIsActive())</span>
+<span class="nc" id="L325">                .isVerified(user.getIsVerified())</span>
+<span class="nc" id="L326">                .roles(roles)</span>
+<span class="nc bnc" id="L327" title="All 2 branches missed.">                .createdAt(user.getCreatedAt() != null ? user.getCreatedAt().toString() : null)</span>
+<span class="nc" id="L328">                .build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

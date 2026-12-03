@@ -11,6 +11,7 @@ import com.speed.delivery.service.AuditLogService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -136,6 +137,7 @@ class CustomerServiceImplTest {
 
         @Test
         @DisplayName("CS-TC03: Cập nhật profile - fullName thành công")
+        @Tag("exp-mock")
         void updateProfile_FullName() {
             // Arrange: User tồn tại, chỉ cập nhật fullName
             given(userRepository.findByEmail("customer@speed.vn")).willReturn(Optional.of(testUser));
@@ -158,6 +160,7 @@ class CustomerServiceImplTest {
 
         @Test
         @DisplayName("CS-TC04: Cập nhật profile - SĐT trùng → DuplicateResourceException")
+        @Tag("exp-mock")
         void updateProfile_DuplicatePhone() {
             // Arrange: User tồn tại, SĐT mới đã có người sử dụng
             given(userRepository.findByEmail("customer@speed.vn")).willReturn(Optional.of(testUser));
@@ -228,6 +231,7 @@ class CustomerServiceImplTest {
 
         @Test
         @DisplayName("CS-TC07: Thêm địa chỉ mặc định - reset các địa chỉ cũ")
+        @Tag("exp-mock")
         void addAddress_SetDefault_ResetsOldDefaults() {
             // Arrange: Customer tồn tại, có 1 địa chỉ default cũ
             addressRequest.setIsDefault(true);
@@ -270,6 +274,7 @@ class CustomerServiceImplTest {
 
         @Test
         @DisplayName("CS-TC09: Cập nhật địa chỉ - không thuộc customer → BadRequestException")
+        @Tag("exp-mock")
         void updateAddress_WrongCustomer() {
             // Arrange: Địa chỉ thuộc customer khác (customerId=2)
             Customer otherCustomer = Customer.builder().id(2L).build();

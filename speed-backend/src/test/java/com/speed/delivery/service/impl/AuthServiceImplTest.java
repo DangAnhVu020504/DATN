@@ -13,6 +13,7 @@ import com.speed.delivery.service.OTPService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.*;
@@ -106,6 +107,7 @@ class AuthServiceImplTest {
 
         @Test
         @DisplayName("TC01 - Đăng ký thành công")
+        @Tag("exp-mock")
         void register_Success() {
             // Arrange: Mock tất cả dependency cho happy path
             given(userRepository.existsByEmail(anyString())).willReturn(false);
@@ -137,6 +139,7 @@ class AuthServiceImplTest {
 
         @Test
         @DisplayName("TC02 - Email trùng lặp → DuplicateResourceException")
+        @Tag("exp-mock")
         void register_DuplicateEmail() {
             // Arrange: Email đã tồn tại → existsByEmail trả về true
             given(userRepository.existsByEmail("test@speed.vn")).willReturn(true);
@@ -264,6 +267,7 @@ class AuthServiceImplTest {
 
         @Test
         @DisplayName("TC06 - Đăng nhập thành công")
+        @Tag("exp-mock")
         void login_Success() {
             // Arrange
             Authentication auth = mock(Authentication.class);
@@ -289,6 +293,7 @@ class AuthServiceImplTest {
 
         @Test
         @DisplayName("TC07 - Sai mật khẩu → BadCredentialsException")
+        @Tag("exp-mock")
         void login_WrongPassword() {
             // Arrange: authenticationManager throw exception khi sai password
             given(authenticationManager.authenticate(any()))
@@ -393,6 +398,7 @@ class AuthServiceImplTest {
 
         @Test
         @DisplayName("TC12 - Token không hợp lệ → UnauthorizedException")
+        @Tag("exp-mock")
         void refresh_Invalid() {
             // Arrange: Token không tìm thấy
             given(refreshTokenRepository.findByTokenAndIsRevokedFalse("bad")).willReturn(Optional.empty());
@@ -557,6 +563,7 @@ class AuthServiceImplTest {
 
     @Test
     @DisplayName("TC21 - Logout token không tồn tại → không throw exception")
+    @Tag("exp-mock")
     void logout_NoToken() {
         // Arrange: Token không tìm thấy
         given(refreshTokenRepository.findByTokenAndIsRevokedFalse("x")).willReturn(Optional.empty());
@@ -573,7 +580,7 @@ class AuthServiceImplTest {
     // ==================== PROFILE ====================
     @Test
     @DisplayName("TC22 - Get profile thành công")
-    void getProfile_Success() {
+        void getProfile_Success() {
         // Arrange
         given(userRepository.findByEmail("test@speed.vn")).willReturn(Optional.of(testUser));
 

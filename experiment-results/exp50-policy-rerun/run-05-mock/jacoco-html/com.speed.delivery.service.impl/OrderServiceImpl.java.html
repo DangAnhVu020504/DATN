@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>OrderServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Speed Delivery</a> &gt; <a href="index.source.html" class="el_package">com.speed.delivery.service.impl</a> &gt; <span class="el_source">OrderServiceImpl.java</span></div><h1>OrderServiceImpl.java</h1><pre class="source lang-java linenums">package com.speed.delivery.service.impl;
+
+import com.speed.delivery.dto.request.CreateOrderRequest;
+import com.speed.delivery.dto.response.OrderHistoryResponse;
+import com.speed.delivery.dto.response.OrderResponse;
+import com.speed.delivery.entity.*;
+import com.speed.delivery.enums.*;
+import com.speed.delivery.exception.*;
+import com.speed.delivery.repository.*;
+import com.speed.delivery.service.*;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import java.util.stream.Collectors;
+
+/**
+ * OrderService implementation - Trung tâm nghiệp vụ hệ thống.
+ *
+ * &lt;p&gt;Phụ thuộc nhiều service khác → lý tưởng cho Mocking:&lt;/p&gt;
+ * &lt;ul&gt;
+ *   &lt;li&gt;OrderRepository, CustomerRepository, DriverRepository&lt;/li&gt;
+ *   &lt;li&gt;PaymentService, PricingService, NotificationService&lt;/li&gt;
+ *   &lt;li&gt;VoucherService, DistanceService, AuditLogService&lt;/li&gt;
+ *   &lt;li&gt;OrderHistoryRepository&lt;/li&gt;
+ * &lt;/ul&gt;
+ */
+<span class="fc" id="L36">@Slf4j</span>
+@Service
+@RequiredArgsConstructor
+public class OrderServiceImpl implements OrderService {
+
+    private final OrderRepository orderRepository;
+    private final CustomerRepository customerRepository;
+    private final DriverRepository driverRepository;
+    private final OrderHistoryRepository orderHistoryRepository;
+    private final PaymentService paymentService;
+    private final PricingService pricingService;
+    private final NotificationService notificationService;
+    private final VoucherService voucherService;
+    private final DistanceService distanceService;
+    private final AuditLogService auditLogService;
+    private final WalletService walletService;
+
+    @Override
+    @Transactional
+    public OrderResponse createOrder(String customerEmail, CreateOrderRequest request) {
+<span class="fc" id="L56">        log.info(&quot;Creating order for customer: {}&quot;, customerEmail);</span>
+
+        // Tìm customer
+<span class="fc" id="L59">        Customer customer = customerRepository.findAll().stream()</span>
+<span class="fc" id="L60">                .filter(c -&gt; c.getUser().getEmail().equals(customerEmail))</span>
+<span class="fc" id="L61">                .findFirst()</span>
+<span class="fc" id="L62">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Customer&quot;, &quot;email&quot;, customerEmail));</span>
+
+        // Tính khoảng cách
+<span class="fc" id="L65">        double distance = 0;</span>
+<span class="pc bpc" id="L66" title="2 of 4 branches missed.">        if (request.getPickupLatitude() != null &amp;&amp; request.getDeliveryLatitude() != null) {</span>
+<span class="fc" id="L67">            distance = distanceService.calculateDistance(</span>
+<span class="fc" id="L68">                    request.getPickupLatitude(), request.getPickupLongitude(),</span>
+<span class="fc" id="L69">                    request.getDeliveryLatitude(), request.getDeliveryLongitude());</span>
+        }
+
+        // Tính giá
+<span class="pc bpc" id="L73" title="1 of 2 branches missed.">        BigDecimal weight = request.getPackageWeight() != null ? request.getPackageWeight() : BigDecimal.ZERO;</span>
+<span class="fc" id="L74">        BigDecimal totalPrice = pricingService.calculateDeliveryPrice(distance, weight);</span>
+<span class="fc" id="L75">        BigDecimal basePrice = pricingService.calculateBasePrice();</span>
+<span class="fc" id="L76">        BigDecimal distancePrice = pricingService.calculateDistancePrice(distance);</span>
+<span class="fc" id="L77">        BigDecimal weightSurcharge = pricingService.calculateWeightSurcharge(weight);</span>
+<span class="fc" id="L78">        BigDecimal discountAmount = BigDecimal.ZERO;</span>
+
+        // Áp dụng voucher
+<span class="fc" id="L81">        Voucher voucher = null;</span>
+<span class="pc bpc" id="L82" title="1 of 4 branches missed.">        if (request.getVoucherCode() != null &amp;&amp; !request.getVoucherCode().isEmpty()) {</span>
+<span class="fc" id="L83">            voucher = voucherService.validateVoucher(request.getVoucherCode(), totalPrice);</span>
+<span class="fc" id="L84">            discountAmount = voucherService.applyVoucher(voucher, totalPrice);</span>
+<span class="fc" id="L85">            totalPrice = totalPrice.subtract(discountAmount);</span>
+<span class="pc bpc" id="L86" title="1 of 2 branches missed.">            if (totalPrice.compareTo(BigDecimal.ZERO) &lt; 0) {</span>
+<span class="nc" id="L87">                totalPrice = BigDecimal.ZERO;</span>
+            }
+        }
+
+<span class="fc" id="L91">        BigDecimal driverEarning = pricingService.calculateDriverEarnings(totalPrice);</span>
+
+        // Tạo đơn hàng
+<span class="fc" id="L94">        Order order = Order.builder()</span>
+<span class="fc" id="L95">                .orderCode(generateOrderCode())</span>
+<span class="fc" id="L96">                .customer(customer)</span>
+<span class="fc" id="L97">                .voucher(voucher)</span>
+<span class="fc" id="L98">                .pickupAddress(request.getPickupAddress())</span>
+<span class="fc" id="L99">                .pickupContactName(request.getPickupContactName())</span>
+<span class="fc" id="L100">                .pickupContactPhone(request.getPickupContactPhone())</span>
+<span class="fc" id="L101">                .pickupLatitude(request.getPickupLatitude())</span>
+<span class="fc" id="L102">                .pickupLongitude(request.getPickupLongitude())</span>
+<span class="fc" id="L103">                .deliveryAddress(request.getDeliveryAddress())</span>
+<span class="fc" id="L104">                .deliveryContactName(request.getDeliveryContactName())</span>
+<span class="fc" id="L105">                .deliveryContactPhone(request.getDeliveryContactPhone())</span>
+<span class="fc" id="L106">                .deliveryLatitude(request.getDeliveryLatitude())</span>
+<span class="fc" id="L107">                .deliveryLongitude(request.getDeliveryLongitude())</span>
+<span class="fc" id="L108">                .packageDescription(request.getPackageDescription())</span>
+<span class="fc" id="L109">                .packageWeight(weight)</span>
+<span class="fc" id="L110">                .packageNote(request.getPackageNote())</span>
+<span class="fc" id="L111">                .distanceKm(BigDecimal.valueOf(distance))</span>
+<span class="fc" id="L112">                .basePrice(basePrice)</span>
+<span class="fc" id="L113">                .distancePrice(distancePrice)</span>
+<span class="fc" id="L114">                .weightSurcharge(weightSurcharge)</span>
+<span class="fc" id="L115">                .discountAmount(discountAmount)</span>
+<span class="fc" id="L116">                .totalPrice(totalPrice)</span>
+<span class="fc" id="L117">                .driverEarning(driverEarning)</span>
+<span class="fc" id="L118">                .status(OrderStatus.PENDING)</span>
+<span class="fc" id="L119">                .deliveryType(DeliveryType.valueOf(request.getDeliveryType().toUpperCase()))</span>
+<span class="fc" id="L120">                .scheduledTime(request.getScheduledTime())</span>
+<span class="fc" id="L121">                .build();</span>
+
+<span class="fc" id="L123">        order = orderRepository.save(order);</span>
+
+        // Ghi lịch sử
+<span class="fc" id="L126">        saveOrderHistory(order, OrderStatus.PENDING, &quot;Đơn hàng được tạo&quot;, customer.getUser().getId());</span>
+
+        // Xử lý thanh toán
+<span class="pc bpc" id="L129" title="1 of 2 branches missed.">        PaymentMethod paymentMethod = request.getPaymentMethod() != null</span>
+<span class="fc" id="L130">                ? PaymentMethod.valueOf(request.getPaymentMethod().toUpperCase())</span>
+<span class="pc" id="L131">                : PaymentMethod.CASH;</span>
+<span class="fc" id="L132">        paymentService.processPayment(order.getId(), totalPrice, paymentMethod);</span>
+
+        // Gửi thông báo
+<span class="fc" id="L135">        notificationService.sendOrderNotification(</span>
+<span class="fc" id="L136">                customer.getUser().getId(), order.getId(),</span>
+<span class="fc" id="L137">                &quot;Đặt hàng thành công&quot;, &quot;Đơn hàng &quot; + order.getOrderCode() + &quot; đã được tạo&quot;);</span>
+
+        // Cập nhật thống kê customer
+<span class="fc" id="L140">        customer.setTotalOrders(customer.getTotalOrders() + 1);</span>
+<span class="fc" id="L141">        customer.setTotalSpent(customer.getTotalSpent().add(totalPrice));</span>
+<span class="fc" id="L142">        customerRepository.save(customer);</span>
+
+        // Audit log
+<span class="fc" id="L145">        auditLogService.log(customer.getUser().getId(), &quot;CREATE_ORDER&quot;, &quot;Order&quot;, order.getId(),</span>
+<span class="fc" id="L146">                &quot;Order created: &quot; + order.getOrderCode());</span>
+
+<span class="fc" id="L148">        log.info(&quot;Order created: {}&quot;, order.getOrderCode());</span>
+<span class="fc" id="L149">        return mapToResponse(order);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public OrderResponse getOrderById(Long orderId) {
+<span class="nc" id="L155">        Order order = orderRepository.findById(orderId)</span>
+<span class="nc" id="L156">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Order&quot;, &quot;id&quot;, orderId));</span>
+<span class="nc" id="L157">        return mapToResponse(order);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public OrderResponse getOrderByCode(String orderCode) {
+<span class="nc" id="L163">        Order order = orderRepository.findByOrderCode(orderCode)</span>
+<span class="nc" id="L164">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Order&quot;, &quot;orderCode&quot;, orderCode));</span>
+<span class="nc" id="L165">        return mapToResponse(order);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page&lt;OrderResponse&gt; getCustomerOrders(Long customerId, Pageable pageable) {
+<span class="nc" id="L171">        return orderRepository.findByCustomerIdOrderByCreatedAtDesc(customerId, pageable)</span>
+<span class="nc" id="L172">                .map(this::mapToResponse);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page&lt;OrderResponse&gt; getDriverOrders(Long driverId, Pageable pageable) {
+<span class="nc" id="L178">        return orderRepository.findByDriverIdOrderByCreatedAtDesc(driverId, pageable)</span>
+<span class="nc" id="L179">                .map(this::mapToResponse);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page&lt;OrderResponse&gt; getAllOrders(String status, Pageable pageable) {
+<span class="nc bnc" id="L185" title="All 6 branches missed.">        if (status != null &amp;&amp; !status.isBlank() &amp;&amp; !&quot;ALL&quot;.equalsIgnoreCase(status)) {</span>
+<span class="nc" id="L186">            return orderRepository.findByStatus(OrderStatus.valueOf(status.toUpperCase()), pageable)</span>
+<span class="nc" id="L187">                    .map(this::mapToResponse);</span>
+        }
+<span class="nc" id="L189">        return orderRepository.findAll(pageable).map(this::mapToResponse);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;OrderResponse&gt; getAvailableOrders() {
+        // Đơn mới cho tài xế nhận: PENDING hoặc CONFIRMED (chưa được gán)
+<span class="fc" id="L196">        List&lt;Order&gt; available = new ArrayList&lt;&gt;(orderRepository.findByStatus(OrderStatus.PENDING));</span>
+<span class="fc" id="L197">        available.addAll(orderRepository.findByStatus(OrderStatus.CONFIRMED));</span>
+<span class="fc" id="L198">        return available.stream().map(this::mapToResponse).collect(Collectors.toList());</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;OrderHistoryResponse&gt; getOrderHistory(Long orderId) {
+<span class="nc" id="L204">        Order order = orderRepository.findById(orderId)</span>
+<span class="nc" id="L205">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Order&quot;, &quot;id&quot;, orderId));</span>
+<span class="nc" id="L206">        return orderHistoryRepository.findByOrderIdOrderByCreatedAtDesc(order.getId()).stream()</span>
+<span class="nc" id="L207">                .map(this::mapHistoryToResponse)</span>
+<span class="nc" id="L208">                .collect(Collectors.toList());</span>
+    }
+
+    @Override
+    @Transactional
+    public OrderResponse assignDriver(Long orderId, Long driverId) {
+<span class="nc" id="L214">        log.info(&quot;Assigning driver {} to order {}&quot;, driverId, orderId);</span>
+
+<span class="nc" id="L216">        Order order = orderRepository.findById(orderId)</span>
+<span class="nc" id="L217">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Order&quot;, &quot;id&quot;, orderId));</span>
+
+<span class="nc bnc" id="L219" title="All 4 branches missed.">        if (order.getStatus() != OrderStatus.PENDING &amp;&amp; order.getStatus() != OrderStatus.CONFIRMED) {</span>
+<span class="nc" id="L220">            throw new BadRequestException(&quot;Không thể gán tài xế cho đơn hàng ở trạng thái: &quot; + order.getStatus());</span>
+        }
+
+<span class="nc" id="L223">        Driver driver = driverRepository.findById(driverId)</span>
+<span class="nc" id="L224">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Driver&quot;, &quot;id&quot;, driverId));</span>
+
+<span class="nc bnc" id="L226" title="All 2 branches missed.">        if (!driver.getIsAvailable()) {</span>
+<span class="nc" id="L227">            throw new BadRequestException(&quot;Tài xế hiện không khả dụng&quot;);</span>
+        }
+
+<span class="nc" id="L230">        order.setDriver(driver);</span>
+<span class="nc" id="L231">        order.setStatus(OrderStatus.ASSIGNED);</span>
+<span class="nc" id="L232">        order.setAcceptedAt(LocalDateTime.now());</span>
+<span class="nc" id="L233">        order = orderRepository.save(order);</span>
+
+        // Cập nhật trạng thái driver
+<span class="nc" id="L236">        driver.setStatus(DriverStatus.BUSY);</span>
+<span class="nc" id="L237">        driver.setIsAvailable(false);</span>
+<span class="nc" id="L238">        driverRepository.save(driver);</span>
+
+<span class="nc" id="L240">        saveOrderHistory(order, OrderStatus.ASSIGNED, &quot;Tài xế đã được gán&quot;, null);</span>
+
+        // Thông báo
+<span class="nc" id="L243">        notificationService.sendOrderNotification(</span>
+<span class="nc" id="L244">                order.getCustomer().getUser().getId(), order.getId(),</span>
+<span class="nc" id="L245">                &quot;Tài xế đã nhận đơn&quot;, &quot;Tài xế &quot; + driver.getUser().getFullName() + &quot; đang đến lấy hàng&quot;);</span>
+
+<span class="nc" id="L247">        notificationService.sendOrderNotification(</span>
+<span class="nc" id="L248">                driver.getUser().getId(), order.getId(),</span>
+<span class="nc" id="L249">                &quot;Đơn hàng mới&quot;, &quot;Bạn đã nhận đơn hàng &quot; + order.getOrderCode());</span>
+
+<span class="nc" id="L251">        auditLogService.log(driver.getUser().getId(), &quot;ASSIGN_DRIVER&quot;, &quot;Order&quot;, order.getId(),</span>
+                &quot;Driver assigned to order&quot;);
+
+<span class="nc" id="L254">        return mapToResponse(order);</span>
+    }
+
+    @Override
+    @Transactional
+    public OrderResponse updateOrderStatus(Long orderId, String status, Long changedBy) {
+<span class="nc" id="L260">        Order order = orderRepository.findById(orderId)</span>
+<span class="nc" id="L261">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Order&quot;, &quot;id&quot;, orderId));</span>
+
+<span class="nc" id="L263">        OrderStatus newStatus = OrderStatus.valueOf(status.toUpperCase());</span>
+<span class="nc" id="L264">        validateStatusTransition(order.getStatus(), newStatus);</span>
+
+<span class="nc" id="L266">        order.setStatus(newStatus);</span>
+
+<span class="nc bnc" id="L268" title="All 2 branches missed.">        if (newStatus == OrderStatus.PICKING_UP) {</span>
+<span class="nc" id="L269">            order.setPickedUpAt(LocalDateTime.now());</span>
+<span class="nc bnc" id="L270" title="All 2 branches missed.">        } else if (newStatus == OrderStatus.DELIVERED) {</span>
+<span class="nc" id="L271">            order.setDeliveredAt(LocalDateTime.now());</span>
+            // Cập nhật driver stats
+<span class="nc bnc" id="L273" title="All 2 branches missed.">            if (order.getDriver() != null) {</span>
+<span class="nc" id="L274">                Driver driver = order.getDriver();</span>
+<span class="nc" id="L275">                driver.setTotalDeliveries(driver.getTotalDeliveries() + 1);</span>
+<span class="nc" id="L276">                driver.setTotalEarnings(driver.getTotalEarnings().add(order.getDriverEarning()));</span>
+<span class="nc" id="L277">                driver.setStatus(DriverStatus.ONLINE);</span>
+<span class="nc" id="L278">                driver.setIsAvailable(true);</span>
+<span class="nc" id="L279">                driverRepository.save(driver);</span>
+
+                // Cộng thu nhập vào ví tài xế
+<span class="nc" id="L282">                walletService.addEarning(driver.getId(), order.getId(), order.getDriverEarning());</span>
+            }
+        }
+
+<span class="nc" id="L286">        order = orderRepository.save(order);</span>
+<span class="nc" id="L287">        saveOrderHistory(order, newStatus, &quot;Trạng thái cập nhật: &quot; + newStatus, changedBy);</span>
+
+<span class="nc" id="L289">        auditLogService.log(changedBy, &quot;UPDATE_ORDER_STATUS&quot;, &quot;Order&quot;, orderId,</span>
+                &quot;Status changed to: &quot; + newStatus);
+
+<span class="nc" id="L292">        return mapToResponse(order);</span>
+    }
+
+    @Override
+    @Transactional
+    public OrderResponse cancelOrder(Long orderId, String reason, Long cancelledBy) {
+<span class="fc" id="L298">        Order order = orderRepository.findById(orderId)</span>
+<span class="pc" id="L299">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Order&quot;, &quot;id&quot;, orderId));</span>
+
+<span class="pc bpc" id="L301" title="3 of 4 branches missed.">        if (order.getStatus() == OrderStatus.DELIVERED || order.getStatus() == OrderStatus.CANCELLED) {</span>
+<span class="fc" id="L302">            throw new BadRequestException(&quot;Không thể hủy đơn hàng ở trạng thái: &quot; + order.getStatus());</span>
+        }
+
+<span class="nc" id="L305">        order.setStatus(OrderStatus.CANCELLED);</span>
+<span class="nc" id="L306">        order.setCancelledAt(LocalDateTime.now());</span>
+<span class="nc" id="L307">        order = orderRepository.save(order);</span>
+
+        // Free up driver
+<span class="nc bnc" id="L310" title="All 2 branches missed.">        if (order.getDriver() != null) {</span>
+<span class="nc" id="L311">            Driver driver = order.getDriver();</span>
+<span class="nc" id="L312">            driver.setStatus(DriverStatus.ONLINE);</span>
+<span class="nc" id="L313">            driver.setIsAvailable(true);</span>
+<span class="nc" id="L314">            driverRepository.save(driver);</span>
+        }
+
+        // Refund
+<span class="nc" id="L318">        paymentService.refundPayment(orderId);</span>
+
+<span class="nc" id="L320">        saveOrderHistory(order, OrderStatus.CANCELLED, reason, cancelledBy);</span>
+
+<span class="nc" id="L322">        notificationService.sendOrderNotification(</span>
+<span class="nc" id="L323">                order.getCustomer().getUser().getId(), order.getId(),</span>
+<span class="nc" id="L324">                &quot;Đơn hàng đã bị hủy&quot;, &quot;Đơn hàng &quot; + order.getOrderCode() + &quot; đã bị hủy. Lý do: &quot; + reason);</span>
+
+<span class="nc" id="L326">        auditLogService.log(cancelledBy, &quot;CANCEL_ORDER&quot;, &quot;Order&quot;, orderId, &quot;Reason: &quot; + reason);</span>
+
+<span class="nc" id="L328">        return mapToResponse(order);</span>
+    }
+
+    // ===== Private Helpers =====
+
+    private String generateOrderCode() {
+<span class="fc" id="L334">        return &quot;SPD&quot; + UUID.randomUUID().toString().substring(0, 8).toUpperCase();</span>
+    }
+
+    private void saveOrderHistory(Order order, OrderStatus status, String note, Long changedBy) {
+<span class="fc" id="L338">        OrderHistory history = OrderHistory.builder()</span>
+<span class="fc" id="L339">                .order(order)</span>
+<span class="fc" id="L340">                .status(status)</span>
+<span class="fc" id="L341">                .note(note)</span>
+<span class="fc" id="L342">                .changedBy(changedBy)</span>
+<span class="fc" id="L343">                .build();</span>
+<span class="fc" id="L344">        orderHistoryRepository.save(history);</span>
+<span class="fc" id="L345">    }</span>
+
+    private void validateStatusTransition(OrderStatus current, OrderStatus next) {
+<span class="nc bnc" id="L348" title="All 6 branches missed.">        boolean valid = switch (current) {</span>
+<span class="nc bnc" id="L349" title="All 4 branches missed.">            case PENDING -&gt; next == OrderStatus.CONFIRMED || next == OrderStatus.CANCELLED;</span>
+<span class="nc bnc" id="L350" title="All 4 branches missed.">            case CONFIRMED -&gt; next == OrderStatus.ASSIGNED || next == OrderStatus.CANCELLED;</span>
+<span class="nc bnc" id="L351" title="All 4 branches missed.">            case ASSIGNED -&gt; next == OrderStatus.PICKING_UP || next == OrderStatus.CANCELLED;</span>
+<span class="nc bnc" id="L352" title="All 2 branches missed.">            case PICKING_UP -&gt; next == OrderStatus.IN_TRANSIT;</span>
+<span class="nc bnc" id="L353" title="All 2 branches missed.">            case IN_TRANSIT -&gt; next == OrderStatus.DELIVERED;</span>
+<span class="nc" id="L354">            case DELIVERED, CANCELLED -&gt; false;</span>
+        };
+<span class="nc bnc" id="L356" title="All 2 branches missed.">        if (!valid) {</span>
+<span class="nc" id="L357">            throw new BadRequestException(</span>
+<span class="nc" id="L358">                    String.format(&quot;Không thể chuyển trạng thái từ %s sang %s&quot;, current, next));</span>
+        }
+<span class="nc" id="L360">    }</span>
+
+    private OrderResponse mapToResponse(Order order) {
+<span class="fc" id="L363">        OrderResponse.OrderResponseBuilder builder = OrderResponse.builder()</span>
+<span class="fc" id="L364">                .id(order.getId())</span>
+<span class="fc" id="L365">                .orderCode(order.getOrderCode())</span>
+<span class="fc" id="L366">                .customerId(order.getCustomer().getId())</span>
+<span class="fc" id="L367">                .customerName(order.getCustomer().getUser().getFullName())</span>
+<span class="fc" id="L368">                .pickupAddress(order.getPickupAddress())</span>
+<span class="fc" id="L369">                .pickupContactName(order.getPickupContactName())</span>
+<span class="fc" id="L370">                .pickupContactPhone(order.getPickupContactPhone())</span>
+<span class="fc" id="L371">                .deliveryAddress(order.getDeliveryAddress())</span>
+<span class="fc" id="L372">                .deliveryContactName(order.getDeliveryContactName())</span>
+<span class="fc" id="L373">                .deliveryContactPhone(order.getDeliveryContactPhone())</span>
+<span class="fc" id="L374">                .packageDescription(order.getPackageDescription())</span>
+<span class="fc" id="L375">                .packageWeight(order.getPackageWeight())</span>
+<span class="fc" id="L376">                .packageNote(order.getPackageNote())</span>
+<span class="fc" id="L377">                .distanceKm(order.getDistanceKm())</span>
+<span class="fc" id="L378">                .basePrice(order.getBasePrice())</span>
+<span class="fc" id="L379">                .distancePrice(order.getDistancePrice())</span>
+<span class="fc" id="L380">                .weightSurcharge(order.getWeightSurcharge())</span>
+<span class="fc" id="L381">                .discountAmount(order.getDiscountAmount())</span>
+<span class="fc" id="L382">                .totalPrice(order.getTotalPrice())</span>
+<span class="fc" id="L383">                .status(order.getStatus().name())</span>
+<span class="fc" id="L384">                .deliveryType(order.getDeliveryType().name())</span>
+<span class="fc" id="L385">                .scheduledTime(order.getScheduledTime())</span>
+<span class="fc" id="L386">                .createdAt(order.getCreatedAt())</span>
+<span class="fc" id="L387">                .acceptedAt(order.getAcceptedAt())</span>
+<span class="fc" id="L388">                .deliveredAt(order.getDeliveredAt());</span>
+
+<span class="pc bpc" id="L390" title="1 of 2 branches missed.">        if (order.getDriver() != null) {</span>
+<span class="nc" id="L391">            builder.driverId(order.getDriver().getId())</span>
+<span class="nc" id="L392">                    .driverName(order.getDriver().getUser().getFullName())</span>
+<span class="nc" id="L393">                    .driverPhone(order.getDriver().getUser().getPhone());</span>
+        }
+
+<span class="fc" id="L396">        return builder.build();</span>
+    }
+
+    private OrderHistoryResponse mapHistoryToResponse(OrderHistory history) {
+<span class="nc" id="L400">        return OrderHistoryResponse.builder()</span>
+<span class="nc" id="L401">                .id(history.getId())</span>
+<span class="nc" id="L402">                .status(history.getStatus().name())</span>
+<span class="nc" id="L403">                .note(history.getNote())</span>
+<span class="nc" id="L404">                .changedBy(history.getChangedBy())</span>
+<span class="nc bnc" id="L405" title="All 2 branches missed.">                .createdAt(history.getCreatedAt() != null ? history.getCreatedAt().toString() : null)</span>
+<span class="nc" id="L406">                .build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

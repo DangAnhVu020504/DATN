@@ -10,6 +10,7 @@ import com.speed.delivery.service.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InOrder;
@@ -107,6 +108,7 @@ class DriverServiceImplTest {
 
         @Test
         @DisplayName("DR-TC01: Bật trạng thái khả dụng - ONLINE")
+        @Tag("exp-mock")
         void toggleAvailability_SetOnline() {
             // Arrange: Driver tồn tại, hiện đang OFFLINE
             testDriver.setIsAvailable(false);
@@ -168,6 +170,7 @@ class DriverServiceImplTest {
 
         @Test
         @DisplayName("DR-TC04: Nhận đơn hàng thành công - delegate sang OrderService")
+        @Tag("exp-mock")
         void acceptOrder_Success() {
             // Arrange: Driver khả dụng, OrderService.assignDriver trả về OrderResponse
             given(driverRepository.findById(1L)).willReturn(Optional.of(testDriver));
@@ -189,6 +192,7 @@ class DriverServiceImplTest {
 
         @Test
         @DisplayName("DR-TC05: Nhận đơn - tài xế không khả dụng → BadRequestException")
+        @Tag("exp-mock")
         void acceptOrder_DriverUnavailable() {
             // Arrange: Driver tồn tại nhưng isAvailable = false
             testDriver.setIsAvailable(false);
@@ -300,6 +304,7 @@ class DriverServiceImplTest {
 
         @Test
         @DisplayName("DR-TC09: Hoàn thành giao hàng - đơn chưa đang giao → BadRequestException")
+        @Tag("exp-mock")
         void completeDelivery_WrongStatus() {
             // Arrange: Order ở trạng thái PENDING (không phải IN_TRANSIT)
             testOrder.setStatus(OrderStatus.PENDING);
@@ -358,6 +363,7 @@ class DriverServiceImplTest {
 
         @Test
         @DisplayName("DR-TC11: Lấy thu nhập tài xế")
+        @Tag("exp-mock")
         void getEarnings_Success() {
             // Arrange: Driver tồn tại với earnings = 800,000
             given(driverRepository.findById(1L)).willReturn(Optional.of(testDriver));

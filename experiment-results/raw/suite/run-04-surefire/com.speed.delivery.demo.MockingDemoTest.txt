@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.speed.delivery.demo.MockingDemoTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.393 s -- in com.speed.delivery.demo.MockingDemoTest

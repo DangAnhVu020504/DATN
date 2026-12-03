@@ -10,6 +10,7 @@ import com.speed.delivery.repository.*;
 import com.speed.delivery.service.AuditLogService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -54,6 +55,7 @@ class ReviewServiceImplTest {
         order = Order.builder().id(1L).customer(customer).driver(driver).status(OrderStatus.DELIVERED).build();
     }
 
+    @Tag("exp-mock")
     @Test @DisplayName("Đánh giá 5 sao thành công")
     void createReview_Success() {
         given(reviewRepository.existsByOrderId(1L)).willReturn(false);
@@ -71,6 +73,7 @@ class ReviewServiceImplTest {
         then(driverRepository).should().save(any());
     }
 
+    @Tag("exp-mock")
     @Test @DisplayName("Rating ngoài khoảng 1-5")
     void createReview_InvalidRating() {
         assertThatThrownBy(() -> reviewService.createReview(1L, 1L, 0, ""))
@@ -79,6 +82,7 @@ class ReviewServiceImplTest {
                 .isInstanceOf(BadRequestException.class);
     }
 
+    @Tag("exp-mock")
     @Test @DisplayName("Đánh giá trùng - đã đánh giá rồi")
     void createReview_AlreadyReviewed() {
         given(reviewRepository.existsByOrderId(1L)).willReturn(true);

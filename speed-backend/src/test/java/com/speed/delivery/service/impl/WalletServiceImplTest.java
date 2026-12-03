@@ -17,6 +17,7 @@ import com.speed.delivery.repository.WalletRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -91,6 +92,7 @@ class WalletServiceImplTest {
 
         @Test
         @DisplayName("WL-TC01: Lấy ví thành công - ví đã tồn tại")
+        @Tag("exp-mock")
         void getWallet_Success() {
             // Arrange: Driver và Wallet đều tồn tại
             given(driverRepository.findById(1L)).willReturn(Optional.of(testDriver));
@@ -155,6 +157,7 @@ class WalletServiceImplTest {
 
         @Test
         @DisplayName("WL-TC04: Cộng thu nhập thành công - ArgumentCaptor kiểm tra Transaction")
+        @Tag("exp-mock")
         void addEarning_Success() {
             // Arrange: Ví tồn tại với số dư 500,000
             given(driverRepository.findById(1L)).willReturn(Optional.of(testDriver));
@@ -345,6 +348,7 @@ class WalletServiceImplTest {
 
         @Test
         @DisplayName("WL-TC14: Rút tiền ≤ 0 → BadRequestException")
+        @Tag("exp-mock")
         void withdraw_NonPositiveAmount() {
             assertThatThrownBy(() -> walletService.withdraw(1L, BigDecimal.valueOf(-50000)))
                     .isInstanceOf(BadRequestException.class);
@@ -365,6 +369,7 @@ class WalletServiceImplTest {
 
         @Test
         @DisplayName("WL-TC16: Số dư không đủ → BadRequestException, không lưu gì")
+        @Tag("exp-mock")
         void withdraw_InsufficientBalance() {
             // Arrange: Ví có 500,000 nhưng rút 600,000
             given(walletRepository.findByDriverId(1L)).willReturn(Optional.of(testWallet));

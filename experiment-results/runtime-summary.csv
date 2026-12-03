@@ -1,0 +1,12 @@
+﻿category,label,n,mean,median,min,max,stdev,unit
+full_suite,maven_total_seconds,5,59.35,57.157,54.876,65.0,4.387,s
+full_suite,surefire_total_seconds,5,36.587,36.115,33.865,40.87,2.722,s
+plan_A,per_call_us,10,87.067,83.221,71.329,113.26,13.03,us/call
+plan_A,total_ns,10,43533370,41610350.0,35664500,56630000,6514925.004,ns/500 calls
+plan_A,wall_sec,10,8.353,8.127,7.661,10.481,0.807,s/run
+plan_B,per_call_us,10,1511.898,1491.04,1251.486,1964.088,192.187,us/call
+plan_B,total_ns,10,755948740,745519900.0,625743000,982043900,96093522.995,ns/500 calls
+plan_B,wall_sec,10,22.038,21.453,20.976,24.117,1.11,s/run
+plan_B,context_startup_ms,10,10687.7,10256.5,9946,12501,862.765,ms
+A_vs_B,per_call_improvement_pct,10,94.241,,,,,%
+A_vs_B,speed_ratio_b_over_a,10,17.365,,,,,x

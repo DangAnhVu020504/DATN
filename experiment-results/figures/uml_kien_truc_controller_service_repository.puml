@@ -1,0 +1,54 @@
+@startuml
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam rectangle {
+  BorderColor #2E4057
+  FontColor #1F3350
+  BorderThickness 1.5
+}
+skinparam arrowColor #2E4057
+skinparam arrowThickness 1.6
+skinparam note {
+  BorderColor #B0B7C3
+  FontColor #333333
+}
+top to bottom direction
+title Sơ đồ kiến trúc ba lớp Controller – Service – Repository\n(Hệ thống Speed Delivery)
+scale 1.3
+
+rectangle "Tầng Controller (REST API)" as CTRL #EAF1FB
+
+rectangle "Tầng Service (nghiệp vụ)" as SVC #E8F5E9
+
+rectangle "Tầng Repository (Spring Data JPA)" as REPO #FDECEF
+
+rectangle "Cơ sở dữ liệu (MySQL / H2)" as DB #F2F2F2
+
+CTRL -down-> SVC : ủy nhiệm
+SVC -down-> REPO : truy xuất
+REPO -down-> DB : ánh xạ JPA
+
+note right of CTRL
+  AuthController, OrderController, DriverController,
+  VoucherController, WalletController, CustomerController,
+  AdminController, ReviewController, NotificationController
+end note
+
+note right of SVC
+  AuthService, OrderService, DriverService, VoucherService,
+  WalletService, PaymentService, CustomerService, AdminService,
+  ReviewService, NotificationService, PricingService,
+  DistanceService, AuditLogService, OTPService
+end note
+
+note right of REPO
+  UserRepository, OrderRepository, CustomerRepository,
+  DriverRepository, VoucherRepository, WalletRepository,
+  PaymentRepository, ReviewRepository, NotificationRepository,
+  AddressRepository, TransactionRepository, LogRepository,
+  RoleRepository, RefreshTokenRepository, OtpCodeRepository,
+  OrderHistoryRepository
+end note
+
+@enduml

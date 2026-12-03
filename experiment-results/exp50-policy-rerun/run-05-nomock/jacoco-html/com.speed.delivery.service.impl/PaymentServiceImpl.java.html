@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PaymentServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Speed Delivery</a> &gt; <a href="index.source.html" class="el_package">com.speed.delivery.service.impl</a> &gt; <span class="el_source">PaymentServiceImpl.java</span></div><h1>PaymentServiceImpl.java</h1><pre class="source lang-java linenums">package com.speed.delivery.service.impl;
+
+import com.speed.delivery.enums.PaymentMethod;
+import com.speed.delivery.enums.PaymentStatus;
+import com.speed.delivery.entity.Order;
+import com.speed.delivery.entity.Payment;
+import com.speed.delivery.exception.PaymentFailedException;
+import com.speed.delivery.exception.ResourceNotFoundException;
+import com.speed.delivery.repository.OrderRepository;
+import com.speed.delivery.repository.PaymentRepository;
+import com.speed.delivery.service.PaymentService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+/**
+ * PaymentService implementation (Mock-friendly).
+ * Mô phỏng xử lý thanh toán - không kết nối cổng thanh toán thực.
+ */
+<span class="fc" id="L24">@Slf4j</span>
+@Service
+@RequiredArgsConstructor
+public class PaymentServiceImpl implements PaymentService {
+
+    private final PaymentRepository paymentRepository;
+    private final OrderRepository orderRepository;
+
+    @Override
+    @Transactional
+    public boolean processPayment(Long orderId, BigDecimal amount, PaymentMethod method) {
+<span class="fc" id="L35">        log.info(&quot;Processing payment for order {}: {} via {}&quot;, orderId, amount, method);</span>
+
+<span class="fc" id="L37">        Order order = orderRepository.findById(orderId)</span>
+<span class="pc" id="L38">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Order&quot;, &quot;id&quot;, orderId));</span>
+
+<span class="pc bpc" id="L40" title="1 of 4 branches missed.">        if (amount == null || amount.compareTo(BigDecimal.ZERO) &lt;= 0) {</span>
+<span class="fc" id="L41">            throw new PaymentFailedException(&quot;Số tiền thanh toán không hợp lệ&quot;);</span>
+        }
+
+<span class="fc" id="L44">        Payment payment = Payment.builder()</span>
+<span class="fc" id="L45">                .order(order)</span>
+<span class="fc" id="L46">                .paymentMethod(method)</span>
+<span class="fc" id="L47">                .amount(amount)</span>
+<span class="fc bfc" id="L48" title="All 2 branches covered.">                .paymentStatus(method == PaymentMethod.CASH ? PaymentStatus.PENDING : PaymentStatus.COMPLETED)</span>
+<span class="fc" id="L49">                .transactionId(&quot;TXN-&quot; + System.currentTimeMillis())</span>
+<span class="fc bfc" id="L50" title="All 2 branches covered.">                .paidAt(method != PaymentMethod.CASH ? LocalDateTime.now() : null)</span>
+<span class="fc" id="L51">                .build();</span>
+
+<span class="fc" id="L53">        paymentRepository.save(payment);</span>
+<span class="fc" id="L54">        log.info(&quot;[MOCK PAYMENT] Payment processed: orderId={}, status={}&quot;, orderId, payment.getPaymentStatus());</span>
+<span class="fc" id="L55">        return true;</span>
+    }
+
+    @Override
+    @Transactional
+    public boolean refundPayment(Long orderId) {
+<span class="fc" id="L61">        log.info(&quot;Refunding payment for order {}&quot;, orderId);</span>
+
+<span class="fc" id="L63">        return paymentRepository.findByOrderId(orderId)</span>
+<span class="fc" id="L64">                .map(payment -&gt; {</span>
+<span class="nc" id="L65">                    payment.setPaymentStatus(PaymentStatus.REFUNDED);</span>
+<span class="nc" id="L66">                    paymentRepository.save(payment);</span>
+<span class="nc" id="L67">                    log.info(&quot;[MOCK PAYMENT] Refund processed for order {}&quot;, orderId);</span>
+<span class="nc" id="L68">                    return true;</span>
+                })
+<span class="fc" id="L70">                .orElse(false);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public String getPaymentStatus(Long orderId) {
+<span class="nc" id="L76">        return paymentRepository.findByOrderId(orderId)</span>
+<span class="nc" id="L77">                .map(payment -&gt; payment.getPaymentStatus().name())</span>
+<span class="nc" id="L78">                .orElse(&quot;NOT_FOUND&quot;);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

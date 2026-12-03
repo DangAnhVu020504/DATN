@@ -1,7 +1,10 @@
 package com.speed.delivery;
 
+import com.speed.delivery.config.DistancePolicy;
+import com.speed.delivery.config.PricingPolicy;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 
 /**
  * Speed Delivery Application - Entry point.
@@ -13,6 +16,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * @version 1.0.0
  */
 @SpringBootApplication
+@EnableConfigurationProperties({DistancePolicy.class, PricingPolicy.class})
 public class SpeedApplication {
 
     public static void main(String[] args) {

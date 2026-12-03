@@ -11,6 +11,7 @@ import com.speed.delivery.repository.PaymentRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -80,6 +81,7 @@ class PaymentServiceImplTest {
     class ProcessPaymentTests {
 
         @Test
+        @Tag("exp-mock")
         @DisplayName("PM-TC01: Thanh toán tiền mặt (CASH) thành công - status = PENDING")
         void processPayment_Cash_Success() {
             // Arrange: Mock OrderRepository trả về Order hợp lệ
@@ -98,6 +100,7 @@ class PaymentServiceImplTest {
         }
 
         @Test
+        @Tag("exp-mock")
         @DisplayName("PM-TC02: Thanh toán online thành công - status = COMPLETED, paidAt != null")
         void processPayment_BankTransfer_Success() {
             // Arrange: Mock OrderRepository trả về Order hợp lệ
@@ -129,6 +132,7 @@ class PaymentServiceImplTest {
         }
 
         @Test
+        @Tag("exp-mock")
         @DisplayName("PM-TC04: Thanh toán thất bại - Amount null → PaymentFailedException")
         void processPayment_NullAmount() {
             // Arrange: OrderRepository trả về Order hợp lệ
@@ -207,6 +211,7 @@ class PaymentServiceImplTest {
         }
 
         @Test
+        @Tag("exp-mock")
         @DisplayName("PM-TC08: Hoàn tiền - không tìm thấy Payment → return false, không save")
         void refundPayment_NotFound() {
             // Arrange: PaymentRepository trả về empty

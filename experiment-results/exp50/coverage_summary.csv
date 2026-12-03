@@ -1,0 +1,7 @@
+﻿pham_vi,nhom,line_pct,branch_pct,method_pct,instruction_pct,line,branch
+service12,mock,55.79,37.13,39.74,50.4,467/837,75/202
+service_package,mock,50.98,36.41,34.07,46.75,467/916,75/206
+service12,nomock,60.81,38.61,42.31,54.84,509/837,78/202
+service_package,nomock,57.97,37.86,42.86,52.78,531/916,78/206
+service12,combined,60.81,39.11,42.31,54.87,509/837,79/202
+service_package,combined,57.97,38.35,42.86,52.81,531/916,79/206

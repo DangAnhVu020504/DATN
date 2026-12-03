@@ -11,6 +11,7 @@ import com.speed.delivery.service.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.*;
@@ -101,6 +102,7 @@ class OrderServiceImplTest {
     // ===== CREATE ORDER =====
     @Nested @DisplayName("Create Order") class CreateOrderTests {
         @Test @DisplayName("Tạo đơn thành công - Happy path")
+        @Tag("exp-mock")
         void createOrder_Success() {
             given(customerRepository.findAll()).willReturn(List.of(customer));
             given(distanceService.calculateDistance(anyDouble(), anyDouble(), anyDouble(), anyDouble())).willReturn(5.0);
@@ -128,6 +130,7 @@ class OrderServiceImplTest {
         }
 
         @Test @DisplayName("Tạo đơn - Customer không tồn tại")
+        @Tag("exp-mock")
         void createOrder_CustomerNotFound() {
             given(customerRepository.findAll()).willReturn(List.of());
             assertThatThrownBy(() -> orderService.createOrder("unknown@speed.vn", createRequest))
@@ -135,6 +138,7 @@ class OrderServiceImplTest {
         }
 
         @Test @DisplayName("Tạo đơn với voucher")
+        @Tag("exp-mock")
         void createOrder_WithVoucher() {
             createRequest.setVoucherCode("SALE20");
             Voucher voucher = Voucher.builder().id(1L).code("SALE20").build();
@@ -160,6 +164,7 @@ class OrderServiceImplTest {
         }
 
         @Test @DisplayName("Tạo đơn - verify ArgumentCaptor cho Order save")
+        @Tag("exp-mock")
         void createOrder_VerifyOrderSaved() {
             ArgumentCaptor<Order> orderCaptor = ArgumentCaptor.forClass(Order.class);
 
@@ -222,6 +227,7 @@ class OrderServiceImplTest {
     // ===== AVAILABLE ORDERS & HISTORY =====
     @Nested @DisplayName("Available Orders & History") class AvailableOrdersAndHistoryTests {
         @Test @DisplayName("ORD-TC18: Lấy danh sách đơn mới (PENDING + CONFIRMED) cho tài xế")
+        @Tag("exp-mock")
         void getAvailableOrders_Success() {
             // Arrange: 1 đơn PENDING + 1 đơn CONFIRMED
             Order confirmedOrder = Order.builder().id(2L).orderCode("SPD87654321")
@@ -399,6 +405,7 @@ class OrderServiceImplTest {
         }
 
         @Test @DisplayName("Hủy đơn đã giao - thất bại")
+        @Tag("exp-mock")
         void cancelOrder_AlreadyDelivered() {
             testOrder.setStatus(OrderStatus.DELIVERED);
             when(orderRepository.findById(1L)).thenReturn(Optional.of(testOrder));

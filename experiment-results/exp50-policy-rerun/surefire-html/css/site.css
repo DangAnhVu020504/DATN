@@ -1,0 +1,12 @@
+/* You can override this file with your own styles */
+/* Spell out Surefire's own successful-test icon in the per-method report. */
+section:has(> a[id="Test_Cases"]) > section > table tr > td:first-child:has(> img[src$="/icon_success_sml.gif"]) {
+    white-space: nowrap;
+}
+section:has(> a[id="Test_Cases"]) > section > table tr > td:first-child:has(> img[src$="/icon_success_sml.gif"])::after {
+    content: "Đạt (PASS)";
+    font-weight: 700;
+    color: #19512e;
+    margin-left: 0.35em;
+}
+section:has(> a[id="Test_Cases"]) > section > table tr a {text-decoration:none;}

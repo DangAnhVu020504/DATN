@@ -14,6 +14,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.ApplicationContext;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.transaction.annotation.Transactional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -52,6 +53,7 @@ class SpringContextDemoTest {
     }
 
     @Test
+    @Transactional
     @DisplayName("DEMO-5: 10 lần login THẬT với H2 - chậm hơn Mock nhiều lần")
     void demo5_realLogin_withH2() {
         // Arrange: seed 11 user THẬT vào H2 (việc PHẢI làm khi không Mock)

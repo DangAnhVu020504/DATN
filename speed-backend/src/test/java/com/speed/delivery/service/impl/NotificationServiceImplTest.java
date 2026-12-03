@@ -9,6 +9,7 @@ import com.speed.delivery.repository.NotificationRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -77,6 +78,7 @@ class NotificationServiceImplTest {
 
         @Test
         @DisplayName("NF-TC01: Gửi notification thành công - isRead = false")
+        @Tag("exp-mock")
         void sendNotification_Success() {
             // Arrange: ArgumentCaptor để bắt Notification
             ArgumentCaptor<Notification> notifCaptor = ArgumentCaptor.forClass(Notification.class);
@@ -185,6 +187,7 @@ class NotificationServiceImplTest {
 
         @Test
         @DisplayName("NF-TC06: Đánh dấu đã đọc - không tìm thấy → silent (không throw)")
+        @Tag("exp-mock")
         void markAsRead_NotFound() {
             // Arrange: Notification không tồn tại
             given(notificationRepository.findById(999L)).willReturn(Optional.empty());
@@ -220,6 +223,7 @@ class NotificationServiceImplTest {
 
         @Test
         @DisplayName("NF-TC09: Xóa notification - không tìm thấy → ResourceNotFoundException")
+        @Tag("exp-mock")
         void deleteNotification_NotFound() {
             // Arrange: Notification không tồn tại
             given(notificationRepository.findById(999L)).willReturn(Optional.empty());

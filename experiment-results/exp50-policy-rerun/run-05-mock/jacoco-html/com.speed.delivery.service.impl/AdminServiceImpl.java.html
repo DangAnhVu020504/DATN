@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AdminServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Speed Delivery</a> &gt; <a href="index.source.html" class="el_package">com.speed.delivery.service.impl</a> &gt; <span class="el_source">AdminServiceImpl.java</span></div><h1>AdminServiceImpl.java</h1><pre class="source lang-java linenums">package com.speed.delivery.service.impl;
+
+import com.speed.delivery.dto.response.DashboardResponse;
+import com.speed.delivery.dto.response.UserResponse;
+import com.speed.delivery.entity.Role;
+import com.speed.delivery.entity.User;
+import com.speed.delivery.enums.OrderStatus;
+import com.speed.delivery.exception.ResourceNotFoundException;
+import com.speed.delivery.repository.*;
+import com.speed.delivery.service.AdminService;
+import com.speed.delivery.service.AuditLogService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.stream.Collectors;
+
+/**
+ * AdminService implementation.
+ */
+<span class="fc" id="L26">@Slf4j</span>
+@Service
+@RequiredArgsConstructor
+public class AdminServiceImpl implements AdminService {
+
+    private final UserRepository userRepository;
+    private final CustomerRepository customerRepository;
+    private final DriverRepository driverRepository;
+    private final OrderRepository orderRepository;
+    private final AuditLogService auditLogService;
+
+    @Override
+    @Transactional(readOnly = true)
+    public DashboardResponse getDashboardStats() {
+<span class="fc" id="L40">        LocalDateTime startOfMonth = LocalDateTime.now().withDayOfMonth(1).withHour(0).withMinute(0).withSecond(0);</span>
+
+<span class="fc" id="L42">        long totalOrders = orderRepository.count();</span>
+<span class="fc" id="L43">        long totalCustomers = customerRepository.count();</span>
+<span class="fc" id="L44">        long totalDrivers = driverRepository.count();</span>
+<span class="fc" id="L45">        BigDecimal totalRevenue = orderRepository.calculateRevenueAfter(startOfMonth);</span>
+
+<span class="fc" id="L47">        long pendingOrders = orderRepository.countByStatus(OrderStatus.PENDING);</span>
+<span class="fc" id="L48">        long deliveringOrders = orderRepository.countByStatus(OrderStatus.IN_TRANSIT)</span>
+<span class="fc" id="L49">                + orderRepository.countByStatus(OrderStatus.PICKING_UP)</span>
+<span class="fc" id="L50">                + orderRepository.countByStatus(OrderStatus.ASSIGNED);</span>
+<span class="fc" id="L51">        long completedOrders = orderRepository.countByStatus(OrderStatus.DELIVERED);</span>
+<span class="fc" id="L52">        long cancelledOrders = orderRepository.countByStatus(OrderStatus.CANCELLED);</span>
+
+<span class="fc" id="L54">        return DashboardResponse.builder()</span>
+<span class="fc" id="L55">                .totalOrders(totalOrders)</span>
+<span class="fc" id="L56">                .totalCustomers(totalCustomers)</span>
+<span class="fc" id="L57">                .totalDrivers(totalDrivers)</span>
+<span class="fc bfc" id="L58" title="All 2 branches covered.">                .totalRevenue(totalRevenue != null ? totalRevenue : BigDecimal.ZERO)</span>
+<span class="fc" id="L59">                .pendingOrders(pendingOrders)</span>
+<span class="fc" id="L60">                .deliveringOrders(deliveringOrders)</span>
+<span class="fc" id="L61">                .completedOrders(completedOrders)</span>
+<span class="fc" id="L62">                .cancelledOrders(cancelledOrders)</span>
+<span class="fc" id="L63">                .build();</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page&lt;UserResponse&gt; getAllUsers(Pageable pageable) {
+<span class="nc" id="L69">        return userRepository.findAll(pageable).map(this::mapUserResponse);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public UserResponse getUserById(Long id) {
+<span class="nc" id="L75">        User user = userRepository.findById(id)</span>
+<span class="nc" id="L76">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;User&quot;, &quot;id&quot;, id));</span>
+<span class="nc" id="L77">        return mapUserResponse(user);</span>
+    }
+
+    @Override
+    @Transactional
+    public void toggleUserActive(Long userId, boolean active) {
+<span class="fc" id="L83">        User user = userRepository.findById(userId)</span>
+<span class="pc" id="L84">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;User&quot;, &quot;id&quot;, userId));</span>
+<span class="nc" id="L85">        user.setIsActive(active);</span>
+<span class="nc" id="L86">        userRepository.save(user);</span>
+<span class="nc" id="L87">        auditLogService.log(null, &quot;TOGGLE_USER_ACTIVE&quot;, &quot;User&quot;, userId,</span>
+<span class="nc bnc" id="L88" title="All 2 branches missed.">                &quot;User &quot; + (active ? &quot;activated&quot; : &quot;deactivated&quot;));</span>
+<span class="nc" id="L89">    }</span>
+
+    @Override
+    @Transactional
+    public void deleteUser(Long userId) {
+<span class="nc" id="L94">        User user = userRepository.findById(userId)</span>
+<span class="nc" id="L95">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;User&quot;, &quot;id&quot;, userId));</span>
+<span class="nc" id="L96">        userRepository.delete(user);</span>
+<span class="nc" id="L97">        auditLogService.log(null, &quot;DELETE_USER&quot;, &quot;User&quot;, userId, &quot;User deleted: &quot; + user.getEmail());</span>
+<span class="nc" id="L98">    }</span>
+
+    private UserResponse mapUserResponse(User user) {
+<span class="nc" id="L101">        return UserResponse.builder()</span>
+<span class="nc" id="L102">                .id(user.getId())</span>
+<span class="nc" id="L103">                .email(user.getEmail())</span>
+<span class="nc" id="L104">                .fullName(user.getFullName())</span>
+<span class="nc" id="L105">                .phone(user.getPhone())</span>
+<span class="nc" id="L106">                .avatarUrl(user.getAvatarUrl())</span>
+<span class="nc" id="L107">                .isActive(user.getIsActive())</span>
+<span class="nc" id="L108">                .isVerified(user.getIsVerified())</span>
+<span class="nc" id="L109">                .roles(user.getRoles().stream().map(Role::getName).collect(Collectors.toList()))</span>
+<span class="nc bnc" id="L110" title="All 2 branches missed.">                .createdAt(user.getCreatedAt() != null ? user.getCreatedAt().toString() : null)</span>
+<span class="nc" id="L111">                .build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

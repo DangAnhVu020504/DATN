@@ -1,0 +1,208 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.speed:speed-delivery >----------------------
+[INFO] Building Speed Delivery 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ speed-delivery ---
+[INFO] argLine set to -javaagent:C:\\Users\\ANHVU\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\Users\\ANHVU\\LEARNING\\DATN\\DATN-Project\\speed-backend\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ speed-delivery ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ speed-delivery ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ speed-delivery ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ speed-delivery ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ speed-delivery ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.speed.delivery.security.CustomUserDetailsServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.844 s -- in com.speed.delivery.security.CustomUserDetailsServiceTest
+[INFO] Running com.speed.delivery.security.JwtTokenProviderTest
+[INFO] Running com.speed.delivery.security.JwtTokenProviderTest$ValidateTests
+14:34:39.739 [main] ERROR com.speed.delivery.security.JwtTokenProvider -- JWT claims string is empty: CharSequence cannot be null or empty.
+14:34:39.754 [main] ERROR com.speed.delivery.security.JwtTokenProvider -- Invalid JWT token: Malformed protected header JSON: Unable to deserialize: Unexpected character ('?' (code 65533 / 0xfffd)): expected a valid value (JSON String, Number, Array, Object or token 'null', 'true' or 'false')
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 1]
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.617 s -- in com.speed.delivery.security.JwtTokenProviderTest$ValidateTests
+[INFO] Running com.speed.delivery.security.JwtTokenProviderTest$GenerateTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.050 s -- in com.speed.delivery.security.JwtTokenProviderTest$GenerateTests
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.784 s -- in com.speed.delivery.security.JwtTokenProviderTest
+[INFO] Running com.speed.delivery.service.impl.AdminServiceImplTest
+[INFO] Running com.speed.delivery.service.impl.AdminServiceImplTest$DeleteUserTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.456 s -- in com.speed.delivery.service.impl.AdminServiceImplTest$DeleteUserTests
+[INFO] Running com.speed.delivery.service.impl.AdminServiceImplTest$ToggleActiveTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in com.speed.delivery.service.impl.AdminServiceImplTest$ToggleActiveTests
+[INFO] Running com.speed.delivery.service.impl.AdminServiceImplTest$GetUsersTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.050 s -- in com.speed.delivery.service.impl.AdminServiceImplTest$GetUsersTests
+[INFO] Running com.speed.delivery.service.impl.AdminServiceImplTest$DashboardTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in com.speed.delivery.service.impl.AdminServiceImplTest$DashboardTests
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.589 s -- in com.speed.delivery.service.impl.AdminServiceImplTest
+[INFO] Running com.speed.delivery.service.impl.AuthServiceImplTest
+14:34:41.064 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- User logout: test@speed.vn
+14:34:41.086 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- User logout: test@speed.vn
+[INFO] Running com.speed.delivery.service.impl.AuthServiceImplTest$PasswordTests
+14:34:41.111 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- Change password for: test@speed.vn
+14:34:41.136 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- Reset password for: test@speed.vn
+14:34:41.144 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- Forgot password request for: x@x.vn
+14:34:41.156 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- Reset password for: test@speed.vn
+14:34:41.164 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- Change password for: test@speed.vn
+14:34:41.181 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- Forgot password request for: test@speed.vn
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.082 s -- in com.speed.delivery.service.impl.AuthServiceImplTest$PasswordTests
+[INFO] Running com.speed.delivery.service.impl.AuthServiceImplTest$RefreshTests
+14:34:41.196 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- Refreshing token
+14:34:41.215 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- Refreshing token
+14:34:41.239 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- Refreshing token
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.055 s -- in com.speed.delivery.service.impl.AuthServiceImplTest$RefreshTests
+[INFO] Running com.speed.delivery.service.impl.AuthServiceImplTest$LoginTests
+14:34:41.323 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- User login attempt: test@speed.vn
+14:34:41.334 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- User login attempt: test@speed.vn
+14:34:41.335 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- User logged in successfully: test@speed.vn
+14:34:41.356 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- User login attempt: test@speed.vn
+14:34:41.366 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- User login attempt: test@speed.vn
+14:34:41.367 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- User logged in successfully: test@speed.vn
+14:34:41.389 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- User login attempt: test@speed.vn
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.148 s -- in com.speed.delivery.service.impl.AuthServiceImplTest$LoginTests
+[INFO] Running com.speed.delivery.service.impl.AuthServiceImplTest$RegisterTests
+14:34:41.403 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- Registering new user with email: test@speed.vn
+14:34:41.411 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- Registering new user with email: test@speed.vn
+14:34:41.436 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- Registering new user with email: test@speed.vn
+14:34:41.439 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- User registered successfully: test@speed.vn
+14:34:41.455 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- Registering new user with email: test@speed.vn
+14:34:41.465 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- Registering new user with email: test@speed.vn
+14:34:41.467 [main] INFO com.speed.delivery.service.impl.AuthServiceImpl -- User registered successfully: test@speed.vn
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.077 s -- in com.speed.delivery.service.impl.AuthServiceImplTest$RegisterTests
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.014 s -- in com.speed.delivery.service.impl.AuthServiceImplTest
+[INFO] Running com.speed.delivery.service.impl.CustomerServiceImplTest
+[INFO] Running com.speed.delivery.service.impl.CustomerServiceImplTest$AddressTests
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.189 s -- in com.speed.delivery.service.impl.CustomerServiceImplTest$AddressTests
+[INFO] Running com.speed.delivery.service.impl.CustomerServiceImplTest$UpdateProfileTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.speed.delivery.service.impl.CustomerServiceImplTest$UpdateProfileTests
+[INFO] Running com.speed.delivery.service.impl.CustomerServiceImplTest$GetProfileTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.speed.delivery.service.impl.CustomerServiceImplTest$GetProfileTests
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.225 s -- in com.speed.delivery.service.impl.CustomerServiceImplTest
+[INFO] Running com.speed.delivery.service.impl.DistanceServiceImplTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.223 s -- in com.speed.delivery.service.impl.DistanceServiceImplTest
+[INFO] Running com.speed.delivery.service.impl.DriverServiceImplTest
+14:34:42.108 [main] INFO com.speed.delivery.service.impl.DriverServiceImpl -- Driver 1 rejected order 1
+[INFO] Running com.speed.delivery.service.impl.DriverServiceImplTest$HistoryAndEarningsTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.speed.delivery.service.impl.DriverServiceImplTest$HistoryAndEarningsTests
+[INFO] Running com.speed.delivery.service.impl.DriverServiceImplTest$CompleteDeliveryTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in com.speed.delivery.service.impl.DriverServiceImplTest$CompleteDeliveryTests
+[INFO] Running com.speed.delivery.service.impl.DriverServiceImplTest$AcceptOrderTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.speed.delivery.service.impl.DriverServiceImplTest$AcceptOrderTests
+[INFO] Running com.speed.delivery.service.impl.DriverServiceImplTest$ToggleAvailabilityTests
+14:34:42.190 [main] INFO com.speed.delivery.service.impl.DriverServiceImpl -- Driver 1 availability set to false
+14:34:42.200 [main] INFO com.speed.delivery.service.impl.DriverServiceImpl -- Driver 1 availability set to true
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in com.speed.delivery.service.impl.DriverServiceImplTest$ToggleAvailabilityTests
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.238 s -- in com.speed.delivery.service.impl.DriverServiceImplTest
+[INFO] Running com.speed.delivery.service.impl.NotificationServiceImplTest
+[INFO] Running com.speed.delivery.service.impl.NotificationServiceImplTest$MarkAsReadTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.speed.delivery.service.impl.NotificationServiceImplTest$MarkAsReadTests
+[INFO] Running com.speed.delivery.service.impl.NotificationServiceImplTest$SendNotificationTests
+14:34:42.378 [main] INFO com.speed.delivery.service.impl.NotificationServiceImpl -- Order notification sent to user 1: ??t hàng thành công
+14:34:42.384 [main] INFO com.speed.delivery.service.impl.NotificationServiceImpl -- Notification sent to user 5: Tài x? ?ã nh?n ??n
+14:34:42.391 [main] INFO com.speed.delivery.service.impl.NotificationServiceImpl -- Notification sent to user 1: Chào m?ng
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in com.speed.delivery.service.impl.NotificationServiceImplTest$SendNotificationTests
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.174 s -- in com.speed.delivery.service.impl.NotificationServiceImplTest
+[INFO] Running com.speed.delivery.service.impl.OrderServiceImplTest
+[INFO] Running com.speed.delivery.service.impl.OrderServiceImplTest$CancelTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.417 s -- in com.speed.delivery.service.impl.OrderServiceImplTest$CancelTests
+[INFO] Running com.speed.delivery.service.impl.OrderServiceImplTest$StatusTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in com.speed.delivery.service.impl.OrderServiceImplTest$StatusTests
+[INFO] Running com.speed.delivery.service.impl.OrderServiceImplTest$AssignDriverTests
+14:34:42.879 [main] INFO com.speed.delivery.service.impl.OrderServiceImpl -- Assigning driver 1 to order 1
+14:34:42.886 [main] INFO com.speed.delivery.service.impl.OrderServiceImpl -- Assigning driver 1 to order 1
+14:34:42.898 [main] INFO com.speed.delivery.service.impl.OrderServiceImpl -- Assigning driver 1 to order 1
+14:34:42.904 [main] INFO com.speed.delivery.service.impl.OrderServiceImpl -- Assigning driver 1 to order 1
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in com.speed.delivery.service.impl.OrderServiceImplTest$AssignDriverTests
+[INFO] Running com.speed.delivery.service.impl.OrderServiceImplTest$GetOrderTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in com.speed.delivery.service.impl.OrderServiceImplTest$GetOrderTests
+[INFO] Running com.speed.delivery.service.impl.OrderServiceImplTest$CreateOrderTests
+14:34:42.943 [main] INFO com.speed.delivery.service.impl.OrderServiceImpl -- Creating order for customer: customer@speed.vn
+14:34:42.946 [main] INFO com.speed.delivery.service.impl.OrderServiceImpl -- Order created: SPD12345678
+14:34:42.953 [main] INFO com.speed.delivery.service.impl.OrderServiceImpl -- Creating order for customer: customer@speed.vn
+14:34:42.954 [main] INFO com.speed.delivery.service.impl.OrderServiceImpl -- Order created: SPD12345678
+14:34:42.960 [main] INFO com.speed.delivery.service.impl.OrderServiceImpl -- Creating order for customer: unknown@speed.vn
+14:34:42.976 [main] INFO com.speed.delivery.service.impl.OrderServiceImpl -- Creating order for customer: customer@speed.vn
+14:34:42.978 [main] INFO com.speed.delivery.service.impl.OrderServiceImpl -- Order created: SPD12345678
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.042 s -- in com.speed.delivery.service.impl.OrderServiceImplTest$CreateOrderTests
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.564 s -- in com.speed.delivery.service.impl.OrderServiceImplTest
+[INFO] Running com.speed.delivery.service.impl.PaymentServiceImplTest
+[INFO] Running com.speed.delivery.service.impl.PaymentServiceImplTest$GetPaymentStatusTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.119 s -- in com.speed.delivery.service.impl.PaymentServiceImplTest$GetPaymentStatusTests
+[INFO] Running com.speed.delivery.service.impl.PaymentServiceImplTest$RefundPaymentTests
+14:34:43.117 [main] INFO com.speed.delivery.service.impl.PaymentServiceImpl -- Refunding payment for order 1
+14:34:43.118 [main] INFO com.speed.delivery.service.impl.PaymentServiceImpl -- [MOCK PAYMENT] Refund processed for order 1
+14:34:43.122 [main] INFO com.speed.delivery.service.impl.PaymentServiceImpl -- Refunding payment for order 999
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.speed.delivery.service.impl.PaymentServiceImplTest$RefundPaymentTests
+[INFO] Running com.speed.delivery.service.impl.PaymentServiceImplTest$ProcessPaymentTests
+14:34:43.142 [main] INFO com.speed.delivery.service.impl.PaymentServiceImpl -- Processing payment for order 1: 50000 via CASH
+14:34:43.146 [main] INFO com.speed.delivery.service.impl.PaymentServiceImpl -- [MOCK PAYMENT] Payment processed: orderId=1, status=PENDING
+14:34:43.154 [main] INFO com.speed.delivery.service.impl.PaymentServiceImpl -- Processing payment for order 1: null via CASH
+14:34:43.159 [main] INFO com.speed.delivery.service.impl.PaymentServiceImpl -- Processing payment for order 999: 40000 via CASH
+14:34:43.163 [main] INFO com.speed.delivery.service.impl.PaymentServiceImpl -- Processing payment for order 1: 40000 via CASH
+14:34:43.163 [main] INFO com.speed.delivery.service.impl.PaymentServiceImpl -- [MOCK PAYMENT] Payment processed: orderId=1, status=PENDING
+14:34:43.168 [main] INFO com.speed.delivery.service.impl.PaymentServiceImpl -- Processing payment for order 1: 40000 via BANK_TRANSFER
+14:34:43.169 [main] INFO com.speed.delivery.service.impl.PaymentServiceImpl -- [MOCK PAYMENT] Payment processed: orderId=1, status=COMPLETED
+14:34:43.174 [main] INFO com.speed.delivery.service.impl.PaymentServiceImpl -- Processing payment for order 1: -1000 via CASH
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in com.speed.delivery.service.impl.PaymentServiceImplTest$ProcessPaymentTests
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.184 s -- in com.speed.delivery.service.impl.PaymentServiceImplTest
+[INFO] Running com.speed.delivery.service.impl.PricingServiceImplTest
+[INFO] Running com.speed.delivery.service.impl.PricingServiceImplTest$EarningsTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.speed.delivery.service.impl.PricingServiceImplTest$EarningsTests
+[INFO] Running com.speed.delivery.service.impl.PricingServiceImplTest$TotalPriceTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.speed.delivery.service.impl.PricingServiceImplTest$TotalPriceTests
+[INFO] Running com.speed.delivery.service.impl.PricingServiceImplTest$WeightTests
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in com.speed.delivery.service.impl.PricingServiceImplTest$WeightTests
+[INFO] Running com.speed.delivery.service.impl.PricingServiceImplTest$DistancePriceTests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.speed.delivery.service.impl.PricingServiceImplTest$DistancePriceTests
+[INFO] Running com.speed.delivery.service.impl.PricingServiceImplTest$BasePriceTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.speed.delivery.service.impl.PricingServiceImplTest$BasePriceTests
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.064 s -- in com.speed.delivery.service.impl.PricingServiceImplTest
+[INFO] Running com.speed.delivery.service.impl.ReviewServiceImplTest
+14:34:43.438 [main] INFO com.speed.delivery.service.impl.ReviewServiceImpl -- Review created for order 1: 5 stars
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.156 s -- in com.speed.delivery.service.impl.ReviewServiceImplTest
+[INFO] Running com.speed.delivery.service.impl.VoucherServiceImplTest
+[INFO] Running com.speed.delivery.service.impl.VoucherServiceImplTest$ApplyTests
+14:34:43.594 [main] INFO com.speed.delivery.service.impl.VoucherServiceImpl -- Voucher GIAM15K applied, discount: 15000
+14:34:43.600 [main] INFO com.speed.delivery.service.impl.VoucherServiceImpl -- Voucher SALE20 applied, discount: 8000
+14:34:43.605 [main] INFO com.speed.delivery.service.impl.VoucherServiceImpl -- Voucher SALE20 applied, discount: 10000
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.speed.delivery.service.impl.VoucherServiceImplTest$ApplyTests
+[INFO] Running com.speed.delivery.service.impl.VoucherServiceImplTest$ValidateTests
+14:34:43.612 [main] INFO com.speed.delivery.service.impl.VoucherServiceImpl -- Validating voucher: INVALID
+14:34:43.616 [main] INFO com.speed.delivery.service.impl.VoucherServiceImpl -- Validating voucher: SALE20
+14:34:43.620 [main] INFO com.speed.delivery.service.impl.VoucherServiceImpl -- Validating voucher: SALE20
+14:34:43.623 [main] INFO com.speed.delivery.service.impl.VoucherServiceImpl -- Validating voucher: SALE20
+14:34:43.626 [main] INFO com.speed.delivery.service.impl.VoucherServiceImpl -- Validating voucher: SALE20
+14:34:43.630 [main] INFO com.speed.delivery.service.impl.VoucherServiceImpl -- Validating voucher: SALE20
+14:34:43.634 [main] INFO com.speed.delivery.service.impl.VoucherServiceImpl -- Validating voucher: SALE20
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in com.speed.delivery.service.impl.VoucherServiceImplTest$ValidateTests
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.164 s -- in com.speed.delivery.service.impl.VoucherServiceImplTest
+[INFO] Running com.speed.delivery.SpeedApplicationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.speed.delivery.SpeedApplicationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 158, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ speed-delivery ---
+[INFO] Loading execution data file C:\Users\ANHVU\LEARNING\DATN\DATN-Project\speed-backend\target\jacoco.exec
+[INFO] Analyzed bundle 'Speed Delivery' with 66 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  18.114 s
+[INFO] Finished at: 2026-09-30T14:34:44+07:00
+[INFO] ------------------------------------------------------------------------

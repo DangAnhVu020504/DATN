@@ -1,0 +1,226 @@
+{
+  "AdminNoMockExperimentTest": [
+    [
+      "ad01_getDashboardStats_success",
+      "AD-01: Dashboard stats - đếm đơn, khách, tài xế và doanh thu thật"
+    ],
+    [
+      "ad02_getDashboardStats_nullRevenue",
+      "AD-02: Dashboard stats - chưa có đơn delivered → doanh thu 0"
+    ],
+    [
+      "ad03_toggleUserActive_notFound",
+      "AD-03: Toggle user không tồn tại → ResourceNotFoundException, không ghi audit log"
+    ]
+  ],
+  "AuthNoMockExperimentTest": [
+    [
+      "au01_register_success",
+      "AU-01: Đăng ký thành công - tạo user + profile Customer + trả token"
+    ],
+    [
+      "au02_register_duplicateEmail",
+      "AU-02: Đăng ký - email trùng lặp → DuplicateResourceException"
+    ],
+    [
+      "au03_login_success",
+      "AU-03: Đăng nhập thành công - trả access + refresh token"
+    ],
+    [
+      "au04_login_wrongPassword",
+      "AU-04: Đăng nhập - sai mật khẩu → BadCredentialsException, không tạo token"
+    ],
+    [
+      "au05_refresh_invalidToken",
+      "AU-05: Refresh token không hợp lệ → UnauthorizedException, không tạo token mới"
+    ],
+    [
+      "au06_logout_noToken",
+      "AU-06: Logout khi token không tồn tại - không ném ngoại lệ, không thu hồi token"
+    ]
+  ],
+  "CustomerNoMockExperimentTest": [
+    [
+      "cu01_updateProfile_fullName",
+      "CU-01: Cập nhật hồ sơ - chỉ đổi fullName, giữ nguyên SĐT"
+    ],
+    [
+      "cu02_updateProfile_duplicatePhone",
+      "CU-02: Cập nhật hồ sơ - SĐT đã có người dùng → DuplicateResourceException"
+    ],
+    [
+      "cu03_addAddress_setDefault_resetsOld",
+      "CU-03: Thêm địa chỉ mặc định - reset địa chỉ mặc định cũ"
+    ],
+    [
+      "cu04_updateAddress_wrongCustomer",
+      "CU-04: Cập nhật địa chỉ của khách khác → BadRequestException, không lưu"
+    ]
+  ],
+  "DistanceNoMockExperimentTest": [
+    [
+      "di01_samePoint_zeroDistance",
+      "DI-01: Hai điểm trùng nhau - khoảng cách = 0"
+    ],
+    [
+      "di02_hcm_district1To3",
+      "DI-02: Q.1 → Q.3 TP.HCM - khoảng cách trong khoảng 1-5km"
+    ],
+    [
+      "di03_estimateTime_zero",
+      "DI-03: Thời gian ước tính với 0km = 0 phút"
+    ]
+  ],
+  "DriverNoMockExperimentTest": [
+    [
+      "dr01_toggleAvailability_setOnline",
+      "DR-01: Bật trạng thái khả dụng - ONLINE, isAvailable = true"
+    ],
+    [
+      "dr02_acceptOrder_success",
+      "DR-02: Nhận đơn thành công - ASSIGNED, tài xế chuyển BUSY"
+    ],
+    [
+      "dr03_acceptOrder_driverUnavailable",
+      "DR-03: Nhận đơn - tài xế không khả dụng → BadRequestException, đơn giữ PENDING"
+    ],
+    [
+      "dr04_getEarnings_success",
+      "DR-04: Lấy thu nhập tài xế - trả đúng tổng thu nhập"
+    ],
+    [
+      "dr05_completeDelivery_wrongStatus",
+      "DR-05: Hoàn thành giao hàng - đơn chưa IN_TRANSIT → BadRequestException"
+    ]
+  ],
+  "NotificationNoMockExperimentTest": [
+    [
+      "no01_sendNotification_success",
+      "NO-01: Gửi thông báo thành công - lưu đúng nội dung, isRead = false"
+    ],
+    [
+      "no02_markAsRead_notFound",
+      "NO-02: Đánh dấu đã đọc khi thông báo không tồn tại - không ném ngoại lệ"
+    ],
+    [
+      "no03_deleteNotification_notFound",
+      "NO-03: Xóa thông báo không tồn tại - ResourceNotFoundException"
+    ]
+  ],
+  "OrderNoMockExperimentTest": [
+    [
+      "or01_createOrder_success",
+      "OR-01: Tạo đơn thành công - PENDING, tính giá thật, lưu Payment"
+    ],
+    [
+      "or02_createOrder_customerNotFound",
+      "OR-02: Tạo đơn - Customer không tồn tại → ResourceNotFoundException"
+    ],
+    [
+      "or03_createOrder_withVoucher",
+      "OR-03: Tạo đơn với voucher - giảm giá thật, usedCount tăng"
+    ],
+    [
+      "or04_createOrder_verifyOrderSaved",
+      "OR-04: Tạo đơn - lưu đúng địa chỉ và trạng thái PENDING"
+    ],
+    [
+      "or05_cancelOrder_alreadyDelivered",
+      "OR-05: Hủy đơn đã giao → BadRequestException, Payment không bị hoàn"
+    ],
+    [
+      "or06_getAvailableOrders_success",
+      "OR-06: Lấy đơn khả dụng - gộp PENDING và CONFIRMED"
+    ]
+  ],
+  "PaymentNoMockExperimentTest": [
+    [
+      "pm01_processPayment_cashSuccess",
+      "PM-01: Thanh toán tiền mặt thành công - PENDING, paidAt = null"
+    ],
+    [
+      "pm02_processPayment_bankTransferSuccess",
+      "PM-02: Thanh toán chuyển khoản thành công - COMPLETED, paidAt != null"
+    ],
+    [
+      "pm03_processPayment_nullAmount",
+      "PM-03: Thanh toán với số tiền null - PaymentFailedException, không lưu Payment"
+    ],
+    [
+      "pm04_refundPayment_notFound",
+      "PM-04: Hoàn tiền khi không tìm thấy Payment - trả false, không lưu"
+    ]
+  ],
+  "PricingNoMockExperimentTest": [
+    [
+      "pr01_calculateBasePrice",
+      "PR-01: Giá cơ bản luôn = 15.000đ"
+    ],
+    [
+      "pr02_distancePrice_oneKm",
+      "PR-02: Giá theo khoảng cách - 1km → 5.000đ"
+    ],
+    [
+      "pr03_weightSurcharge_parametrized",
+      "PR-03: Phụ phí cân nặng - các mức vượt ngưỡng"
+    ],
+    [
+      "pr04_weightSurcharge_exactThreshold",
+      "PR-04: Phụ phí cân nặng tại ngưỡng 5kg = 0"
+    ]
+  ],
+  "ReviewNoMockExperimentTest": [
+    [
+      "re01_createReview_success",
+      "RE-01: Đánh giá 5 sao thành công - cập nhật rating tài xế"
+    ],
+    [
+      "re02_createReview_invalidRating",
+      "RE-02: Rating ngoài khoảng 1-5 → BadRequestException"
+    ],
+    [
+      "re03_createReview_alreadyReviewed",
+      "RE-03: Đánh giá trùng - đơn đã được đánh giá → BadRequestException"
+    ]
+  ],
+  "VoucherNoMockExperimentTest": [
+    [
+      "vo01_validate_success",
+      "VO-01: Kiểm tra voucher hợp lệ - được chấp nhận"
+    ],
+    [
+      "vo02_validate_expired",
+      "VO-02: Voucher đã hết hạn - VoucherExpiredException"
+    ],
+    [
+      "vo03_validate_belowMinOrder",
+      "VO-03: Giá trị đơn thấp hơn minOrderValue - BadRequestException"
+    ],
+    [
+      "vo04_validate_usageLimitReached",
+      "VO-04: Voucher đã hết lượt sử dụng - BadRequestException"
+    ],
+    [
+      "vo05_apply_percentageMaxDiscount",
+      "VO-05: Áp dụng voucher phần trăm chạm maxDiscount - không vượt trần, usedCount tăng"
+    ]
+  ],
+  "WalletNoMockExperimentTest": [
+    [
+      "wa01_getWallet_success",
+      "WA-01: Lấy ví thành công - ví đã tồn tại, không tạo ví mới"
+    ],
+    [
+      "wa02_addEarning_success",
+      "WA-02: Cộng thu nhập thành công - số dư tăng, ghi Transaction EARNING"
+    ],
+    [
+      "wa03_withdraw_insufficientBalance",
+      "WA-03: Số dư không đủ → BadRequestException, số dư giữ nguyên"
+    ],
+    [
+      "wa04_withdraw_nonPositiveAmount",
+      "WA-04: Số tiền rút không dương → BadRequestException, không ghi giao dịch"
+    ]
+  ]
+}

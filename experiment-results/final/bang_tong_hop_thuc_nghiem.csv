@@ -1,0 +1,6 @@
+﻿nhom,so_lop_test,tong_test,test_co_mock,test_khong_mock,surefire_trung_binh_s,so_lan_chay,coverage_line_pct,coverage_branch_pct,pham_vi_coverage,nguon
+Toan bo bo test mac dinh,53,524,268,256,39.667,5,93.44,73.21,Toan he thong,Surefire + JaCoCo run-06..run-10
+12 Service impl,12,180,148,32,2.276,5,97.85,72.28,12 lop service,test-inventory + JaCoCo run-10
+Ngoai 12 Service,41,344,120,224,37.391,5,93.44,73.21,Toan he thong,Surefire + JaCoCo run-10
+A/B Plan A - PaymentServiceImpl.processPayment (Mockito),1,1,1,0,7.744,10,57.14,50.0,PaymentServiceImpl (chi A/B),"A/B raw 10 cap, 500 measured calls/run; JaCoCo clean test"
+A/B Plan B - PaymentServiceImpl.processPayment (Repository that + H2),1,1,0,1,21.185,10,57.14,50.0,PaymentServiceImpl (chi A/B),"A/B raw 10 cap, 500 measured calls/run; JaCoCo clean test"

@@ -1,0 +1,418 @@
+{
+  "source_commit": "08bc115731d78461adca0eeed2e5d601d7f4c653",
+  "branch": "version2",
+  "scope": "50 test dung Mockito (exp-mock) vs 50 test khong dung Mockito (exp-nomock)",
+  "environment": {
+    "os": "Windows 11",
+    "jdk": "Oracle JDK 21.0.10",
+    "maven": "Apache Maven 3.9.16",
+    "spring_boot": "3.4.1",
+    "jacoco": "0.8.12",
+    "surefire": "3.5.2",
+    "h2": "2.3.232"
+  },
+  "runs_per_group": 5,
+  "run_order": [
+    "M->N",
+    "N->M",
+    "M->N",
+    "N->M",
+    "M->N"
+  ],
+  "test_cases": {
+    "designed_per_group": 50,
+    "executions_per_group": 53,
+    "note": "PR-03 là @ParameterizedTest với 4 bộ dữ liệu nên Surefire đếm 53 lượt cho mỗi nhóm."
+  },
+  "per_run": [
+    {
+      "run": 1,
+      "group": "mock",
+      "wall_sec": 36.987,
+      "maven_total_sec": 33.877,
+      "surefire_sec": 8.004,
+      "spring_started_sec": null,
+      "designed_cases": 50,
+      "tests": 53,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "run": 1,
+      "group": "nomock",
+      "wall_sec": 46.961,
+      "maven_total_sec": 44.201,
+      "surefire_sec": 20.197,
+      "spring_started_sec": 14.887,
+      "designed_cases": 50,
+      "tests": 53,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "run": 2,
+      "group": "mock",
+      "wall_sec": 33.491,
+      "maven_total_sec": 30.568,
+      "surefire_sec": 7.055,
+      "spring_started_sec": null,
+      "designed_cases": 50,
+      "tests": 53,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "run": 2,
+      "group": "nomock",
+      "wall_sec": 49.001,
+      "maven_total_sec": 46.555,
+      "surefire_sec": 21.153,
+      "spring_started_sec": 15.26,
+      "designed_cases": 50,
+      "tests": 53,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "run": 3,
+      "group": "mock",
+      "wall_sec": 37.598,
+      "maven_total_sec": 34.688,
+      "surefire_sec": 10.631,
+      "spring_started_sec": null,
+      "designed_cases": 50,
+      "tests": 53,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "run": 3,
+      "group": "nomock",
+      "wall_sec": 48.111,
+      "maven_total_sec": 45.576,
+      "surefire_sec": 21.36,
+      "spring_started_sec": 15.953,
+      "designed_cases": 50,
+      "tests": 53,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "run": 4,
+      "group": "mock",
+      "wall_sec": 33.629,
+      "maven_total_sec": 30.795,
+      "surefire_sec": 7.375,
+      "spring_started_sec": null,
+      "designed_cases": 50,
+      "tests": 53,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "run": 4,
+      "group": "nomock",
+      "wall_sec": 50.198,
+      "maven_total_sec": 47.637,
+      "surefire_sec": 21.439,
+      "spring_started_sec": 15.3,
+      "designed_cases": 50,
+      "tests": 53,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "run": 5,
+      "group": "mock",
+      "wall_sec": 35.469,
+      "maven_total_sec": 32.702,
+      "surefire_sec": 8.51,
+      "spring_started_sec": null,
+      "designed_cases": 50,
+      "tests": 53,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "run": 5,
+      "group": "nomock",
+      "wall_sec": 48.086,
+      "maven_total_sec": 44.616,
+      "surefire_sec": 20.656,
+      "spring_started_sec": 15.212,
+      "designed_cases": 50,
+      "tests": 53,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "group": {
+    "mock": {
+      "designed_cases": 50,
+      "tests": 53,
+      "wall_sec": {
+        "n": 5,
+        "mean": 35.435,
+        "median": 35.469,
+        "min": 33.491,
+        "max": 37.598,
+        "stdev": 1.879
+      },
+      "maven_total_sec": {
+        "n": 5,
+        "mean": 32.526,
+        "median": 32.702,
+        "min": 30.568,
+        "max": 34.688,
+        "stdev": 1.828
+      },
+      "surefire_sec": {
+        "n": 5,
+        "mean": 8.315,
+        "median": 8.004,
+        "min": 7.055,
+        "max": 10.631,
+        "stdev": 1.412
+      },
+      "spring_started_sec": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "max": null,
+        "stdev": null
+      },
+      "per_test_ms_mean_of_runs": 166.3,
+      "per_execution_ms_mean_of_runs": 156.89,
+      "per_test_surefire": {
+        "n": 265,
+        "mean": 0.147,
+        "median": 0.016,
+        "min": 0.0,
+        "max": 7.388,
+        "stdev": 0.695
+      }
+    },
+    "nomock": {
+      "designed_cases": 50,
+      "tests": 53,
+      "wall_sec": {
+        "n": 5,
+        "mean": 48.471,
+        "median": 48.111,
+        "min": 46.961,
+        "max": 50.198,
+        "stdev": 1.206
+      },
+      "maven_total_sec": {
+        "n": 5,
+        "mean": 45.717,
+        "median": 45.576,
+        "min": 44.201,
+        "max": 47.637,
+        "stdev": 1.407
+      },
+      "surefire_sec": {
+        "n": 5,
+        "mean": 20.961,
+        "median": 21.153,
+        "min": 20.197,
+        "max": 21.439,
+        "stdev": 0.525
+      },
+      "spring_started_sec": {
+        "n": 5,
+        "mean": 15.322,
+        "median": 15.26,
+        "min": 14.887,
+        "max": 15.953,
+        "stdev": 0.389
+      },
+      "per_test_ms_mean_of_runs": 419.22,
+      "per_execution_ms_mean_of_runs": 395.49,
+      "per_test_surefire": {
+        "n": 265,
+        "mean": 0.074,
+        "median": 0.025,
+        "min": 0.004,
+        "max": 1.451,
+        "stdev": 0.195
+      }
+    }
+  },
+  "coverage": {
+    "mock": {
+      "service12": {
+        "instruction_pct": 50.4,
+        "instruction": "2008/3984",
+        "branch_pct": 37.13,
+        "branch": "75/202",
+        "line_pct": 55.79,
+        "line": "467/837",
+        "method_pct": 39.74,
+        "method": "62/156"
+      },
+      "service_package": {
+        "instruction_pct": 46.75,
+        "instruction": "2008/4295",
+        "branch_pct": 36.41,
+        "branch": "75/206",
+        "line_pct": 50.98,
+        "line": "467/916",
+        "method_pct": 34.07,
+        "method": "62/182"
+      }
+    },
+    "nomock": {
+      "service12": {
+        "instruction_pct": 54.84,
+        "instruction": "2185/3984",
+        "branch_pct": 38.61,
+        "branch": "78/202",
+        "line_pct": 60.81,
+        "line": "509/837",
+        "method_pct": 42.31,
+        "method": "66/156"
+      },
+      "service_package": {
+        "instruction_pct": 52.78,
+        "instruction": "2267/4295",
+        "branch_pct": 37.86,
+        "branch": "78/206",
+        "line_pct": 57.97,
+        "line": "531/916",
+        "method_pct": 42.86,
+        "method": "78/182"
+      }
+    },
+    "combined": {
+      "service12": {
+        "instruction_pct": 54.87,
+        "instruction": "2186/3984",
+        "branch_pct": 39.11,
+        "branch": "79/202",
+        "line_pct": 60.81,
+        "line": "509/837",
+        "method_pct": 42.31,
+        "method": "66/156"
+      },
+      "service_package": {
+        "instruction_pct": 52.81,
+        "instruction": "2268/4295",
+        "branch_pct": 38.35,
+        "branch": "79/206",
+        "line_pct": 57.97,
+        "line": "531/916",
+        "method_pct": 42.86,
+        "method": "78/182"
+      }
+    }
+  },
+  "commands": {
+    "mock": "mvn -B -f speed-backend/pom.xml clean test \"-Dgroups=exp-mock\"",
+    "nomock": "mvn -B -f speed-backend/pom.xml clean test \"-Dgroups=exp-nomock\"",
+    "combined": "mvn -B -f speed-backend/pom.xml clean test \"-Dgroups=exp-mock | exp-nomock\""
+  },
+  "ratio": {
+    "maven_nomock_over_mock": 1.406,
+    "surefire_nomock_over_mock": 2.521,
+    "maven_nomock_more_pct": 28.854
+  },
+  "combined_run": {
+    "designed_cases": 100,
+    "tests": 106,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "surefire_sec": 27.079,
+    "maven_total_sec": 51.489,
+    "spring_started_sec": 14.5,
+    "per_test_ms": 270.79,
+    "per_execution_ms": 255.46
+  },
+  "microbench": {
+    "warmup_calls": 200,
+    "measured_calls": 500,
+    "pairs": 10,
+    "plan_a": {
+      "per_call_us": {
+        "n": 10,
+        "mean": 94.347,
+        "median": 76.914,
+        "min": 69.998,
+        "max": 219.626,
+        "stdev": 45.421
+      },
+      "wall_sec": {
+        "n": 10,
+        "mean": 7.744,
+        "median": 7.587,
+        "min": 7.398,
+        "max": 8.668,
+        "stdev": 0.386
+      },
+      "context_startup_ms": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "max": null,
+        "stdev": null
+      }
+    },
+    "plan_b": {
+      "per_call_us": {
+        "n": 10,
+        "mean": 1739.105,
+        "median": 1745.702,
+        "min": 1458.845,
+        "max": 1900.914,
+        "stdev": 133.726
+      },
+      "wall_sec": {
+        "n": 10,
+        "mean": 21.185,
+        "median": 20.867,
+        "min": 20.417,
+        "max": 23.043,
+        "stdev": 0.833
+      },
+      "context_startup_ms": {
+        "n": 10,
+        "mean": 10030.6,
+        "median": 9913.0,
+        "min": 9579,
+        "max": 11167,
+        "stdev": 500.148
+      }
+    },
+    "ratio_paired": {
+      "n": 10,
+      "mean": 20.89,
+      "median": 21.811,
+      "min": 6.642,
+      "max": 27.157,
+      "stdev": 6.126
+    },
+    "improvement_paired_pct": {
+      "n": 10,
+      "mean": 94.381,
+      "median": 95.415,
+      "min": 84.945,
+      "max": 96.318,
+      "stdev": 3.405
+    },
+    "ratio_b_over_a": 18.433,
+    "improvement_a_vs_b_pct": 94.575
+  }
+}
